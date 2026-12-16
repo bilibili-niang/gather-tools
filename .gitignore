@@ -188,3 +188,7 @@ stats.html
 # .log 内的敏感/临时产物不入库：登录 token 与 dev server 运行日志
 .log/**/dev-token.txt
 .log/**/*.log
+
+# Python 缓存不入库：发布脚本的 .pyc 会携带隐私检测特征
+__pycache__/
+*.pyc
