@@ -1,0 +1,182 @@
+// 「工具」hover 大卡片（FR-A10~A14）：注册表驱动的多列分类面板
+// 颜色走 --ice-color-* / --ui-*；动效字面量曲线；限高 + 内部滚动
+
+.tool-mega {
+  &.is-open .landing-header__dropdown-caret {
+    transform: rotate(180deg);
+  }
+}
+
+.tool-mega__panel {
+  position: absolute;
+  top: 100%;
+  /* landing 头部导航靠左：面板向右展开；宽度自适应视口防溢出 */
+  left: -8px;
+  width: min(860px, calc(100vw - 24px));
+  margin-top: 10px;
+  padding: 18px 20px 12px;
+  background: var(--ice-color-bg-100);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--ui-shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 180ms cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 60;
+}
+
+.tool-mega.is-open .tool-mega__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+// —— 置顶经典区 ——
+.tool-mega__classic {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border-base);
+}
+
+.tool-mega__classic-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text-base);
+  background-color: var(--ice-color-primary-02);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    border-color 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 180ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    border-color: var(--ice-color-primary-300);
+    color: var(--ice-color-primary);
+  }
+}
+
+.tool-mega__classic-star {
+  font-size: 12px;
+}
+
+// —— 分类多列 ——
+.tool-mega__columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px 22px;
+  max-height: min(430px, calc(70vh - 140px));
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.tool-mega__group {
+  break-inside: avoid;
+  padding: 6px 0 10px;
+}
+
+.tool-mega__group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+  letter-spacing: 1px;
+  position: sticky;
+  top: 0;
+  background: var(--ice-color-bg-100);
+}
+
+.tool-mega__group-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.tool-mega__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--color-text-base);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md, 8px);
+  cursor: pointer;
+  transition:
+    background-color 150ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  .anticon,
+  svg {
+    color: var(--ice-color-primary);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  &:hover:not(.tool-mega__item--planned),
+  &:focus-visible {
+    background-color: var(--ice-color-primary-02);
+    color: var(--ice-color-primary);
+  }
+}
+
+.tool-mega__item--planned {
+  opacity: 0.45;
+  cursor: default;
+}
+
+// —— 底部入口 ——
+.tool-mega__footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-base);
+  text-align: right;
+}
+
+.tool-mega__all {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ice-color-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-md, 8px);
+  transition: background-color 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    background-color: var(--ice-color-primary-02);
+  }
+}
+
+@media (max-width: 1024px) {
+  .tool-mega__columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-mega__panel,
+  .tool-mega__classic-item,
+  .tool-mega__item,
+  .tool-mega__all {
+    transition: none;
+  }
+}

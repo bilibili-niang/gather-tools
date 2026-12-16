@@ -1,0 +1,12 @@
+{
+  "name": "@pkg/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Taro3 UI组件",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "dependencies": {
+    "@pkg/styles": "workspace:*"
+  }
+}

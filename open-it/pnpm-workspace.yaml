@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+
+# pnpm 10 拦截 postinstall：批准 esbuild（vite 依赖二进制）与 @parcel/watcher
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true

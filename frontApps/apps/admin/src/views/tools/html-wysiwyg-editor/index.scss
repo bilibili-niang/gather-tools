@@ -1,0 +1,12 @@
+// 网页可视化编辑器（html-wysiwyg-editor）页面私有样式
+// 2026-11-03 自 tool-plain.scss 迁出；跨工具共享面板类在 @/components/ToolPageShell/toolPlain.scss
+
+.wysiwyg-pane__editor {
+  min-height: 220px;
+  outline: none;
+  cursor: text;
+}
+
+.wysiwyg-pane__link {
+  width: 200px;
+}

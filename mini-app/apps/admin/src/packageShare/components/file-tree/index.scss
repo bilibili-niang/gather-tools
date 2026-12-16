@@ -1,0 +1,46 @@
+.share-file-tree {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 12rpx 0;
+
+  &__node {
+    // 缩进由行内 paddingLeft 控制
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    padding: 14rpx 24rpx;
+  }
+
+  &__icon {
+    font-size: 24rpx;
+    color: #8a94a6;
+    width: 40rpx;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font-size: 26rpx;
+    color: #222b3a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__size {
+    flex-shrink: 0;
+    font-size: 22rpx;
+    color: #8a94a6;
+    margin-left: 16rpx;
+  }
+
+  &__tip {
+    text-align: center;
+    font-size: 24rpx;
+    color: #8a94a6;
+    padding: 40rpx 0;
+  }
+}

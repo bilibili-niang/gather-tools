@@ -1,0 +1,219 @@
+// 项目类名前缀
+$prefix: "ice";
+@import "./colors-variables.scss";
+// 浅色模式作用域
+@mixin light-mode {
+	[theme="light"] {
+		@content;
+	}
+}
+// 暗色模式作用域
+@mixin dark-mode {
+	:where([theme="dark"]) {
+		@content;
+	}
+}
+@mixin dark {
+	[theme="dark"] & {
+		@content;
+	}
+}
+$size-font-base: 14px;
+$size-gap-base: 8px;
+$size-gap-half: 4px;
+$size-gap-secondary: 6px;
+
+// 间距快捷变量
+$spacing-xs: $size-gap-half;       // 4px
+$spacing-sm: $size-gap-secondary;  // 6px
+$spacing-md: $size-gap-base;       // 8px
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+$spacing-3xl: 48px;
+
+// 过渡动画变量
+$duration-fast: 0.15s;
+$duration-normal: 0.3s;
+$ease-default: ease;
+
+// 圆角变量
+$radius-sm: 4px;
+$radius-full: 9999px;
+$color-info: var(--ice-color-primary);
+$color-error: var(--ice-color-danger);
+$color-error-hover: var(--ice-color-danger-hover);
+$color-error-active: var(--ice-color-danger-active);
+$color-success: #2ecc71;
+$color-warn: #f1c40f;
+$color-price: #ff2b60;
+// 主题色背景时，字体颜色
+$color-text-primary-bg: var(--ice-color-primary-text);
+$color-text-base: var(--color-text-base);
+$color-text-secondary: var(--color-text-secondary);
+$color-text-tertiary: var(--color-text-tertiary);
+$color-text-disabled: var(--color-text-disabled);
+$color-text-inverse: var(--color-text-inverse);
+$color-border-base: var(--color-border-base);
+$color-border-secondary: var(--color-border--secondary);
+$color-border-split: var(--color-border--split);
+$color-primary: var(--ice-color-primary);
+$color-primary-hover: var(--ice-color-primary-400);
+$color-primary-hover-soft: var(--ice-color-primary-01);
+$color-primary-active: var(--ice-color-primary-600);
+$color-primary-50: var(--ice-color-primary-50);
+$color-primary-100: var(--ice-color-primary-100);
+$color-primary-200: var(--ice-color-primary-200);
+$color-primary-300: var(--ice-color-primary-300);
+$color-primary-400: var(--ice-color-primary-400);
+$color-primary-500: var(--ice-color-primary-500);
+$color-primary-600: var(--ice-color-primary-600);
+$color-primary-700: var(--ice-color-primary-700);
+$color-primary-800: var(--ice-color-primary-800);
+$color-primary-900: var(--ice-color-primary-900);
+$color-primary-950: var(--ice-color-primary-950);
+$color-primary-01: var(--ice-color-primary-01);
+$color-primary-02: var(--ice-color-primary-02);
+$color-primary-03: var(--ice-color-primary-03);
+$color-primary-04: var(--ice-color-primary-04);
+$color-primary-05: var(--ice-color-primary-05);
+$color-primary-06: var(--ice-color-primary-06);
+$color-primary-07: var(--ice-color-primary-07);
+$color-primary-08: var(--ice-color-primary-08);
+$color-primary-09: var(--ice-color-primary-09);
+$color-bg-50: var(--ice-color-bg-50);
+$color-bg-100: var(--ice-color-bg-100);
+$color-bg-200: var(--ice-color-bg-200);
+$color-bg-300: var(--ice-color-bg-300);
+$color-bg-400: var(--ice-color-bg-400);
+$color-bg-500: var(--ice-color-bg-500);
+$color-bg-600: var(--ice-color-bg-600);
+$color-bg-700: var(--ice-color-bg-700);
+$color-bg-800: var(--ice-color-bg-800);
+$color-bg-900: var(--ice-color-bg-900);
+$color-bg-950: var(--ice-color-bg-950);
+$border-base: 1px solid $color-border-base;
+$border-primary: 1px solid $color-primary;
+$border-hover: 1px solid $color-primary;
+$border-radius-base: 2px;
+$shadow-focus: 0 0 0 4px $color-primary-02;
+$jsf-ui-component-height: var(--ui-component-height);
+// 有上下各1px边框 26 = 28 - 2
+$jsf-ui-component-line-height: var(--ui-component-line-height);
+// $jsf-ui-component-container-width: 192px;
+$jsf-ui-component-container-width: var(--component-container-width);
+$ui-bg: var(--ui-bg);
+$ui-bg-hover: var(--ui-bg-hover);
+$ui-border-color: var(--ui-border-color);
+$ui-border-color-hover: var(--ui-border-color);
+$ui-border-color-focus: $color-primary;
+$ui-border-radius: 4px;
+$ui-wave: 0 0 0 4px $color-primary-02;
+$ui-popup-bg: var(--ui-popup-bg);
+$ui-switch-bg: var(--ui-switch-bg);
+$ui-switch-bg-hover: var(--ui-switch-bg-hover);
+// 全局 CSS 变量：弹窗距离顶部的偏移与底部留白
+:root {
+	--ice-modal-offset-top: 100px; // 弹窗与页面顶部的起始偏移
+	--ice-modal-offset-extra: calc(var(--spacing) * 8); // 顶部偏移之外的底部留白（header/footer 已在弹窗 flex 骨架内部，不再单独预留）
+
+	/* 圆角变量 */
+	--radius-xs: 2px; // 进度条/细线端点等微圆角（全仓 35 处 2px 硬编码，2026-11-27 补档）
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 12px;
+
+	/* 文本色阶：业务 SCSS 已大量引用 var(--ice-text-primary/secondary)，必须定义 */
+	--ice-text-primary: rgba(0, 0, 0, 0.87);
+	--ice-text-secondary: rgba(0, 0, 0, 0.6);
+	--ice-text-tertiary: rgba(0, 0, 0, 0.5);
+	--ice-text-disabled: rgba(0, 0, 0, 0.38);
+
+	/* 间距变量：业务 SCSS 已大量引用 var(--ice-spacing-*)；命名空间固定为 ice 前缀避免与 SCSS 局部 $spacing-* 撞名 */
+	--ice-spacing-xs: 4px;
+	--ice-spacing-sm: 8px;
+	--ice-spacing-md: 12px;
+	--ice-spacing-lg: 16px;
+	--ice-spacing-xl: 24px;
+	--ice-spacing-2xl: 32px;
+	--ice-spacing-3xl: 48px;
+}
+// 暗色模式覆盖：text/spacing 不变（间距与字面灰度无关），色阶按需调整
+:root[theme='dark'],
+[theme='dark'] {
+	--ice-text-primary: rgba(255, 255, 255, 0.87);
+	--ice-text-secondary: rgba(255, 255, 255, 0.6);
+	--ice-text-tertiary: rgba(255, 255, 255, 0.5);
+	--ice-text-disabled: rgba(255, 255, 255, 0.38);
+}
+// SCSS 变量桥接，便于在样式中复用
+$modal-offset-top: var(--ice-modal-offset-top);
+$modal-offset-extra: var(--ice-modal-offset-extra);
+// SCSS 间距桥接到 CSS 变量，保持全局单一真理源
+$spacing-xs: var(--ice-spacing-xs);
+$spacing-sm: var(--ice-spacing-sm);
+$spacing-md: var(--ice-spacing-md);
+$spacing-lg: var(--ice-spacing-lg);
+$spacing-xl: var(--ice-spacing-xl);
+$spacing-2xl: var(--ice-spacing-2xl);
+$spacing-3xl: var(--ice-spacing-3xl);
+// SCSS 文本色桥接
+$ice-text-primary: var(--ice-text-primary);
+$ice-text-secondary: var(--ice-text-secondary);
+$ice-text-tertiary: var(--ice-text-tertiary);
+$ice-text-disabled: var(--ice-text-disabled);
+// 滚动条美化的类名
+.scrollBarBeautification {
+	/* 滚动条美化 */
+	&::-webkit-scrollbar {
+		height: 4px;
+		width: 2px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background: var(--ice-color-bg-50);
+		border-radius: 8px;
+		width: 2px;
+	}
+	&::-webkit-scrollbar-track {
+		background: var(--ice-color-bg-100);
+	}
+	&::-webkit-scrollbar-button {
+		display: none;
+	}
+}
+/*
+  通用滚动条美化类：.ui-scrollbar / .
+  - 仅负责原生滚动条的基础美化（WebKit/Chromium）
+  - 若项目启用了 OverlayScrollbars，全局脚本会自动对该类进行增强
+  - 宿主可按需在容器上添加该类以获得一致的滚动体验
+*/
+.ui-scrollbar {
+	position: relative;
+	/* 原生滚动条（WebKit）样式 */
+	&::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+	&::-webkit-scrollbar-thumb {
+		width: 6px;
+		border-radius: 8px;
+		background: rgba(0, 0, 0, 0.15);
+	}
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	&::-webkit-scrollbar-button {
+		display: none;
+	}
+}
+.font-color-theme-primary {
+	color: var(--ice-color-primary-500);
+}
+.text-align-center {
+	text-align: center;
+}
+
+// 组件内部padding
+
+$comp-padding: 16px;

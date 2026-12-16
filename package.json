@@ -1,0 +1,38 @@
+{
+  "name": "front-and-behind",
+  "version": "1.0.0",
+  "description": "全栈项目 Monorepo - 前端 + 后端 + 小程序",
+  "private": true,
+  "scripts": {
+    "========== Admin 项目命令 ==========": "",
+    "adminBackend:dev": "cd backend && pnpm adminBackend:dev",
+    "adminBackend:prod": "cd backend && pnpm adminBackend:prod",
+    "adminBackend:start": "cd backend && pnpm adminBackend:start",
+    "adminFront:dev": "cd frontApps && pnpm adminFront:dev",
+    "adminFront:build:test": "cd frontApps && pnpm adminFront:build:test",
+    "adminFront:build:prod": "cd frontApps && pnpm adminFront:build:prod",
+    "adminMini:build:h5": "cd mini-app && pnpm adminMini:build:h5",
+    "adminMini:build:weapp": "cd mini-app && pnpm adminMini:build:weapp",
+
+    "========== CodeScope 命令（文档见 codeScope/docs/） ==========": "",
+    "codeScope:dev": "cd frontApps && pnpm codeScope:dev",
+    "codeScope:build": "cd frontApps && pnpm codeScope:build",
+    "codeScope:typecheck": "cd frontApps && pnpm codeScope:typecheck",
+    "codeScope:test": "cd frontApps && pnpm codeScope:test",
+
+    "========== 快捷启动命令 ==========": "",
+    "start:admin:backend": "pnpm adminBackend:dev",
+    "start:admin:front": "pnpm adminFront:dev",
+    "start:admin:mini": "pnpm adminMini:build:h5"
+  },
+  "keywords": [
+    "monorepo",
+    "fullstack",
+    "vue",
+    "koa",
+    "taro"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1"
+}

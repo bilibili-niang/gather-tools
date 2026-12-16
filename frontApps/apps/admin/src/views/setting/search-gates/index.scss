@@ -1,0 +1,129 @@
+.search-gates-setting {
+  color: var(--color-text-base);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &__panel {
+    max-width: 760px;
+    padding: 20px;
+    background: var(--ice-color-bg-100);
+    border: 1px solid var(--color-border-base);
+    border-radius: 8px;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    min-width: 0;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  &__status-text {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+
+  &__badge {
+    flex: 0 0 auto;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+
+    &--on {
+      background: color-mix(in srgb, var(--ice-color-primary) 14%, transparent);
+      color: var(--ice-color-primary);
+    }
+
+    &--off {
+      background: color-mix(in srgb, var(--ice-color-warning, #faad14) 14%, transparent);
+      color: var(--ice-color-warning, #faad14);
+    }
+  }
+
+  &__time {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+
+  &__gate {
+    padding: 14px 0;
+    border-top: 1px solid var(--color-border-base);
+
+    &:first-of-type {
+      border-top: none;
+    }
+  }
+
+  &__gate-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  &__gate-title {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  &__gate-desc {
+    margin: 0 0 4px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  &__gate-warn {
+    margin: 4px 0 0;
+    color: var(--ice-color-warning, #faad14);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  &__sources {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  &__source-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  &__source-desc {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-base);
+  }
+
+  &__hint-inline {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}

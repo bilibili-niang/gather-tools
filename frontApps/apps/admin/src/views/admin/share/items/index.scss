@@ -1,0 +1,160 @@
+/**
+ * 条目管理页样式（views/admin/share/items）
+ * 变量体系：--ice-color-* / --ice-spacing-* / --ice-text-*（通用管理后台）
+ * 布局高度机制照抄 shareHealth 先例（routeMeta.fillHeight + st-* 稳定化链）
+ */
+
+// ========== 页面级布局：SearchTable 填满内容区，表格内部滚动（筛选/分页常驻） ==========
+.admin-share-items {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  // 真正的滚动交给内层组件 area 兜底与 antd 表体自身（scroll.y），外层 area 仅作布局容器
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
+
+  .st-filter-item {
+    min-width: 150px;
+  }
+
+  .st-filter-item:first-child {
+    min-width: 220px;
+  }
+}
+
+// ========== 海报缩略列 ==========
+.admin-share-items-poster {
+  display: block;
+  width: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-split);
+  object-fit: cover;
+
+  // 无海报占位（与图片同尺寸，避免行高抖动）
+  &--empty {
+    display: inline-block;
+    width: 40px;
+    height: 56px;
+    line-height: 56px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ice-text-disabled);
+    background: var(--ice-color-bg-50);
+  }
+}
+
+.admin-share-items-title {
+  // 悬停可见完整标题（ellipsis 由列配置承担）
+  cursor: default;
+}
+
+// ========== 合并确认弹窗（rootClassName: admin-share-items-modal） ==========
+.admin-share-items-confirm {
+  line-height: 1.8;
+
+  &__line {
+    margin: 0 0 var(--ice-spacing-sm);
+  }
+
+  &__label {
+    margin-right: var(--ice-spacing-sm);
+    color: var(--ice-text-secondary);
+  }
+
+  &__warn {
+    margin: var(--ice-spacing-sm) 0 0;
+    color: var(--ice-color-warning);
+  }
+
+  // 弹窗内置操作区（放 content 内保证 loading 响应式重渲染）
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ice-spacing-sm);
+    margin-top: var(--ice-spacing-lg);
+  }
+}
+
+// ========== 编辑弹窗表单 ==========
+.admin-share-items-edit__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ice-spacing-md) var(--ice-spacing-lg);
+
+  // 移动端弹窗 body ~320px，两列每列 ~150px 挤爆——单列（2026-10-09 移动端审查）
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-share-items-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-xs);
+
+  // 整行字段（标题/海报路径/类型标签/简介）
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  &__label {
+    font-size: 13px;
+    color: var(--ice-text-secondary);
+  }
+}
+
+.admin-share-items-edit__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-lg);
+}
+
+// ========== 成员资源弹窗 ==========
+.admin-share-items-edges {
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    margin-bottom: var(--ice-spacing-md);
+  }
+
+  &__title {
+    font-weight: 500;
+    // 长标题截断，悬停可见 groupKey
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 关联计数靠右
+  &__count {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--ice-text-tertiary);
+  }
+}
+
+// 选中徽章样式已收敛到 components/BatchSelection（admin-share-batch-selection）

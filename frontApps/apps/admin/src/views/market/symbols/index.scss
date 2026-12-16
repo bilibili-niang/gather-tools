@@ -1,0 +1,70 @@
+// 标的池管理页（市场情报自动化 Workflow，需求 §6）
+.ice-market-symbols {
+  min-height: 50vh;
+}
+
+// 方向说明 + 操作条
+.ice-market-symbols__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-md);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.ice-market-symbols__hint {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.ice-market-symbols__actions {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  flex-shrink: 0;
+}
+
+// 基准标记：主色描边强调（复用 Tag 外观，仅补字重）
+.ice-market-symbols__benchmark-tag {
+  font-weight: 600;
+  color: var(--ice-color-primary);
+  border-color: color-mix(in srgb, var(--ice-color-primary) 45%, transparent);
+}
+
+// 添加标的弹层
+.ice-market-symbol-add {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+}
+
+.ice-market-symbol-add__field {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.ice-market-symbol-add__label {
+  flex: 0 0 72px;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.ice-market-symbol-add__select {
+  flex: 1 1 auto;
+}
+
+.ice-market-symbol-add__tip {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.ice-market-symbol-add__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ice-spacing-sm);
+}

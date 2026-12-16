@@ -1,0 +1,278 @@
+/* 简历公开分享页（2026-11-12 扩展①公开分享）：只读渲染，交互全禁 */
+
+@use '../create/render-shared';
+
+.resume-view-page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	background: var(--ice-color-bg-200);
+
+	/* 顶部浮动条 */
+	&__bar {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: calc(var(--spacing) * 3);
+		padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+		background: color-mix(in srgb, var(--ice-color-bg-100) 88%, transparent);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--color-border-base);
+
+		.bar-left {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			color: var(--color-text-base);
+
+			.bar-title {
+				font-weight: 600;
+			}
+
+			.bar-meta {
+				font-size: 12px;
+				color: var(--color-text-secondary);
+				padding: 2px 10px;
+				border-radius: 999px;
+				background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+				color: var(--ice-color-primary-600);
+			}
+		}
+
+		.bar-right {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 1);
+		}
+	}
+
+	/* 加载 / 404 状态 */
+	&__state {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing) * 2);
+		padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5);
+		color: var(--color-text-secondary);
+
+		.spinner {
+			width: 24px;
+			height: 24px;
+			border: 3px solid var(--color-border-base);
+			border-top-color: var(--ice-color-primary-500);
+			border-radius: 50%;
+			animation: resume-view-spin 1s linear infinite;
+		}
+
+		.state-title {
+			font-size: 16px;
+			font-weight: 600;
+			color: var(--color-text-base);
+		}
+
+		.state-hint {
+			font-size: 13px;
+		}
+	}
+
+	/* 画布舞台：与编辑器 center 同构 */
+	&__stage {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4) calc(var(--spacing) * 8);
+
+		.a4-canvas-wrapper {
+			position: relative;
+			width: 794px;
+			max-width: 100%;
+			flex-shrink: 0;
+			margin: 0 auto;
+		}
+	}
+
+	/* AI 摘要折叠条 (2026-11-12 扩展②): 与画布同宽, 默认收起 */
+	.ai-summary-collapse {
+		width: 794px;
+		max-width: 100%;
+		margin-bottom: calc(var(--spacing) * 4);
+		background: var(--ice-color-bg-100);
+		border: 1px solid var(--color-border-base);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+
+		&__head {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			width: 100%;
+			padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			text-align: left;
+			transition: background 0.2s ease;
+
+			&:hover {
+				background: var(--ice-color-bg-150);
+			}
+		}
+
+		&__tag {
+			flex-shrink: 0;
+			padding: 2px 10px;
+			font-size: 12px;
+			font-weight: 600;
+			color: var(--ice-color-primary-600);
+			background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+			border-radius: 999px;
+		}
+
+		&__hint {
+			flex: 1;
+			font-size: 13px;
+			color: var(--color-text-secondary);
+		}
+
+		&__body {
+			padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 3);
+		}
+
+		&__text {
+			margin: 0;
+			font-size: 14px;
+			line-height: 1.7;
+			color: var(--color-text-base);
+			white-space: pre-wrap;
+		}
+
+		&__error {
+			font-size: 13px;
+			color: var(--ice-color-danger);
+		}
+
+		&__loading {
+			display: inline-flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			font-size: 13px;
+			color: var(--color-text-secondary);
+
+			.spinner {
+				width: 14px;
+				height: 14px;
+				border: 2px solid var(--color-border-base);
+				border-top-color: var(--ice-color-primary-500);
+				border-radius: 50%;
+				animation: resume-view-spin 1s linear infinite;
+			}
+		}
+	}
+
+	&__footer {
+		margin-top: calc(var(--spacing) * 5);
+		font-size: 12px;
+		color: var(--color-text-secondary);
+	}
+
+	/* ---- 只读化：关闭 Render 的全部编辑交互 ----
+	 * Render 深度耦合编辑 store（点击选中/长按拖拽/删除按钮），
+	 * 分享页通过容器统一关闭，不改 Render 本体：
+	 * 1. 块禁 hover 高亮与选中态
+	 * 2. 块不响应指针事件（选中/长按拖拽源头是 pointerdown/click）
+	 * 3. 控件按钮（删除/上下移）直接隐藏
+	 */
+	&__stage {
+		.a4-block {
+			pointer-events: none;
+		}
+
+		.a4-block:hover,
+		.a4-block.is-active {
+			outline-color: transparent;
+			background: none;
+			box-shadow: none;
+		}
+
+		.a4-block-controls {
+			display: none !important;
+		}
+
+		/* .a4-measure 屏上禁止 display:none：分页靠它离屏量高（offsetHeight），
+		   隐藏会让所有块量高为 0 → 全部装进第 1 页 → 长简历整段溢出白页（2026-11-19 修复）。
+		   该树本身 position:absolute + left:-10000px + visibility:hidden，屏上本就不可见 */
+	}
+}
+
+@keyframes resume-view-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* 打印：只输出画布，隐藏浮动条与页脚 */
+@media print {
+	@page {
+		size: A4;
+		margin: 0;
+	}
+
+	* {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	body * {
+		visibility: hidden !important;
+	}
+
+	.a4-page,
+	.a4-page * {
+		visibility: visible !important;
+	}
+
+	.resume-view-page__bar,
+	.resume-view-page__footer {
+		display: none !important;
+	}
+
+	.resume-view-page__stage {
+		padding: 0 !important;
+	}
+
+	/* 测量树打印时必须隐藏（占位高度可能多出空白页），与编辑器 print 口径一致 */
+	.a4-measure {
+		display: none !important;
+	}
+
+	.a4-pages {
+		gap: 0 !important;
+	}
+
+	.a4-page {
+		break-after: page;
+		box-shadow: none;
+	}
+
+	.a4-page:last-child {
+		break-after: auto;
+	}
+}
+
+/* 窄屏：画布等比缩放（794 固定宽，用 transform 缩放会破坏分页测量，仅横向滚动兜底） */
+@media (max-width: 860px) {
+	.resume-view-page__stage {
+		overflow-x: auto;
+		padding: calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+
+		.a4-canvas-wrapper {
+			max-width: none;
+		}
+	}
+}

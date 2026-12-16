@@ -1,0 +1,102 @@
+{
+  "holiday": {
+    "ui": {
+      "nextHoliday": "距离下一个节假日",
+      "holidayLength": "假期共 {days} 天",
+      "pending": "安排待公布",
+      "makeupDays": "补班 {days} 天",
+      "empty": "暂无节假日数据",
+      "remainingWorkdays": "本年剩余工作日",
+      "inHoliday": "正在 {name} 假期中，享受你的假期",
+      "today": "就是今天",
+      "daysLeft": "还有 {days} 天",
+      "daysPast": "已过去 {days} 天",
+      "month": "{month}月",
+      "workRhythm": "工作节奏",
+      "collapseSettings": "收起设置",
+      "adjustTime": "调整时间",
+      "offworkCountdown": "下班倒计时",
+      "paydayCountdown": "发薪倒计时",
+      "monthlyPay": "每月 {day} 日",
+      "workStart": "上班时间",
+      "workEnd": "下班时间",
+      "payday": "发薪日",
+      "saveSettings": "保存设置",
+      "resetDefault": "恢复默认",
+      "yearOverview": "{year} 年节假日一览",
+      "yearCount": "共 {count} 个",
+      "switchYear": "切换年份",
+      "yearLabel": "{year} 年",
+      "expandStory": "展开故事",
+      "collapseStory": "收起故事",
+      "storySource": "页面内置节日资料整理"
+    },
+    "unit": {
+      "day": "天"
+    },
+    "weekday": {
+      "sun": "周日",
+      "mon": "周一",
+      "tue": "周二",
+      "wed": "周三",
+      "thu": "周四",
+      "fri": "周五",
+      "sat": "周六"
+    },
+    "status": {
+      "offWork": "距离下班",
+      "nextWorkdayOffwork": "下个工作日下班",
+      "beforeWork": "今日上班前",
+      "toPayday": "距离发薪"
+    },
+    "msg": {
+      "saveFail": "设置保存失败，请检查浏览器存储权限",
+      "saved": "设置已保存",
+      "resetFail": "恢复默认失败，请检查浏览器存储权限",
+      "resetDone": "已恢复默认设置"
+    },
+    "name": {
+      "newYear": "元旦",
+      "spring": "春节",
+      "qingming": "清明节",
+      "labor": "劳动节",
+      "dragonBoat": "端午节",
+      "midAutumn": "中秋节",
+      "nationalDay": "国庆节"
+    },
+    "story": {
+      "newYear": {
+        "summary": "新年的第一天，寄托着辞旧迎新的愿望。",
+        "content": "“元旦”意为一年之始。中国古代曾以不同历法的岁首为元旦，辛亥革命后逐渐将公历一月一日定为元旦。如今人们用新年祝福、家庭团聚和新的计划，为一年写下开篇。"
+      },
+      "spring": {
+        "summary": "从年兽传说到守岁团圆，春节是最隆重的传统节日。",
+        "content": "春节源自上古岁首祈年祭祀，经过长期演变形成贴春联、放鞭炮、拜年、守岁等习俗。“年”的传说讲的是人们用红色、火光和响声驱赶凶猛的年兽，后来这些习俗都变成了迎祥纳福的象征。"
+      },
+      "qingming": {
+        "summary": "清明既是踏青时节，也是慎终追远的日子。",
+        "content": "清明节由古代寒食节、上巳节等节俗融合而来。相传晋文公悼念介子推，形成了寒食禁火的故事；唐宋以后，扫墓祭祖与春日踏青逐渐成为清明最重要的两种文化表达。"
+      },
+      "labor": {
+        "summary": "五月的节日，向每一份认真工作与创造致意。",
+        "content": "五一国际劳动节源于十九世纪工人争取合理劳动时间的运动。1889年，第二国际在巴黎通过决议，将五月一日定为国际劳动者的节日，后来成为全世界劳动者共同的纪念日。"
+      },
+      "dragonBoat": {
+        "summary": "艾草、粽香与龙舟，构成了端午的夏日记忆。",
+        "content": "端午节有驱瘟避邪、祈求安康的古老内涵。民间最广为流传的故事是屈原投江后，人们划船寻找并投粽子保护他的遗体，于是形成了赛龙舟、包粽子、佩香囊等习俗。"
+      },
+      "midAutumn": {
+        "summary": "月圆之夜，人们借一轮明月寄托思念。",
+        "content": "中秋节起源于古代秋夕祭月，唐宋以后逐渐成为赏月、团圆的节日。嫦娥奔月的神话、月饼和桂花酒等意象，让中秋一直保留着浪漫而温柔的文化气质。"
+      },
+      "nationalDay": {
+        "summary": "举国同庆的日子，也是一段共同记忆的坐标。",
+        "content": "1949年10月1日，中华人民共和国中央人民政府成立并举行开国大典。后来每年十月一日成为国庆节，人们通过升旗、庆典、旅行和团聚，共同庆祝国家的发展与繁荣。"
+      },
+      "fallback": {
+        "summary": "一个与季节、民俗和生活相伴的传统节日。",
+        "content": "这一天承载着人们对团聚、安康与美好生活的祝愿。不同地区会发展出各具特色的庆祝方式，也让节日文化在日常生活中持续流传。"
+      }
+    }
+  }
+}

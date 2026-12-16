@@ -1,0 +1,23 @@
+.w_group {
+  width: 100%;
+
+  .jsf_form-item__helper-popover {
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    max-width: 280px;
+  }
+
+  .jsf_form-item__label--underline {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: help;
+  }
+
+  .jsf_form-item__desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+}

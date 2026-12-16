@@ -1,0 +1,189 @@
+// 行情页（需求 §6）——表格主体版；红涨绿跌走 data-change 属性配色
+.ice-market-quotes {
+  min-height: 50vh;
+}
+
+.ice-market-quotes__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-md);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.ice-market-quotes__source {
+  width: 200px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+// 日期区间筛选（2026-11-16 审查修复 #8）
+.ice-market-quotes__date {
+  width: 130px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+// 全景池图表不适用说明（#8）
+.ice-market-quotes__chart-note {
+  padding: 24px;
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--ice-color-bg-100);
+  margin-bottom: var(--ice-spacing-md);
+}
+
+.ice-market-quotes__total {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ice-market-quotes__symbol {
+  font-family: monospace;
+}
+
+// 涨跌幅：红涨绿跌（A股口径，勿反）
+.ice-market-quotes__change {
+  color: var(--color-text-secondary);
+
+  &[data-change='up'] {
+    color: #f5222d;
+  }
+
+  &[data-change='down'] {
+    color: #52c41a;
+  }
+}
+
+.ice-market-quotes__compare {
+  margin-top: var(--ice-spacing-lg);
+}
+
+.ice-market-quotes__compare-title {
+  margin-bottom: 2px;
+  color: var(--color-text-base);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ice-market-quotes__compare-subtitle {
+  margin-bottom: var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+// 图表区（echarts 按需注册；容器需定高）：桌面双列并排，窄屏纵排
+.ice-market-quotes__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-lg);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ice-market-quotes__chart-block {
+  padding: var(--ice-spacing-md);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+  background: var(--ice-color-bg-300);
+  // grid 轨道内防 echarts 容器撑破轨道（minmax(0,1fr) 配套）
+  min-width: 0;
+}
+
+.ice-market-quotes__chart-title {
+  color: var(--color-text-base);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ice-market-quotes__chart-subtitle {
+  margin-top: 2px;
+  margin-bottom: var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+// QuoteChart：工具行（类型切换 + K线标的下拉）+ 定高画布
+.ice-quote-chart__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  margin-bottom: var(--ice-spacing-sm);
+}
+
+.ice-quote-chart__symbol {
+  width: 180px;
+}
+
+.ice-quote-chart__canvas {
+  height: 300px;
+}
+
+.ice-calendar-heatmap {
+  height: 220px;
+}
+
+// 快照表/跨源对比表：全列 nowrap，窄窗口靠 scroll.x 横向滚动而非压列换行
+.ice-market-quotes__table td,
+.ice-market-quotes__compare td {
+  white-space: nowrap;
+}
+
+// 收盘 / 涨跌幅合并列：主数值 + 涨跌小字并排（行情惯例）
+.ice-market-quotes__close {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ice-spacing-sm);
+}
+
+.ice-market-quotes__close-num {
+  color: var(--color-text-base);
+  font-family: monospace;
+}
+
+// 跨源对比表
+.ice-source-compare__empty {
+  color: var(--color-text-secondary);
+  padding: var(--ice-spacing-md) 0;
+  text-align: center;
+}
+
+.ice-source-compare__cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ice-spacing-xs);
+}
+
+.ice-source-compare__pct {
+  font-style: normal;
+  color: var(--color-text-secondary);
+
+  &[data-change='up'] {
+    color: #f5222d;
+  }
+
+  &[data-change='down'] {
+    color: #52c41a;
+  }
+}
+
+.ice-source-compare__miss {
+  color: var(--color-text-tertiary);
+}

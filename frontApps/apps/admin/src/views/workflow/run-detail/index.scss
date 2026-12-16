@@ -1,0 +1,46 @@
+.workflow-run-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-lg);
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--ice-color-bg-400, var(--ice-color-bg-300));
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--ice-spacing-xl) 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--ice-font-size-lg, 16px);
+    color: var(--color-text-base);
+  }
+
+  &__meta {
+    color: var(--color-text-secondary);
+    font-size: var(--ice-font-size-sm, 13px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__error {
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border: 1px solid color-mix(in srgb, var(--ice-color-error, #e5484d) 40%, transparent);
+    border-radius: var(--ice-border-radius-base, 6px);
+    background: color-mix(in srgb, var(--ice-color-error, #e5484d) 8%, transparent);
+    color: var(--color-text-base);
+    font-size: var(--ice-font-size-sm, 13px);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,69 @@
+// Open It 设计 token（技术选型 §2：color/type/space/motion 四层，不引 Tailwind）
+// 明暗主题 = 切一组 CSS 变量（ADR-008：VS Code 主题只作用于代码区，外壳用自有 token）
+
+:root {
+  // ---- color ----
+  --oi-bg: #f7f7f8;
+  --oi-bg-elevated: #ffffff;
+  --oi-bg-hover: rgba(0, 0, 0, 0.045);
+  --oi-bg-active: rgba(0, 0, 0, 0.08);
+  --oi-text: #1f2328;
+  --oi-text-secondary: rgba(31, 35, 40, 0.62);
+  --oi-text-faint: rgba(31, 35, 40, 0.38);
+  --oi-border: rgba(0, 0, 0, 0.1);
+  --oi-accent: #4c62f5;
+  // accent 底上的文字色 token 默认值（默认蓝紫上白字达标 WCAG）；
+  // 自定义 accent 时 App.vue 用 utils/contrast.ts 算出的黑/白择优值覆盖此变量
+  --oi-accent-contrast: #ffffff;
+  --oi-accent-weak: rgba(76, 98, 245, 0.1);
+  --oi-danger: #d73a49;
+  --oi-success: #1a7f37;
+
+  // ---- code 区（跟随 VS Code 主题的接入点，M1 用内置暗色代码面）----
+  --oi-code-bg: #1e1e1e;
+  --oi-code-text: #d4d4d4;
+  --oi-code-line-hover: rgba(255, 255, 255, 0.045);
+  --oi-code-lineno: rgba(255, 255, 255, 0.28);
+
+  // ---- type ----
+  --oi-font-ui: -apple-system, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+  --oi-font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --oi-font-size-xs: 11px;
+  --oi-font-size-sm: 12px;
+  --oi-font-size-md: 13px;
+  --oi-font-size-lg: 15px;
+  --oi-font-size-xl: 20px;
+
+  // ---- space ----
+  --oi-space-1: 4px;
+  --oi-space-2: 8px;
+  --oi-space-3: 12px;
+  --oi-space-4: 16px;
+  --oi-space-6: 24px;
+  --oi-space-8: 32px;
+
+  // ---- motion ----
+  --oi-duration-fast: 120ms;
+  --oi-duration-normal: 200ms;
+  --oi-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --oi-radius-sm: 4px;
+  --oi-radius-md: 8px;
+
+  // ---- 布局 ----
+  --oi-titlebar-height: 40px;
+}
+
+[data-theme='dark'] {
+  --oi-bg: #16181d;
+  --oi-bg-elevated: #1f2229;
+  --oi-bg-hover: rgba(255, 255, 255, 0.06);
+  --oi-bg-active: rgba(255, 255, 255, 0.1);
+  --oi-text: #e6e6e6;
+  --oi-text-secondary: rgba(230, 230, 230, 0.6);
+  --oi-text-faint: rgba(230, 230, 230, 0.36);
+  --oi-border: rgba(255, 255, 255, 0.12);
+  --oi-accent: #6b82ff;
+  --oi-accent-weak: rgba(107, 130, 255, 0.14);
+  --oi-danger: #f85149;
+  --oi-success: #3fb950;
+}

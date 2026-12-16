@@ -1,0 +1,22 @@
+// 动态密码生成器（otp-generator）页面私有样式
+// 2026-11-03 自 tool-plain.scss 迁出；跨工具共享面板类在 @/components/ToolPageShell/toolPlain.scss
+
+.otp-pane__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.otp-pane__code {
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease-out;
+
+  &:hover {
+    color: var(--ice-color-primary);
+  }
+}

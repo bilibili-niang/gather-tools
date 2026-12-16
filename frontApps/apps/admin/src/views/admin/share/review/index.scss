@@ -1,0 +1,106 @@
+/**
+ * 资源审查页样式（views/admin/share/review）
+ * 变量体系：--ice-color-*（通用管理后台）
+ * 布局高度机制照抄条目管理页先例（routeMeta.fillHeight + st-* 稳定化链）
+ */
+
+.admin-share-review-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  // 列表区占满剩余高度，表格内部滚动
+  .admin-share-review {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    .st-container {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+    }
+
+    .st-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .st-table-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: hidden;
+
+      // 无筛选行时内层滚动兜底
+      .st-table-area {
+        overflow-y: auto;
+      }
+    }
+  }
+}
+
+// ========== 维度统计卡 ==========
+.admin-share-review-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ice-spacing-sm, 12px);
+  margin-bottom: var(--ice-spacing-sm, 12px);
+  flex-shrink: 0;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: var(--ice-spacing-sm, 12px) var(--ice-spacing-md, 12px);
+    text-align: left;
+    background: var(--ice-color-bg-300);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--ice-border-radius-base, 6px);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: var(--ice-color-primary);
+    }
+
+    &--active {
+      border-color: var(--ice-color-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice-color-primary) 18%, transparent);
+    }
+  }
+
+  &__label {
+    font-size: var(--ice-font-size-sm, 13px);
+    color: var(--color-text-base);
+  }
+
+  &__count {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-text-base);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__desc {
+    font-size: var(--ice-font-size-xs, 12px);
+    color: var(--color-text-secondary);
+  }
+}
+
+// ========== 批量操作栏（选中徽章样式已收敛到 components/BatchSelection） ==========
+.admin-share-review-batch-bar {
+  display: flex;
+  min-height: 32px;
+}
+
+// 移动端统计卡两列
+@media (max-width: 768px) {
+  .admin-share-review-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

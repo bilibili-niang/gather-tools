@@ -1,0 +1,74 @@
+/*
+ * Input 组件二次封装样式
+ * 遵循 style-writing + css-variable-reference skill 规范
+ * 主题色随主色(--ice-color-primary)自动变化
+ */
+:root {
+  .#{$prefix}-input,
+  .#{$prefix}-input-affix-wrapper {
+    border-radius: var(--radius-lg) !important;
+    padding: 0 var(--spacing-md);
+    height: var(--ui-component-height);
+    background-color: var(--ui-bg);
+    color: var(--color-text-base);
+    border: 1px solid var(--color-border-base);
+    box-shadow: none;
+    transition:
+      border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+      background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+    &:hover:not(:disabled):not(.#{$prefix}-input-affix-wrapper-disabled):not(.#{$prefix}-input-disabled) {
+      border-color: var(--ice-color-primary-300);
+      border-width: 1px;
+      background-color: var(--ice-color-bg-300);
+      box-shadow: none;
+    }
+
+    &:focus,
+    &-focused {
+      border-color: var(--ice-color-primary);
+      border-width: 1px;
+      background-color: var(--ice-color-bg-300);
+      box-shadow: none;
+      outline: 0;
+    }
+  }
+}
+
+.#{$prefix}-input-affix-wrapper:not(.#{$prefix}-input-affix-wrapper-disabled) {
+  &:hover {
+    border-color: var(--ice-color-primary-300);
+  }
+}
+
+// type="textarea" 渲染为 <textarea>：高度必须交给 rows 决定，
+// 上面的单行固定高度会把它压成 1 行（实测投诉弹窗 rows=5 被压成 36px）
+:root textarea.#{$prefix}-input {
+  height: auto;
+  min-height: var(--ui-component-height);
+  padding: var(--ice-spacing-sm) var(--spacing-md);
+  line-height: 1.6;
+}
+
+.#{$prefix}-input-disabled,
+.#{$prefix}-input[disabled],
+.#{$prefix}-input-affix-wrapper-disabled {
+  background-color: var(--ice-color-bg-100);
+  color: var(--color-text-disabled);
+  border-color: var(--color-border-secondary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.#{$prefix}-input-affix-wrapper .#{$prefix}-input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  height: calc(var(--ui-component-height) - 2px);
+}
+
+.#{$prefix}-input::placeholder,
+.#{$prefix}-input-placeholder {
+  color: var(--color-text-secondary);
+}

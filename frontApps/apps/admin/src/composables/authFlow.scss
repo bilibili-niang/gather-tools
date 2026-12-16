@@ -1,0 +1,74 @@
+.login-modal .ice-modal-content,
+.register-modal .ice-modal-content {
+  padding: 1rem;
+}
+
+.login-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.login-modal__footer,
+.register-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing);
+}
+
+.login-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing);
+}
+
+/* GitHub 登录分隔线：中间「或」字两侧细线 */
+.login-modal__divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-base);
+  }
+}
+
+/* GitHub 登录按钮：整宽描边样式 + 品牌 icon */
+.login-modal__github {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  color: var(--color-text-base);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+    color: var(--ice-color-primary);
+  }
+}
+
+/* 隐形原生提交钮：Enter 触发表单原生提交（浏览器密码管理器据此识别登录动作），
+   用视觉隐藏而非 display:none——部分浏览器不把 display:none 按钮算作表单默认提交钮 */
+.login-modal__submit-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: none;
+  padding: 0;
+  pointer-events: none;
+}

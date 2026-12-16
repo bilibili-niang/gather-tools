@@ -1,0 +1,59 @@
+{
+  "workflow": {
+    "form": {
+      "fWorkflow": "Target workflow",
+      "wfHint": "Fires via cron source when due; a new run is skipped if the previous one on the same workflow is still running",
+      "fJobName": "Job name", "fJobType": "Job type",
+      "srcLabel": "Job source", "srcManual": "Manual", "srcWorkflow": "From workflow",
+      "fJobDesc": "Description",
+      "schedType": "Schedule type", "fInterval": "Interval", "fUnit": "Unit",
+      "cronExpr": "Cron expression (min hour dom mon dow)",
+      "cronHint": "5 fields, no seconds; supports *, a-b range, a,b,c list, */n step",
+      "execTime": "Run at",
+      "onceHint": "Runs once at the chosen time, then auto-stops",
+      "delayMin": "Random delay min (min)", "delayMax": "Random delay max (min)",
+      "taskCfg": "Job config ({mode})", "modeWorkflow": "Workflow-triggered",
+      "enableNow": "Enable after create", "save": "Save"
+    },
+    "detail": {
+      "secBase": "Basics", "secStats": "Run stats", "noStats": "No stats yet", "secCfg": "Job config",
+      "openLogs": "View run logs"
+    },
+    "node": {
+      "cfgTitle": "Config · {name}", "fNodeName": "Node name",
+      "varsTitle": "Available variables",
+      "varLoop": "loop item", "varIdx": "index",
+      "save": "Save"
+    },
+    "run": { "titleLine": "{name} · Run #{id}" },
+    "editor": {
+      "back": "← Back", "run": "Run…", "save": "Save", "delNode": "Delete node",
+      "runId": "Run #{id} · {status}", "collapse": "Collapse",
+    "run": {
+      "noInput": "This workflow takes no input; run directly.",
+      "runBtn": "Run",
+      "llmStream": "LLM streaming ({id})",
+      "elapsed": "Took {v}",
+      "cancelRun": "Cancel run",
+      "historyTitle": "Run history · {name}"
+    },
+    "cronList": {
+      "delConfirm": "Delete job \"{name}\"? Scheduling will stop.",
+      "newJob": "+ New job"
+    },
+    "flowNode": { "portTrue": "True", "portFalse": "False" },
+    "list": {
+      "delConfirm": "Delete workflow \"{name}\"? Run history stays readable; the definition itself cannot be restored.",
+      "newFlow": "New workflow",
+      "neverRun": "Never run"
+    },
+    "runs": {
+      "delTip1": "Permanently delete {n} selected run records and all step logs (unrecoverable).",
+      "delTip2": "Running records are skipped — cancel them first.",
+      "batchDel": "Batch delete",
+      "viewDetail": "View detail"
+    },
+    "templates": { "newTpl": "New template" }
+    }
+  }
+}

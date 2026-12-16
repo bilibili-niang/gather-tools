@@ -1,0 +1,107 @@
+.video-play-modal {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+}
+
+.video-play-modal__player {
+  overflow: hidden;
+  width: 100%;
+  max-height: 68vh;
+  border-radius: var(--radius-md);
+  background: #000;
+  aspect-ratio: 16 / 9;
+
+  .art-video-player {
+    border-radius: var(--radius-md);
+  }
+}
+
+.video-play-modal__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 3);
+  min-height: calc(var(--spacing) * 40);
+  padding: calc(var(--spacing) * 4);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--ice-color-danger) 8%, transparent);
+  color: var(--ice-color-danger);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.video-play-modal__external {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-primary);
+  color: #fff;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.video-play-modal__external:hover {
+  opacity: 0.9;
+}
+
+.video-play-modal__format-hint {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ice-color-warning, #faad14) 10%, transparent);
+  color: var(--ice-color-warning, #ad6800);
+  font-size: 0.75rem;
+}
+
+.video-play-modal__meta {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.video-play-modal__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-base);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-play-modal__resolution {
+  flex: 0 0 auto;
+  padding: 0 var(--ice-spacing-xs);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+  color: var(--ice-color-primary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* =============================================================
+ * 移动端：弹窗全屏化走 useModal 的 fullscreen 选项（ui-modal-fullscreen，
+ * useQuarkPlay 按「窄屏 / 手机横屏」断点传入），这里只处理播放器本体——
+ * 去圆角边到边、meta 栏自己补安全区边距。
+ * ============================================================= */
+@media (max-width: 768px), (orientation: landscape) and (max-height: 500px) {
+  .ui-modal-fullscreen .video-play-modal__player {
+    max-height: none;
+    border-radius: 0;
+
+    .art-video-player {
+      border-radius: 0;
+    }
+  }
+
+  .ui-modal-fullscreen .video-play-modal__meta {
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* 移动横屏：16:9 会超出视口高度，放弃比例改吃满剩余高度（header + meta 预算约 140px） */
+  @media (orientation: landscape) {
+    .ui-modal-fullscreen .video-play-modal__player {
+      aspect-ratio: auto;
+      height: calc(100dvh - 140px);
+    }
+  }
+}

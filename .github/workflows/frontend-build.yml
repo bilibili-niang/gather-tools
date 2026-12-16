@@ -1,0 +1,64 @@
+name: Frontend Build
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - test
+      - develop
+    paths:
+      - '.github/workflows/frontend-build.yml'
+      - 'frontApps/**'
+  pull_request:
+    paths:
+      - '.github/workflows/frontend-build.yml'
+      - 'frontApps/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-frontapps-admin:
+    name: Build Admin
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontApps
+    env:
+      TAILWIND_DISABLE_OXIDE: '1'
+      VITE_APP_PUBLIC_BASE: /admin/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.20.5
+          cache: pnpm
+          cache-dependency-path: frontApps/pnpm-lock.yaml
+
+      - name: Set npm registry
+        run: pnpm config set registry https://registry.npmjs.org/
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build admin
+        run: pnpm --filter @pkg/admin build
+
+      - name: Upload admin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-dist
+          path: frontApps/apps/admin/dist
+          if-no-files-found: error
+          retention-days: 14
+

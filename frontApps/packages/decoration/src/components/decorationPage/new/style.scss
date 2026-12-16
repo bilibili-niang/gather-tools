@@ -1,0 +1,36 @@
+.decoration-new-page {
+  display: grid;
+  /* 中间列使用自适应宽度填满可用空间 */
+  grid-template-columns: 260px 1fr 350px;
+  gap: 0;
+  height: 100%;
+  background: var(--ice-color-bg-200);
+  overflow: hidden;
+  position: relative;
+  /* 由 1fr 吸收剩余空间，无需额外分布 */
+}
+.decoration-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  /* 使用柔和阴影替代 1px 边框，避免在缩放/高 DPI 下出现黑线 */
+  border-bottom: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  background: var(--ice-color-bg-300);
+  .center {
+    font-weight: 600;
+  }
+}
+.loading-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--ice-color-bg-200) 80%, transparent);
+  z-index: 100;
+}

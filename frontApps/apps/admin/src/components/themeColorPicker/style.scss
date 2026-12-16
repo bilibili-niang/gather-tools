@@ -1,0 +1,111 @@
+@import '@/styles/design-tokens.scss';
+
+// 磨砂玻璃弹窗覆盖层（overlayClassName 在 teleport 容器上）
+// 注：--blur-md / --ui-glass-shadow 全仓无定义（幽灵变量，引用会静默失效），改字面量/实存变量
+.theme-color-picker__overlay .ice-popover-inner {
+  background: var(--ice-color-bg-100) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--color-border-base);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.theme-color-picker {
+  padding: calc(var(--spacing) * 3);
+  min-width: 200px;
+
+  &__title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-base);
+    margin-bottom: calc(var(--spacing) * 2.5);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: calc(var(--spacing) * 1.5);
+  }
+
+  &__chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    padding: 0;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+
+    &--active {
+      border-color: var(--color-text-base);
+    }
+  }
+
+  &__dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  // 静态色板：key 与 @pkg/config colors.ts 的 colorThemes 一一对应，
+  // 值 = 各主题色板预览值（色板数据本身即 hex 字面量，与 colors.ts 同源）
+  .theme-color-picker__dot--slate { background: #64748b; }
+  .theme-color-picker__dot--red { background: #ef4444; }
+  .theme-color-picker__dot--orange { background: #f97316; }
+  .theme-color-picker__dot--amber { background: #f59e0b; }
+  .theme-color-picker__dot--yellow { background: #eab308; }
+  .theme-color-picker__dot--lime { background: #84cc16; }
+  .theme-color-picker__dot--green { background: #22c55e; }
+  .theme-color-picker__dot--emerald { background: #10b981; }
+  .theme-color-picker__dot--teal { background: #14b8a6; }
+  .theme-color-picker__dot--cyan { background: #06b6d4; }
+  .theme-color-picker__dot--sky { background: #0ea5e9; }
+  .theme-color-picker__dot--blue { background: #3b82f6; }
+  .theme-color-picker__dot--indigo { background: #6366f1; }
+  .theme-color-picker__dot--violet { background: #8b5cf6; }
+  .theme-color-picker__dot--purple { background: #a855f7; }
+  .theme-color-picker__dot--fuchsia { background: #d946ef; }
+  .theme-color-picker__dot--pink { background: #ec4899; }
+  .theme-color-picker__dot--rose { background: #f43f5e; }
+
+  &__preview {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-base);
+    // 当前色由 TSX 注入的动态变量驱动（--theme-color-picker-current）
+    background: var(--theme-color-picker-current, transparent);
+    transition: background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+// 触发器是 Popover 的 default slot（与 teleport 的弹层内容并非 DOM 父子），
+// 平铺为完整类名；34px 热区与语言切换/主题开关/铃铛统一。
+.theme-color-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $header-control-size;
+  height: $header-control-size;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.theme-color-picker__trigger:hover {
+  background: var(--ui-bg-hover);
+}

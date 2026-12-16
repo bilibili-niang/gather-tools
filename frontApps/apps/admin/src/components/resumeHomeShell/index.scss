@@ -1,0 +1,9 @@
+.resume-home-shell {
+  // LandingHeader 为 fixed 定位（56px 高），内容整体让位；
+  // 包内页面按 100vh 全屏布局书写，这里放开其高度假设并补出 header 偏移
+  .resume-home-page {
+    height: auto;
+    min-height: 100vh;
+    padding-top: var(--page-header-offset);
+  }
+}

@@ -1,0 +1,131 @@
+// 主操作卡：全页唯一强调区，primary 实线边框 + 提取码一键复制
+.share-access-card {
+  --access-accent: var(--ice-color-primary);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-xl);
+  background-color: var(--ice-color-bg-300);
+  background-image: var(--share-detail-texture);
+  background-blend-mode: soft-light;
+  border: 2px solid var(--access-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ui-shadow-soft);
+  transition: box-shadow 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-access-card:hover {
+  box-shadow: var(--ui-shadow-soft-hover);
+}
+
+.share-access-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  min-width: 0;
+}
+
+// 复制链接：次要操作，描边样式，颜色跟随主题文本色（antd ghost token 在两主题下对比度都不足）
+.share-access-card .share-access-card__copy.ice-btn-background-ghost,
+.share-access-card .share-access-card__copy.ice-btn-default {
+  color: var(--color-text-base);
+  border-color: var(--color-border-base);
+}
+
+.share-access-card .share-access-card__copy.ice-btn-background-ghost:not(:disabled):hover {
+  color: var(--access-accent);
+  border-color: var(--access-accent);
+}
+
+// 投诉侵权：三级弱操作（text 形态），次色调 + hover 危险色提示性质
+.share-access-card .share-access-card__report.ice-btn,
+.share-access-card .share-access-card__report.ice-btn-text {
+  color: var(--color-text-tertiary);
+}
+
+.share-access-card .share-access-card__report.ice-btn:not(:disabled):hover {
+  color: var(--ice-color-danger);
+  background: transparent;
+}
+
+.share-access-card__code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  margin-left: auto;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border: 2px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-bg-200);
+  color: var(--color-text-base);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-access-card__code:hover {
+  border-color: var(--access-accent);
+}
+
+.share-access-card__code--copied {
+  border-color: var(--ice-color-success);
+  color: var(--ice-color-success);
+}
+
+// 无码空态：弱化文案行，替代提取码 chip 的位置（免码平台 / 受限平台缺码）
+.share-access-card__code-empty {
+  margin-left: auto;
+  padding: var(--ice-spacing-sm) 0;
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+.share-access-card__code-label {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.share-access-card__code-value {
+  // 字体族继承 body 全局字体（原 --font-sans 全仓无定义，声明本就静默失效）
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.share-access-card__code-hint {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+.share-access-card__code--copied .share-access-card__code-label,
+.share-access-card__code--copied .share-access-card__code-hint {
+  color: var(--ice-color-success);
+}
+
+@media (max-width: 540px) {
+  .share-access-card {
+    padding: var(--ice-spacing-md);
+  }
+
+  .share-access-card__actions {
+    width: 100%;
+  }
+
+  .share-access-card__code {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-access-card,
+  .share-access-card__code {
+    transition: none;
+  }
+}

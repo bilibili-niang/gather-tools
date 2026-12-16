@@ -1,0 +1,62 @@
+.sym-graph {
+  position: relative;
+  height: 100%;
+
+  &__breadcrumb {
+    position: absolute;
+    top: calc(var(--spacing) * 2);
+    left: calc(var(--spacing) * 3);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+  }
+
+  &__crumb {
+    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    background: var(--ice-color-bg-100, transparent);
+    color: inherit;
+    cursor: pointer;
+
+    &--current {
+      font-weight: 600;
+    }
+  }
+
+  &__sep {
+    color: var(--color-text-tertiary);
+  }
+
+  &__toolbar {
+    position: absolute;
+    top: calc(var(--spacing) * 2);
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+    transform: translateX(-50%);
+  }
+
+  &__trunc {
+    position: absolute;
+    top: calc(var(--spacing) * 2);
+    right: calc(var(--spacing) * 3);
+    z-index: 10;
+    color: var(--ice-color-warning, #d48806);
+    font-size: 0.75rem;
+  }
+
+  &__empty {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    place-content: center;
+    color: var(--color-text-tertiary);
+  }
+
+  &__canvas {
+    height: 100%;
+  }
+}

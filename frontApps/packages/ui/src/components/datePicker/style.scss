@@ -1,0 +1,196 @@
+// DatePicker 主题变量覆盖：压过 antd cssinjs 注入样式，明暗主题自动生效。
+// 类链写法同 timePicker；面板（dropdown）级选择器不带 .ui-date-picker 前缀也能命中，
+// 因为 antd 把面板挂在 body 下（与输入框不在一起）。
+
+.ui-date-picker.#{$prefix}-picker {
+  min-height: var(--ui-component-height);
+  border-color: var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  color: var(--color-text-base);
+  transition: border-color 150ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 150ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover:not(.#{$prefix}-picker-disabled) {
+    border-color: var(--ice-color-primary-300);
+    background-color: var(--ice-color-bg-300);
+  }
+
+  &.#{$prefix}-picker-focused {
+    border-color: var(--ice-color-primary);
+    background-color: var(--ice-color-bg-300);
+    box-shadow: var(--ui-shadow-soft);
+  }
+
+  &.#{$prefix}-picker-disabled {
+    border-color: var(--color-border-secondary);
+    background-color: var(--ice-color-bg-100);
+    color: var(--color-text-disabled);
+  }
+}
+
+.ui-date-picker .#{$prefix}-picker-input > input {
+  color: var(--color-text-base);
+  font: inherit;
+}
+
+.ui-date-picker .#{$prefix}-picker-input > input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.ui-date-picker .#{$prefix}-picker-suffix,
+.ui-date-picker .#{$prefix}-picker-clear {
+  color: var(--color-text-tertiary);
+}
+
+.ui-date-picker .#{$prefix}-picker-clear {
+  background-color: var(--ice-color-bg-300);
+}
+
+// —— 面板（挂 body 下）——
+
+.#{$prefix}-picker-dropdown {
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-popup-bg);
+  box-shadow: var(--ui-shadow-soft);
+  color: var(--color-text-base);
+}
+
+.#{$prefix}-picker-panel-container {
+  background-color: var(--ui-popup-bg);
+  box-shadow: none;
+}
+
+// 头部（年月切换 / 快捷视图）
+.#{$prefix}-picker-header {
+  color: var(--color-text-base);
+
+  button {
+    color: var(--color-text-tertiary);
+    transition: color 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+    &:hover {
+      color: var(--color-text-base);
+    }
+  }
+}
+
+.#{$prefix}-picker-content {
+  th {
+    color: var(--color-text-tertiary);
+  }
+
+  td {
+    color: var(--color-text-base);
+  }
+}
+
+// 单元格
+.#{$prefix}-picker-cell {
+  &::before {
+    background-color: transparent;
+  }
+
+  .#{$prefix}-picker-cell-inner {
+    border-radius: var(--radius-sm);
+    color: var(--color-text-base);
+    transition: background-color 120ms cubic-bezier(0.32, 0.72, 0, 1),
+      color 120ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  &:hover .#{$prefix}-picker-cell-inner:not(.#{$prefix}-picker-cell-inner-hover) {
+    background-color: var(--ui-bg-hover);
+  }
+
+  &-in-view {
+    color: var(--color-text-base);
+  }
+
+  &-range-start::before,
+  &-range-end::before,
+  &-in-range::before {
+    background-color: var(--ice-color-primary-02);
+  }
+
+  &.#{$prefix}-picker-cell-disabled .#{$prefix}-picker-cell-inner {
+    color: var(--color-text-disabled);
+    background-color: transparent;
+  }
+
+  // 今天
+  .#{$prefix}-picker-cell-inner::before {
+    border-color: var(--ice-color-primary);
+  }
+
+  &.#{$prefix}-picker-cell-today .#{$prefix}-picker-cell-inner::before {
+    border-color: var(--ice-color-primary);
+  }
+
+  // 选中
+  &.#{$prefix}-picker-cell-selected .#{$prefix}-picker-cell-inner,
+  &.#{$prefix}-picker-cell-range-start .#{$prefix}-picker-cell-inner,
+  &.#{$prefix}-picker-cell-range-end .#{$prefix}-picker-cell-inner {
+    background-color: var(--ice-color-primary);
+    color: var(--ice-color-bg-100);
+  }
+
+  // 非本月日期弱化
+  &:not(.#{$prefix}-picker-cell-in-view) .#{$prefix}-picker-cell-inner {
+    color: var(--color-text-quaternary, var(--color-text-tertiary));
+  }
+}
+
+// 年/月/Decade 面板复用 cell 结构
+.#{$prefix}-picker-year-panel,
+.#{$prefix}-picker-month-panel,
+.#{$prefix}-picker-decade-panel {
+  .#{$prefix}-picker-cell-inner {
+    border-radius: var(--radius-sm);
+  }
+
+  .#{$prefix}-picker-cell-selected .#{$prefix}-picker-cell-inner {
+    background-color: var(--ice-color-primary);
+    color: var(--ice-color-bg-100);
+  }
+}
+
+// 时间列（showTime）
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell .#{$prefix}-picker-time-panel-cell-inner {
+  color: var(--color-text-base);
+}
+
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell:hover .#{$prefix}-picker-time-panel-cell-inner {
+  background-color: var(--ui-bg-hover);
+}
+
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell-selected .#{$prefix}-picker-time-panel-cell-inner {
+  background-color: var(--ice-color-primary-02);
+  color: var(--ice-color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+// 底部（今天 / 确定）
+.#{$prefix}-picker-footer {
+  border-color: var(--color-border-base);
+}
+
+.#{$prefix}-picker-today-btn,
+.#{$prefix}-picker-presets,
+.#{$prefix}-picker-now-btn {
+  color: var(--ice-color-primary);
+}
+
+.#{$prefix}-picker-ok button {
+  color: var(--ice-color-bg-100);
+  background-color: var(--ice-color-primary);
+  border-color: var(--ice-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-date-picker.#{$prefix}-picker,
+  .#{$prefix}-picker-cell .#{$prefix}-picker-cell-inner {
+    transition: none;
+  }
+}

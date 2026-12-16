@@ -1,0 +1,72 @@
+.#{$prefix}-radio-wrapper .#{$prefix}-radio-checked .#{$prefix}-radio-inner {
+	background-color: $color-primary;
+	border-color: $color-primary;
+}
+
+.#{$prefix}-radio-wrapper:hover .#{$prefix}-radio-wrapper,
+.#{$prefix}-radio-wrapper:hover .#{$prefix}-radio-inner {
+	border-color: $color-primary;
+}
+
+.#{$prefix}-radio-wrapper {
+	margin-inline-end: 16px;
+	color: $color-text-secondary;
+}
+
+.#{$prefix}-radio-wrapper.ui-liquid-glass-surface {
+	border-radius: $ui-border-radius;
+	padding: 2px 8px;
+}
+
+.#{$prefix}-radio-inner {
+	background-color: var(--ice-color-bg-300);
+	border-color: var(--color-border-base);
+	box-shadow: var(--ui-shadow-soft);
+}
+
+// —— Radio.Button 变体（Radio.Group 按钮组，时间计算器口径切换等场景）——
+// 缺这段时选中态走 antd 默认蓝；cssinjs 后注入同特异性会压过静态样式，
+// 故用 .ice-radio-group 前缀抬高特异性（§17.15 同款技巧）
+.#{$prefix}-radio-group {
+	.#{$prefix}-radio-button-wrapper {
+		background-color: var(--ui-bg);
+		border-color: var(--color-border-base);
+		color: $color-text-secondary;
+		transition: color 150ms cubic-bezier(0.32, 0.72, 0, 1), background-color 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+		&:not(:first-child)::before {
+			background-color: var(--color-border-base);
+		}
+
+		&:hover {
+			color: $color-primary;
+		}
+	}
+
+	// 双类压过 antd cssinjs 的同特异性 checked 边框（后注入者胜）
+	.#{$prefix}-radio-button-wrapper.#{$prefix}-radio-button-wrapper-checked {
+		background-color: var(--ice-color-primary-02);
+		border-color: $color-primary;
+		color: $color-primary;
+		box-shadow: none;
+
+		&:hover {
+			color: $color-primary;
+		}
+
+		&::before {
+			background-color: $color-primary;
+		}
+	}
+
+	.#{$prefix}-radio-button-wrapper-disabled {
+		background-color: var(--ice-color-bg-100);
+		color: var(--color-text-disabled);
+		border-color: var(--color-border-secondary);
+
+		&:first-child,
+		&:hover {
+			color: var(--color-text-disabled);
+		}
+	}
+}

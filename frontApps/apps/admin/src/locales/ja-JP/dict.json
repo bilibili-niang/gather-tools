@@ -1,0 +1,39 @@
+{
+  "dict": {
+    "platform": {
+      "ALIYUN": "阿里云ドライブ", "QUARK": "Quarkドライブ", "BAIDU": "百度網盤", "PAN_115": "115クラウド",
+      "LANZOU": "蓝奏クラウド", "PAN_123": "123クラウド", "TIANYI": "天翼クラウド", "CMCC": "モバイルクラウド",
+      "MAGNET": "マグネット/ED2K", "ONEDRIVE": "OneDrive", "GOOGLE": "Google Drive", "OTHER": "その他"
+    },
+    "platformAll": "すべてのプラットフォーム",
+    "link": { "unchecked": "未確認", "valid": "有効", "invalid": "失効", "error": "異常" },
+    "shareStatus": { "online": "公開中", "offline": "非公開", "deleted": "削除済み" },
+    "sourceType": { "manual": "手動", "crawl": "クロール", "import": "インポート" },
+    "aiReview": {
+      "passed": "合格", "unbound": "誤照合", "suspicious": "要人工確認", "offlineIllegal": "違反のため非公開",
+      "failed": "審査失敗", "contentBlocked": "コンテンツブロック", "deletedInvalid": "削除済み（無効）", "none": "未審査"
+    },
+    "metaMatch": { "unmatched": "未スクリープ", "matched": "照合済み", "notFound": "見つかりません" },
+    "country": {
+      "CN": "中国（本土）", "HK": "中国・香港", "TW": "中国・台湾", "US": "アメリカ", "KR": "韓国",
+      "JP": "日本", "GB": "イギリス", "FR": "フランス", "DE": "ドイツ", "TH": "タイ", "IN": "インド", "CA": "カナダ"
+    },
+    "genre": {
+      "科幻": "SF", "动作": "アクション", "喜剧": "コメディ", "剧情": "ドラマ", "悬疑": "ミステリー",
+      "惊悚": "スリラー", "恐怖": "ホラー", "犯罪": "犯罪", "爱情": "恋愛", "动画": "アニメ",
+      "奇幻": "ファンタジー", "冒険": "冒険", "冒险": "冒険", "战争": "戦争", "纪录": "ドキュメンタリー"
+    },
+    "year": { "y2024": "2024 ～今", "y2020_2023": "2020 - 2023", "y2010_2019": "2010 - 2019", "yBefore2010": "2010 年以前" },
+    "yearAll": "すべての年",
+    "reportStatus": { "pending": "未処理", "handled": "処理済み", "ignored": "無視済み" },
+    "itemStatus": { "show": "表示", "hide": "非表示" },
+    "itemMatch": { "pending": "未照合", "matched": "照合済み", "verified": "検証済み", "notFound": "見つかりません" },
+    "kind": {
+      "movie": "映画", "tv": "ドラマ", "game": "ゲーム", "book": "書籍", "comic": "コミック",
+      "software": "ソフトウェア", "course": "コース", "music": "音楽", "other": "その他"
+    },
+    "externalNone": "なし",
+    "linkUnknown": "状態不明",
+    "landing": { "statShares": "収録リソース", "statPlatforms": "対応プラットフォーム", "statMovies": "映画条目照合" }
+  }
+}

@@ -1,0 +1,96 @@
+// 标签管理页（字典式两级：左类型 / 右标签）
+.share-tag-admin {
+  display: flex;
+  gap: var(--ice-spacing-lg);
+  align-items: flex-start;
+  min-height: 60vh;
+
+  // 窄屏左右分栏挤压右侧标签表（220px 固定列 + 表格最小宽 > 视口），上下堆叠（2026-10-09 移动端审查 P0）
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// 左侧类型列表
+.share-tag-admin__types {
+  flex: 0 0 220px;
+  padding: var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+
+  @media (max-width: 768px) {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+.share-tag-admin__types-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+}
+
+.share-tag-admin__type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-base);
+  transition: background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+
+  &.share-tag-admin__type--active {
+    background: color-mix(in srgb, var(--ice-color-primary) 14%, transparent);
+    color: var(--ice-color-primary);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.share-tag-admin__type-count {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+// 右侧标签面板
+.share-tag-admin__panel {
+  flex: 1;
+  min-width: 0;
+  padding: var(--ice-spacing-md) var(--ice-spacing-lg);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+}
+
+.share-tag-admin__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ice-spacing-md);
+
+  h3 {
+    margin: 0;
+    color: var(--color-text-base);
+  }
+}
+
+.share-tag-admin__row-actions {
+  display: flex;
+  gap: var(--ice-spacing-xs);
+}
+
+// 输入弹窗的按钮行（useModal 无系统 footer，按钮随 content 渲染）
+.tag-prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-md);
+}

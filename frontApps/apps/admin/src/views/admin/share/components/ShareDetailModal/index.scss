@@ -1,0 +1,421 @@
+// 分享详情弹窗（页面私有组件，--ice-color-* 体系）
+// 结构：头部主视觉 → 链接检测（语义色结论条）→ 找回记录 → 影视信息 → 更多来源数据（折叠）
+// 根类名带 admin- 前缀：避免与 C 端分享详情页的 .share-detail（min-height:100vh + 纸张背景）全局样式撞车
+
+.admin-share-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.share-detail-header {
+  display: flex;
+  gap: var(--ice-spacing-lg);
+
+  // 窄屏海报 140px 固定不缩，信息列仅剩 ~170px——海报上移信息下行（2026-10-09 移动端审查）
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.share-detail-header-poster {
+  display: flex;
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 140px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-500);
+  box-shadow: var(--ui-shadow-soft);
+  object-fit: cover;
+}
+
+.share-detail-header-poster-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 140px;
+  aspect-ratio: 2 / 3;
+  background: var(--ice-color-bg-500);
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.share-detail-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+  min-width: 0;
+}
+
+.share-detail-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+}
+
+.share-detail-header-title {
+  margin: 0;
+  color: var(--color-text-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.share-detail-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ice-spacing-xs);
+}
+
+.share-detail-rating-number {
+  color: var(--color-text-base);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.share-detail-rating-max {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.share-detail-rating-meta {
+  margin-left: var(--ice-spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.share-detail-header-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+}
+
+.share-detail-header-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+}
+
+.share-detail-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-md);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+// 链接检测块：收进头部信息列（meta 下方），虚线与 meta 分隔
+.share-detail-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-xs);
+  margin-top: var(--ice-spacing-sm);
+  padding-top: var(--ice-spacing-sm);
+  border-top: 1px dashed var(--color-border-base);
+}
+
+.share-detail-check-title {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.share-detail-chip {
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+  color: var(--ice-color-primary-600);
+  font-size: 12px;
+}
+
+// 状态徽章：语义色只表状态（success=上架/有效、warning=异常、danger=失效/删除）
+.share-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.share-detail-badge-success {
+  color: var(--ice-color-success);
+  background: color-mix(in srgb, var(--ice-color-success) 12%, transparent);
+}
+
+.share-detail-badge-warning {
+  color: var(--ice-color-warning);
+  background: color-mix(in srgb, var(--ice-color-warning) 12%, transparent);
+}
+
+.share-detail-badge-danger {
+  color: var(--ice-color-danger);
+  background: color-mix(in srgb, var(--ice-color-danger) 12%, transparent);
+}
+
+.share-detail-badge-default {
+  color: var(--color-text-secondary);
+  background: var(--ice-color-bg-500);
+}
+
+.share-detail-section {
+  padding-top: var(--ice-spacing-lg);
+  border-top: 1px solid var(--color-border-split);
+}
+
+.share-detail-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  margin: 0 0 var(--ice-spacing-md);
+  color: var(--color-text-base);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.share-detail-section-title-meta {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+// 资源树：目录行加深、文件行两端对齐（名称左、大小右）；长树内部滚动不撑开弹窗
+.share-detail-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-xs);
+  max-height: 320px;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  overflow-y: auto;
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  line-height: 1.8;
+  overscroll-behavior: contain;
+}
+
+.share-detail-tree-node {
+  min-width: 0;
+}
+
+.share-detail-tree-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+}
+
+.share-detail-tree-name {
+  min-width: 0;
+  color: var(--color-text-base);
+  overflow-wrap: anywhere;
+}
+
+.share-detail-tree-name-dir {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.share-detail-tree-size {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.share-detail-tree-children {
+  padding-left: var(--ice-spacing-lg);
+  border-left: 1px dashed var(--color-border-base);
+}
+
+// 链接检测结论条：语义色只表状态，色调随 linkStatus
+.share-detail-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ice-spacing-sm);
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.share-detail-verdict-text {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.share-detail-verdict-text::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.share-detail-verdict-time {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.share-detail-verdict-success {
+  color: var(--ice-color-success);
+  background: color-mix(in srgb, var(--ice-color-success) 10%, transparent);
+}
+
+.share-detail-verdict-danger {
+  color: var(--ice-color-danger);
+  background: color-mix(in srgb, var(--ice-color-danger) 10%, transparent);
+}
+
+.share-detail-verdict-warning {
+  color: var(--ice-color-warning);
+  background: color-mix(in srgb, var(--ice-color-warning) 12%, transparent);
+}
+
+.share-detail-verdict-default {
+  color: var(--color-text-secondary);
+  background: var(--ice-color-bg-500);
+}
+
+.share-detail-field {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--ice-spacing-md);
+  margin-top: var(--ice-spacing-sm);
+  line-height: 1.6;
+}
+
+.share-detail-field-label {
+  color: var(--color-text-secondary);
+}
+
+.share-detail-field-value {
+  min-width: 0;
+  color: var(--color-text-base);
+  overflow-wrap: anywhere;
+}
+
+.share-detail-field-value-empty {
+  color: var(--color-text-disabled);
+}
+
+// 网盘地址可点击跳转：主题色链接，hover 下划线
+.share-detail-field-link {
+  color: var(--ice-color-primary);
+  overflow-wrap: anywhere;
+  transition: color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    color: var(--ice-color-primary);
+    text-decoration: underline;
+  }
+}
+
+.share-detail-copy {
+  margin-left: var(--ice-spacing-sm);
+  padding: 0 var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: color 0.2s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-detail-copy:hover {
+  color: var(--ice-color-primary);
+  border-color: var(--ice-color-primary);
+}
+
+// 复制成功就近反馈：按钮本体变语义色，不弹全局 toast
+.share-detail-copy-done {
+  color: var(--ice-color-success);
+  border-color: var(--ice-color-success);
+}
+
+.share-detail-copy-fail {
+  color: var(--ice-color-danger);
+  border-color: var(--ice-color-danger);
+}
+
+// 折叠开关：文字 + CSS 描边小箭头，展开时旋转 180°
+.share-detail-toggle {
+  align-self: flex-start;
+}
+
+.share-detail-toggle-chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--ice-spacing-xs);
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-detail-toggle-chevron-open {
+  transform: rotate(225deg);
+}
+
+.share-detail-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-sm);
+}
+
+.share-detail-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-xs);
+}
+
+.share-detail-genre {
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-bg-500);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.share-detail-overview {
+  margin: var(--ice-spacing-sm) 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.share-detail-overview-expanded {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}

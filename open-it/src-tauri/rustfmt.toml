@@ -1,0 +1,3 @@
+# Open It Rust 格式化（默认规则 + 显式 edition，见 .docs/10-26/OpenIt工程化整改需求.md）
+# 门槛：cargo fmt --all --check（pnpm check:rust 内含）
+edition = "2021"

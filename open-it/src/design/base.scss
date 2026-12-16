@@ -1,0 +1,74 @@
+@use './tokens.scss';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--oi-font-ui);
+  font-size: var(--oi-font-size-md);
+  color: var(--oi-text);
+  background: var(--oi-bg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none; // viewer 产品人格：默认不选中，文本区单独开启
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oi-bg-active);
+  border-radius: 5px;
+
+  &:hover {
+    background: var(--oi-text-faint);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// 设置驱动的外观变量（App.vue 运行时写入，默认值兜语义初值）
+:root {
+  --oi-zoom: 1;
+  --oi-ligatures: normal;
+}
+
+#app {
+  zoom: var(--oi-zoom);
+}
+
+// 动效减弱（主题文档 §6）：reduced 档全局过渡降级为瞬时
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0.01s !important;
+  animation-iteration-count: 1 !important;
+}

@@ -1,0 +1,59 @@
+.share-square {
+  padding-bottom: 40rpx;
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 16rpx 24rpx;
+  }
+
+  &__search-input {
+    flex: 1;
+    height: 68rpx;
+    padding: 0 24rpx;
+    background: #fff;
+    border-radius: 34rpx;
+    font-size: 26rpx;
+  }
+
+  &__search-btn {
+    flex-shrink: 0;
+    height: 68rpx;
+    line-height: 68rpx;
+    padding: 0 32rpx;
+    background: #4f7cff;
+    color: #fff;
+    font-size: 26rpx;
+    border-radius: 34rpx;
+  }
+
+  &__platforms {
+    white-space: nowrap;
+    padding: 8rpx 24rpx 16rpx;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  &__platform {
+    display: inline-block;
+    padding: 10rpx 28rpx;
+    margin-right: 16rpx;
+    background: #fff;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+    color: #5a6478;
+
+    &--active {
+      background: #4f7cff;
+      color: #fff;
+    }
+  }
+
+  &__footer {
+    text-align: center;
+    font-size: 24rpx;
+    color: #8a94a6;
+    padding: 24rpx 0;
+  }
+}

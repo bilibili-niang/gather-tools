@@ -1,0 +1,61 @@
+// Tag 结构样式（对所有 Tag 生效；颜色由 color prop 的预设类决定，不在此处）
+.#{$prefix}-tag {
+  height: 28px;
+  line-height: 26px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: $ui-border-radius;
+  box-shadow: var(--ui-shadow-soft);
+}
+.#{$prefix}-tag-close-icon {
+  margin-left: 8px;
+}
+// 小号 Tag（size="small"）：双类选择器压过上方默认尺寸规则，不依赖加载顺序
+.#{$prefix}-tag.#{$prefix}-tag-sm {
+  height: 22px;
+  line-height: 20px;
+  padding: 0 calc(var(--spacing) * 1.75);
+  font-size: 12px;
+}
+
+// 中性灰仅作用于"无 color prop"的 Tag。
+// 带 color 的 Tag，fork 会追加 .ice-tag-<preset> / .ice-tag-has-color 类；
+// 若不排除，此处与预设色规则同优先级，按加载顺序覆盖（历史 bug：全后台彩色 Tag 变灰）。
+$tag-preset-colors: (
+  blue,
+  purple,
+  cyan,
+  green,
+  magenta,
+  pink,
+  red,
+  orange,
+  yellow,
+  volcano,
+  geekblue,
+  lime,
+  gold,
+  success,
+  processing,
+  error,
+  warning,
+  default
+);
+$tag-neutral-selector: ".#{$prefix}-tag:not(.#{$prefix}-tag-has-color)";
+@each $color in $tag-preset-colors {
+  $tag-neutral-selector: "#{$tag-neutral-selector}:not(.#{$prefix}-tag-#{$color})";
+}
+
+#{$tag-neutral-selector} {
+  color: var(--color-text-base);
+  background-color: var(--ice-color-bg-300);
+  border-color: var(--color-border-base);
+}
+
+// 主题色变体：color="primary"（封装层拦截，不进 antd 预设色板）。
+// 双类压过 :where(hash) 的 cssinjs 注入（见 AGENTS.md §17.15），淡底+主色字随主题联动
+.#{$prefix}-tag.#{$prefix}-tag-primary {
+  color: var(--ice-color-primary);
+  background-color: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+}

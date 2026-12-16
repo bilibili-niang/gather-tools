@@ -1,0 +1,173 @@
+.share-resource-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--ice-spacing-sm) var(--ice-spacing-md);
+	padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+	border: 1px dashed color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+	border-radius: var(--radius-md);
+	background: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+	transition: border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+		background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+	&:hover {
+		border-color: color-mix(in srgb, var(--ice-color-primary) 60%, transparent);
+	}
+
+	// 表格操作列内嵌形态：裸排按钮（去虚线框/内边距/底色），与宿主行内元素自然对齐
+	&--compact {
+		gap: var(--ice-spacing-sm);
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		background: transparent;
+
+		&:hover {
+			border-color: transparent;
+		}
+	}
+
+	.share-resource-actions__label {
+		font-size: 12px;
+		font-weight: 700;
+		color: var(--ice-color-primary);
+		letter-spacing: 0.05em;
+	}
+
+	.share-resource-actions__group {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--ice-spacing-sm);
+	}
+
+	.share-resource-actions__confirm {
+		line-height: 1.8;
+		color: var(--color-text-base);
+	}
+
+	.share-resource-actions__confirm-warn {
+		color: var(--ice-color-warning);
+	}
+}
+
+// 编辑标签弹窗：按类型分组的标签勾选
+.share-resource-actions__tag-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+}
+
+.share-resource-actions__tag-group-name {
+  margin-bottom: var(--ice-spacing-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.share-resource-actions__tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-xs);
+}
+
+.share-resource-actions__tag-option {
+  padding: 2px var(--ice-spacing-md);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-base);
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+  }
+
+  &.share-resource-actions__tag-option--active {
+    border-color: var(--ice-color-primary);
+    background: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+    color: var(--ice-color-primary);
+  }
+
+  // 爬取资源默认类型的锁定态：不可点、去色、虚线框
+  &.share-resource-actions__tag-option--locked {
+    cursor: not-allowed;
+    border-style: dashed;
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    &:hover {
+      border-color: var(--color-border-base);
+    }
+
+    &.share-resource-actions__tag-option--active {
+      border-color: color-mix(in srgb, var(--ice-color-primary) 45%, transparent);
+      background: transparent;
+      color: color-mix(in srgb, var(--ice-color-primary) 70%, var(--color-text-secondary));
+    }
+  }
+}
+
+.share-resource-actions__tag-lock-hint {
+  margin: 0 0 var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+// ========== 刮削来源选择弹窗 ==========
+.share-resource-actions__enrich-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+}
+
+.share-resource-actions__enrich-source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ice-color-primary);
+    background: var(--ice-color-primary-01);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.share-resource-actions__enrich-source-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+.share-resource-actions__enrich-source-desc {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+
+// dropdown 形态（表格操作列）：只渲染「更多操作」触发钮，菜单体挂在 Popover
+.share-resource-actions--dropdown {
+  display: inline-flex;
+}
+
+// 「更多操作」下拉菜单去默认描边（2026-10-22 行内样式收敛）
+.share-resource-actions__menu {
+  border: none;
+}

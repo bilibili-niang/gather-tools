@@ -1,0 +1,53 @@
+{
+  "quiz": {
+    "ui": {
+      "theme": "Theme",
+      "status": "Status",
+      "allThemes": "All themes",
+      "allStatuses": "All statuses",
+      "detail": "Details",
+      "detailTitle": "Quiz Records",
+      "detailTitleWithTheme": "Quiz Records · {theme}",
+      "loading": "Loading…",
+      "noData": "No data",
+      "anonymous": "Anonymous",
+      "notAnalyzed": "Analysis not completed",
+      "durationValue": "{seconds}s",
+      "answerValue": "Answer: {key} · {text}",
+      "notAnswered": "Not answered",
+      "appTitle": "AI Personality Analysis",
+      "appDesc": "Pick a theme; AI generates 10 multiple-choice questions. Submit all answers for your personalized report.",
+      "home": "Home",
+      "nicknamePlaceholder": "Nickname (optional, shown in your report)",
+      "submitAnalysis": "Submit answers & generate report",
+      "remainingQuestions": "{count} questions left"
+    },
+    "col": {
+      "time": "Time",
+      "nickname": "Nickname",
+      "questionCount": "Questions",
+      "duration": "Duration",
+      "operation": "Actions"
+    },
+    "status": {
+      "questioning": "In progress",
+      "answered": "Pending analysis",
+      "analyzed": "Analyzed",
+      "failed": "Analysis failed"
+    },
+    "theme": {
+      "persona": {
+        "name": "Personality",
+        "description": "10 scenario questions that reveal your personality and behavior patterns"
+      },
+      "character": {
+        "name": "Character Archetype",
+        "description": "\"What would you do\" scenarios that find the archetype you resemble most"
+      },
+      "love": {
+        "name": "Relationship Style",
+        "description": "10 romantic scenarios that analyze how you relate in close relationships"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+.card-link-container {
+	display: flex;
+	gap: 20px;
+	padding: 20px 0;
+	overflow-x: auto;
+	flex-wrap: nowrap;
+
+	.card-link-item {
+		display: flex;
+		flex-direction: column;
+		background: var(--ice-color-bg-300);
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		padding: 20px;
+		text-decoration: none;
+		color: var(--color-text-base);
+		transition: all 0.3s ease;
+		min-width: 300px;
+		max-width: 300px;
+
+		&:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+		}
+
+		&.cursor-pointer {
+			cursor: pointer;
+		}
+
+		.card-link-image {
+			margin-bottom: 15px;
+			width: 100%;
+			height: 160px;
+			overflow: hidden;
+			border-radius: 4px;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.3s ease;
+			}
+
+			&:hover img {
+				transform: scale(1.05);
+			}
+		}
+
+		.card-link-content {
+			flex: 1;
+
+			.card-link-title {
+				margin: 0 0 10px 0;
+				font-size: 18px;
+				font-weight: 600;
+				color: var(--color-text-base);
+			}
+
+			.card-link-description {
+				margin: 0;
+				font-size: 14px;
+				color: var(--color-text-secondary);
+				line-height: 1.5;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				transition: all 0.3s ease;
+			}
+		}
+
+		&:hover {
+			.card-link-content {
+				.card-link-description {
+					-webkit-line-clamp: unset;
+					overflow: visible;
+					line-height: 1.3;
+				}
+			}
+		}
+	}
+}
+
+// 响应式调整
+@media (max-width: 768px) {
+	.card-link-container {
+		flex-wrap: wrap;
+
+		.card-link-item {
+			min-width: 100%;
+			max-width: 100%;
+		}
+	}
+}

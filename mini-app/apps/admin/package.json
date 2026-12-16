@@ -1,0 +1,56 @@
+{
+  "name": "@pkg/admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "微信小程序应用 - Taro + Vue 3",
+  "templateInfo": {
+    "name": "vue3-pinia",
+    "typescript": true,
+    "css": "sass"
+  },
+  "scripts": {
+    "========== 开发命令 ==========": "",
+    "adminMini:dev:weapp": "taro build --type weapp --watch",
+    "adminMini:dev:h5": "taro build --type h5 --watch",
+    "adminMini:dev:swan": "taro build --type swan --watch",
+    "adminMini:dev:alipay": "taro build --type alipay --watch",
+    "adminMini:dev:tt": "taro build --type tt --watch",
+    "adminMini:dev:qq": "taro build --type qq --watch",
+    "adminMini:dev:rn": "taro build --type rn --watch",
+    "adminMini:dev:quickapp": "taro build --type quickapp --watch",
+
+    "========== 测试版本命令 ==========": "",
+    "adminMini:dev:weapp:test": "taro build --type weapp --env production --mode test --watch",
+    "adminMini:dev:weapp:compress": "taro build --type weapp --watch --env production --mode test",
+
+    "========== 构建命令 ==========": "",
+    "adminMini:build:weapp": "taro build --type weapp",
+    "adminMini:build:h5": "taro build --type h5",
+    "adminMini:build:swan": "taro build --type swan",
+    "adminMini:build:alipay": "taro build --type alipay",
+    "adminMini:build:tt": "taro build --type tt",
+    "adminMini:build:qq": "taro build --type qq",
+    "adminMini:build:rn": "taro build --type rn",
+    "adminMini:build:quickapp": "taro build --type quickapp"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "keywords": [
+    "taro",
+    "小程序",
+    "wechat",
+    "vue3"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@pkg/styles": "workspace:*",
+    "@pkg/utils": "workspace:*",
+    "@pkg/deck": "workspace:*",
+    "taro-code": "^4.0.1",
+    "mockjs": "^1.1.0"
+  }
+}

@@ -1,0 +1,153 @@
+/* 投递追踪页 (2026-11-12 扩展⑧): 简单卡片列表 + 状态筛选 */
+
+.resume-deliver-page {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--spacing) * 4);
+	padding: calc(var(--spacing) * 4);
+	max-width: 960px;
+	margin: 0 auto;
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: calc(var(--spacing) * 3);
+
+		.status-filter {
+			width: 160px;
+		}
+	}
+
+	&__body.is-loading {
+		opacity: 0.6;
+		pointer-events: none;
+	}
+
+	.deliver-empty {
+		padding: calc(var(--spacing) * 12) 0;
+		text-align: center;
+		color: var(--color-text-secondary);
+		font-size: 14px;
+	}
+
+	.deliver-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: calc(var(--spacing) * 3);
+	}
+
+	.deliver-card {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing) * 2);
+		padding: calc(var(--spacing) * 3.5);
+		background: var(--ice-color-bg-100);
+		border: 1px solid var(--color-border-base);
+		border-radius: var(--radius-lg, 10px);
+		transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+		&:hover {
+			border-color: var(--ice-color-primary-300);
+			box-shadow: 0 4px 14px color-mix(in srgb, var(--color-text-base) 10%, transparent);
+		}
+
+		&__head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: calc(var(--spacing) * 2);
+
+			.company {
+				font-weight: 600;
+				font-size: 15px;
+				color: var(--color-text-base);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.status-tag {
+				flex-shrink: 0;
+				padding: 2px 10px;
+				font-size: 12px;
+				border-radius: 999px;
+				background: var(--ice-color-bg-300);
+				color: var(--color-text-secondary);
+
+				/* 状态色: 投递中蓝 / 已查看青 / 约面紫 / 已拒红 / offer 绿 (antd 合法预设语义) */
+				&.status-0 { background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent); color: var(--ice-color-primary-600); }
+				&.status-1 { background: color-mix(in srgb, #13c2c2, transparent 88%); color: #0e8f8f; }
+				&.status-2 { background: color-mix(in srgb, #722ed1, transparent 88%); color: #5b21b6; }
+				&.status-3 { background: color-mix(in srgb, var(--ice-color-danger) 10%, transparent); color: var(--ice-color-danger); }
+				&.status-4 { background: color-mix(in srgb, var(--ice-color-success, #30a46c) 12%, transparent); color: var(--ice-color-success, #30a46c); }
+			}
+		}
+
+		&__meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+			font-size: 12px;
+			color: var(--color-text-secondary);
+		}
+
+		&__actions {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: calc(var(--spacing) * 2);
+			margin-top: calc(var(--spacing) * 1);
+
+			.status-select {
+				flex: 1;
+				max-width: 140px;
+			}
+		}
+	}
+}
+
+/* 新增投递弹窗 (页面级, 同 create 页 pdf-modal 形态) */
+.deliver-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: color-mix(in srgb, var(--color-text-base) 35%, transparent);
+
+	.modal-card {
+		width: 380px;
+		max-width: calc(100vw - 32px);
+		background: var(--ice-color-bg-100);
+		border: 1px solid var(--color-border-base);
+		border-radius: var(--radius-lg, 10px);
+		box-shadow: 0 10px 24px color-mix(in srgb, var(--color-text-base) 25%, transparent);
+		padding: calc(var(--spacing) * 4);
+	}
+
+	.modal-title {
+		font-weight: 600;
+		margin-bottom: calc(var(--spacing) * 3);
+	}
+
+	.modal-body {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing) * 3);
+	}
+
+	.field-label {
+		font-size: 12px;
+		color: var(--color-text-secondary);
+		margin-bottom: 4px;
+	}
+
+	.modal-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: calc(var(--spacing) * 2);
+		margin-top: calc(var(--spacing) * 3);
+	}
+}

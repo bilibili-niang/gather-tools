@@ -1,0 +1,346 @@
+/**
+ * 控制面板样式 — 极简工具栏
+ */
+
+.control-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+
+  // 工具栏
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 24px;
+    height: 52px;
+    background: var(--car3d-ink-70);
+    backdrop-filter: blur(40px);
+    border-top: 1px solid var(--car3d-white-06);
+  }
+
+  &__tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--car3d-white-45);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+
+    &:hover {
+      color: var(--car3d-white-80);
+      background: var(--car3d-white-06);
+    }
+
+    &--active {
+      color: var(--car3d-white);
+      background: var(--car3d-white-10);
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 2px;
+        background: var(--car3d-white);
+        border-radius: 1px;
+      }
+    }
+  }
+
+  &__tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__tab-label {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  // 浮动内容面板
+  &__dropdown {
+    position: absolute;
+    bottom: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 360px;
+    max-width: 480px;
+    background: var(--car3d-ink-80);
+    backdrop-filter: blur(40px);
+    border: 1px solid var(--car3d-white-08);
+    border-radius: 12px;
+    padding: 20px;
+    opacity: 1;
+    transform-origin: bottom center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  &__section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--car3d-white-40);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  // 车门控制
+  &__door-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  &__door-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 10px 8px;
+    background: var(--car3d-white-04);
+    border: 1px solid var(--car3d-white-06);
+    border-radius: 8px;
+    color: var(--car3d-white-70);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--car3d-white-08);
+      border-color: var(--car3d-white-12);
+    }
+
+    &--open {
+      background: var(--car3d-white-10);
+      border-color: var(--car3d-white-20);
+      color: var(--car3d-white);
+    }
+
+    &--animating {
+      background: var(--car3d-amber-08);
+      border-color: var(--car3d-amber-20);
+      color: var(--car3d-amber-90);
+    }
+  }
+
+  &__door-label {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &__door-state {
+    font-size: 10px;
+    color: var(--car3d-white-35);
+  }
+
+  &__door-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__action-btn {
+    flex: 1;
+    padding: 8px;
+    background: var(--car3d-white-06);
+    border: 1px solid var(--car3d-white-10);
+    border-radius: 6px;
+    color: var(--car3d-white-70);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--car3d-white-12);
+      color: var(--car3d-white);
+    }
+  }
+
+  // 灯光控制
+  &__light-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__light-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--car3d-white-03);
+    border-radius: 8px;
+  }
+
+  &__light-label {
+    font-size: 13px;
+    color: var(--car3d-white-70);
+  }
+
+  &__light-toggle {
+    padding: 4px 12px;
+    background: var(--car3d-white-06);
+    border: 1px solid var(--car3d-white-08);
+    border-radius: 4px;
+    color: var(--car3d-white-50);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &--on {
+      background: var(--car3d-white-12);
+      border-color: var(--car3d-white-20);
+      color: var(--car3d-white);
+    }
+  }
+
+  // 引擎控制
+  &__engine {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__engine-status,
+  &__engine-rpm {
+    font-size: 13px;
+    color: var(--car3d-white-60);
+  }
+
+  &__engine-btn {
+    padding: 10px;
+    background: var(--car3d-white-06);
+    border: 1px solid var(--car3d-white-10);
+    border-radius: 8px;
+    color: var(--car3d-white-80);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--car3d-white-12);
+      color: var(--car3d-white);
+    }
+  }
+
+  // 气流控制
+  &__airflow {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__airflow-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--car3d-white-70);
+  }
+
+  &__airflow-speed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--car3d-white-60);
+
+    input[type="range"] {
+      width: 100%;
+      height: 3px;
+      background: var(--car3d-white-10);
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+
+      &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        background: var(--car3d-white);
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 6px var(--car3d-white-30);
+      }
+    }
+  }
+
+  &__airflow-density {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__density-options {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__density-btn {
+    flex: 1;
+    padding: 6px;
+    background: var(--car3d-white-04);
+    border: 1px solid var(--car3d-white-06);
+    border-radius: 4px;
+    color: var(--car3d-white-50);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &--active {
+      background: var(--car3d-white-10);
+      border-color: var(--car3d-white-15);
+      color: var(--car3d-white);
+    }
+  }
+
+  // 配色控制
+  &__color {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__color-label {
+    font-size: 13px;
+    color: var(--car3d-white-60);
+  }
+
+  &__color-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__color-placeholder {
+    padding: 16px;
+    background: var(--car3d-white-03);
+    border-radius: 8px;
+    text-align: center;
+    color: var(--car3d-white-30);
+    font-size: 12px;
+    width: 100%;
+  }
+}

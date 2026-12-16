@@ -1,0 +1,96 @@
+.doodle-test-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--ice-color-text);
+}
+
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.test-card {
+  position: relative;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--ice-color-bg-container);
+  border: 1px solid var(--ice-color-border);
+  min-height: 160px;
+
+  h3 {
+    margin: 16px 0 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ice-color-text);
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ice-color-text-secondary);
+  }
+}
+
+.star-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.animation-test {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--ice-color-bg-container);
+  border: 1px solid var(--ice-color-border);
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ice-color-text);
+  }
+}
+
+.anim-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doodle-btn {
+  padding: 8px 16px;
+  border: 2px solid var(--doodle-marker-yellow);
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--ice-color-text);
+
+  &:hover {
+    transform: rotate(-2deg) scale(1.05);
+    background: rgba(255, 235, 59, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.doodle-btn-accent {
+  border-color: var(--doodle-marker-red);
+  
+  &:hover {
+    background: rgba(239, 83, 80, 0.1);
+  }
+}

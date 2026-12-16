@@ -1,0 +1,29 @@
+.w_boolean {
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: calc(($jsf-ui-component-height - 22px) / 2);
+  &.#{$prefix}-switch-small {
+    margin-top: calc(($jsf-ui-component-height - 16px) / 2);
+  }
+  // 统一轨道背景色，与全局 UI 变量保持一致
+  :where(.#{$prefix}-switch) {
+    background-color: $ui-switch-bg;
+    transition: background-color 0.2s ease;
+  }
+  :where(.#{$prefix}-switch:hover) {
+    background-color: $ui-switch-bg-hover;
+  }
+  // 保持小圆点为白色，提升对比度
+  :where(.#{$prefix}-switch .#{$prefix}-switch-handle) {
+    background-color: #fff;
+  }
+  .#{$prefix}-switch-handle {
+    border-radius: 50% !important;
+  }
+}
+.w_boolean-wrap {
+  height: $jsf-ui-component-height;
+  .#{$prefix}-switch-checked {
+    background: var(--ice-color-primary);
+  }
+}

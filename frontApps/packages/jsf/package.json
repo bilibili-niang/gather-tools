@@ -1,0 +1,21 @@
+{
+  "name": "@pkg/jsf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "peerDependencies": {
+    "ant-design-vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@pkg/core": "workspace:*",
+    "@pkg/styles": "workspace:*",
+    "@types/jsonpath": "^0.2.4",
+    "json-schema": "^0.4.0"
+  },
+  "dependencies": {
+    "ant-design-vue": "workspace:*",
+    "jsonpath": "^1.1.1"
+  }
+}

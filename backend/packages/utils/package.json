@@ -1,0 +1,31 @@
+{
+  "name": "@behind/utils",
+  "version": "0.1.0",
+  "private": true,
+  "description": "后端工具包 - 通用工具函数和辅助方法",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "module": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "========== 构建命令 ==========": "",
+    "build": "tsc",
+    "build:clean": "rimraf dist && tsc",
+
+    "========== 类型检查命令 ==========": "",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "backend",
+    "utils",
+    "common",
+    "helpers"
+  ],
+  "author": "",
+  "license": "ISC"
+}

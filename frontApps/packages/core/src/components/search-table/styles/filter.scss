@@ -1,0 +1,220 @@
+/* ================================================================
+ *  筛选区域 —— 极简线条风格
+ *  与原版差异：无背景色块、无圆角容器、无毛玻璃效果
+ * ================================================================ */
+
+.st-filter {
+	display: flex;
+	margin-top: 0;
+	margin-bottom: 0;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3) calc(var(--spacing) * 1);
+	background: var(--ice-color-bg-300);
+
+	&.--full .st-filter-fold-icon { transform: rotate(180deg); }
+}
+
+/* ---- 筛选项：紧凑排列 ---- */
+.st-filter-item {
+	flex-shrink: 0;
+	width: 25%;
+	max-width: 420px;
+	padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5) calc(var(--spacing) * 0.5) 0;
+	position: relative;
+
+	// 窄屏 25% 每项仅 ~80px，下拉/日期控件挤成小条——两列，更窄单列（2026-10-09 移动端审查）
+	@media (max-width: 768px) {
+		width: 50%;
+	}
+
+	@media (max-width: 540px) {
+		width: 100%;
+		max-width: none;
+	}
+}
+
+/* ---- 搜索按钮行 ---- */
+.st-filter-search {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	gap: calc(var(--spacing) * 2);
+	padding: calc(var(--spacing) * 0.5) 0 0 calc(var(--spacing) * 1);
+}
+
+/* ---- 展开/收起链接 ---- */
+.st-filter-fold {
+	height: 28px;
+	border-radius: var(--radius-md);
+	padding: 0 calc(var(--spacing) * 2.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spacing);
+	font-size: 13px;
+	font-weight: var(--font-weight-medium);
+	color: var(--ice-color-primary);
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+	background: transparent;
+	border: none;
+
+	&:hover { opacity: 0.65; }
+}
+
+.st-filter-fold-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transform: rotate(0deg);
+	transition: transform 0.2s ease;
+
+	&.--expanded { transform: rotate(180deg); }
+}
+
+/* ---- 按钮 ---- */
+.st-filter-btn {
+	height: 32px;
+	border-radius: var(--radius-md);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--spacing);
+	padding: 0 calc(var(--spacing) * 4);
+	min-width: 60px;
+	font-size: 13px;
+	font-weight: var(--font-weight-medium);
+	border: none;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* ================================================================
+ *  范围条件（大小比较）
+ * ================================================================ */
+.st-size-condition {
+	display: flex;
+	gap: calc(var(--spacing) * 1.5);
+	align-items: center;
+	width: 100%;
+	padding: 0 var(--spacing);
+	line-height: 1;
+
+	label { margin: 0 !important; }
+
+	.ice-select {
+		.ice-select-selector {
+			background: transparent !important;
+			border: none !important;
+			box-shadow: none !important;
+		}
+		&:not(.ice-select-disabled):hover .ice-select-selector,
+		&.ice-select-focused .ice-select-selector,
+		&.ice-select-open .ice-select-selector,
+		&.ice-select-focused:not(.ice-select-disabled):not(.ice-select-customize-input) .ice-select-selector {
+			border-color: transparent !important;
+			border: none !important;
+			box-shadow: none !important;
+			outline: none !important;
+		}
+	}
+
+	.ice-input-number {
+		background: transparent !important;
+		border: none !important;
+		box-shadow: none !important;
+		&:hover, &:focus, &.ice-input-number-focused, &.ice-input-number-focused:hover {
+			border-color: transparent !important;
+			border: none !important;
+			box-shadow: none !important;
+			outline: none !important;
+		}
+	}
+
+	.ice-input-number-handler-wrap,
+	.ice-input-number-handler { display: none !important; }
+	.ice-input-number-input-wrap { height: 100%; }
+	.ice-input-number-input { color: inherit; height: 34px; }
+}
+
+.st-size-condition__op-wrap {
+	width: 90px;
+	flex: 0 0 90px;
+
+	.ice-select-item { padding: 0 !important; }
+	.ice-select-arrow { display: none !important; }
+}
+
+.st-size-condition__val-wrap {
+	flex: 1;
+	min-width: 0;
+	.ice-input-number { width: 100%; }
+}
+
+/* ================================================================
+ *  筛选控件字段 —— 底部下划线风格（非背景块）
+ *  与原版核心差异：无背景色、无毛玻璃、无内嵌 label 卡片
+ * ================================================================ */
+.st-filter .st-filter-item .st-filter-field {
+	width: 100%;
+	height: 34px !important;
+	border-radius: 0;
+	background: transparent !important;
+	border: none;
+	border-bottom: 1.5px solid var(--color-border-base);
+	line-height: 34px;
+	color: var(--color-text-base);
+	display: flex;
+	align-items: center;
+	position: relative;
+	transition: border-color 0.2s ease;
+
+	&:hover { border-bottom-color: var(--color-text-tertiary); }
+
+	/* ---- Label：小字置左 ---- */
+	& > label {
+		flex-shrink: 0;
+		font-size: 12px;
+		font-weight: var(--font-weight-medium);
+		margin: 0 calc(var(--spacing) * 2.5) 0 0;
+		white-space: nowrap;
+		color: var(--color-text-secondary);
+	}
+
+	/* 聚焦态：蓝色下划线 */
+	&.--focus {
+		border-bottom-color: var(--ice-color-primary);
+	}
+}
+
+[theme="dark"], [data-theme="dark"], :root[data-theme="dark"] {
+	.st-filter .st-filter-item .st-filter-field {
+		background: transparent !important;
+		border-bottom-color: var(--color-text-base);
+		&:hover { border-bottom-color: var(--color-text-secondary); }
+		&.--focus { border-bottom-color: var(--ice-color-primary-400); }
+		> label { color: var(--color-text-tertiary); }
+	}
+}
+
+[theme="light"], [data-theme="light"], :root[data-theme="light"] {
+	.st-filter-btn {
+		.ice-icon { color: currentColor; }
+		svg { fill: currentColor; }
+	}
+}
+
+/* ================================================================
+ *  filter 公共原子类 - 行内样式抽离
+ * ================================================================ */
+
+/* filter 警告字段（filter.tsx#L164） */
+.st-filter-field-warning {
+	color: var(--ice-color-warning);
+}
+
+/* filter 搜索按钮内 ice-icon 垂直居中（filter.tsx#L257） */
+.st-filter-btn .ice-icon {
+	vertical-align: middle;
+}

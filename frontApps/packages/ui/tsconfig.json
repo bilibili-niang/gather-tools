@@ -1,0 +1,36 @@
+{
+  // @pkg/ui 独立 typecheck（2026-12-01 技术债清偿）：让包内 `vue-tsc --noEmit` 可独立运行。
+  // 此前无 tsconfig，只能经 admin 侧 typecheck 间接覆盖（admin 程序经 import 链拉入本包源码）。
+  // 单项目不用 composite/--build（那是 admin 多引用方案的需要；composite 还会触发 TS2742
+  // declaration 可移植性检查，vue-types 推断类型必然中招——本包从不发射自己的 .d.ts，
+  // 消费方一律经 import 链吃源码）。
+  // 口径对齐 apps/admin/tsconfig.app.json（同一 @vue/tsconfig 预设、同一 antd 双解析链修复）：
+  //   ant-design-vue 指向 pnpm store 官方包 d.ts（批 O 结论：指 fork 源码会把整棵 components/ 拖进编译 → 1423 错），
+  //   Vite 侧仍从 workspace fork 解析——两条链各司其职，改一处须两处同步。
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["src/**/*"],
+  // 死脚手架（不进 lib.ts 导出图、admin 程序亦不含）：dev 入口/路由/未接线的 vuetify 插件。
+  // ⚠️ 勿把 plugins/**、test-float 加进来——lib.ts 显式导出（TS6307 会报 file not listed）。
+  "exclude": ["src/main.ts", "src/App.vue", "src/router/**", "src/plugins/vuetify.ts"],
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "allowImportingTsExtensions": true,
+    // 对齐 apps/admin/tsconfig.app.json：0.7 基座默认 true，会把存量 value import 报 TS1484
+    "verbatimModuleSyntax": false,
+    // dom 预设 types 为空；补 vite/client 以声明 *.scss/*.css/*.svg 等 Vite 资源模块
+    // （src 内 40+ 处 `import "./index.scss"` 依赖此声明）；
+    // node 与 admin 同口径（@pkg/utils 链上的 process 全局）
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "ant-design-vue": [
+        "../../node_modules/.pnpm/ant-design-vue@4.2.6_vue@3.5.39_typescript@5.3.3_/node_modules/ant-design-vue"
+      ],
+      "ant-design-vue/*": [
+        "../../node_modules/.pnpm/ant-design-vue@4.2.6_vue@3.5.39_typescript@5.3.3_/node_modules/ant-design-vue/*"
+      ]
+    }
+  }
+}

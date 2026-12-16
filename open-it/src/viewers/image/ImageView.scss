@@ -1,0 +1,65 @@
+// 图片查看器样式（TSX 全局类名，img- 前缀收口）
+.image-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.img-toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--oi-space-2, 8px);
+  padding: var(--oi-space-1, 4px) var(--oi-space-4, 16px);
+  border-bottom: 1px solid var(--oi-border);
+  background: var(--oi-bg-raised);
+  color: var(--oi-fg-muted, #888);
+  font-size: 12px;
+}
+
+.img-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--oi-border);
+  border-radius: 4px;
+  background: none;
+  color: var(--oi-text);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+
+  &:hover {
+    border-color: var(--oi-accent);
+    color: var(--oi-accent);
+  }
+}
+
+.img-error {
+  margin: 0;
+  padding: var(--oi-space-4, 16px);
+  color: #e5484d;
+  font-size: 13px;
+}
+
+.img-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #3a3a3f 40%, var(--oi-bg));
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.img-canvas {
+  transform-origin: center center;
+  transition: none;
+  user-select: none;
+  image-rendering: auto;
+  max-width: none;
+}

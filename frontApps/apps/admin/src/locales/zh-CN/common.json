@@ -1,0 +1,100 @@
+{
+  "common": {
+    "langName": "简体中文",
+    "search": "搜索",
+    "reset": "重置",
+    "confirm": "确定",
+    "cancel": "取消",
+    "close": "关闭",
+    "more": "更多",
+    "collapse": "收起",
+    "open": "打开",
+    "copy": "复制",
+    "copied": "已复制",
+    "loading": "加载中…",
+    "noData": "暂无数据",
+    "back": "返回",
+    "openNavMenu": "打开导航菜单",
+    "collapseSidebar": "收起侧边栏",
+    "expandSidebar": "展开侧边栏",
+    "redirecting": "正在跳转到装修页...",
+    "cronPreset": {
+      "everyMinute": "每分钟",
+      "every5Min": "每 5 分钟",
+      "every30Min": "每 30 分钟",
+      "hourly": "每小时",
+      "daily9": "每天 9 点",
+      "daily3am": "每天凌晨 3 点",
+      "weekday9": "工作日 9 点"
+    },
+    "cronStatus": {
+      "idle": "空闲",
+      "running": "运行中",
+      "paused": "已暂停",
+      "error": "异常"
+    },
+    "cronLogStatus": {
+      "running": "执行中",
+      "success": "成功",
+      "failed": "失败",
+      "timeout": "超时"
+    },
+    "crawlStatus": {
+      "pending": "待处理",
+      "running": "执行中",
+      "success": "已完成",
+      "failed": "失败",
+      "canceled": "已中断"
+    },
+    "gotIt": "知道了",
+    "userDefault": "用户",
+    "msg": {
+      "start": "启动",
+      "finish": "完成",
+      "resource": "资源 {id}",
+      "itemNo": "第 {no} 条",
+      "treeBuilt": "✓ 已建树",
+      "treeUnchanged": "无树/未变",
+      "fileCount": "{n} 个文件",
+      "noSteps": "该运行没有步骤记录",
+      "noLogDetail": "没有可回查的执行明细（日志超出保留期或任务较旧）",
+      "collapseDetail": "收起明细 ▴",
+      "expandDetail": "展开明细 ▾",
+      "title": "消息通知",
+      "unread": "{n} 条未读",
+      "markAllRead": "全部已读",
+      "clearRead": "清空已读",
+      "empty": "暂无消息，任务开始与完成的通知会出现在这里",
+      "loadMore": "加载更多",
+      "noMore": "没有更多了"
+    },
+    "themeToggle": {
+      "toastDark": "已切换深色模式",
+      "toastLight": "已切换浅色模式",
+      "switchToLight": "切换为浅色模式",
+      "switchToDark": "切换为深色模式",
+      "colorTitle": "主题色",
+      "switchColor": "切换主题色"
+    }
+  },
+  "lang": {
+    "switch": "切换语言"
+  },
+  "seo": {
+    "siteName": "攒点工具",
+    "landingTitle": "攒点工具 | 资源分享社区",
+    "landingDescription": "发现并分享全网优质网盘资源，覆盖阿里云盘、夸克、百度网盘、115、123 盘、蓝奏云等主流平台。攒点工具——慢慢攒起来的实用工具集合。",
+    "landingKeywords": "攒点工具,工具集合,资源分享,网盘,阿里云盘,夸克,百度网盘,115,123盘,蓝奏云,影视,社区",
+    "welcomeTitle": "攒点工具 | 欢迎",
+    "welcomeDescription": "欢迎来到攒点工具——慢慢攒起来的实用工具集合。",
+    "welcomeKeywords": "攒点工具,工具集合,欢迎,资源分享,网盘",
+    "sharePublicTitle": "分享详情 | 攒点工具",
+    "sharePublicDescription": "查看网盘资源详情、提取码与链接检测状态，一键打开网盘链接。",
+    "shareDetailTitle": "{title} | 攒点工具",
+    "shareDetailDescription": "{title}——网盘资源详情、提取码与链接可用状态。",
+    "shareWorkTitle": "{title} | 攒点工具",
+    "shareWorkDescription": "{title}——相关网盘资源与作品详情。",
+    "blogDetailTitle": "{title} | 攒点工具",
+    "blogDetailDescription": "{title}——攒点工具社区文章。"
+  }
+}

@@ -1,0 +1,276 @@
+@import '@/styles/design-tokens.scss';
+
+// sans 字体栈：--font-sans 全仓无定义（幽灵变量），固化为与 @pkg/styles base.scss 一致的字面量栈
+$weather-font-sans: Inter, -apple-system, San Francisco, 'Noto sans SC', 'Microsoft YaHei', sans-serif;
+
+// WeatherDayCard —— 板报式：左侧 4px accent 竖条 + 2px 实线边框 + hover 硬阴影错位
+.weather-day-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.weather-day-card__surface {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.2fr) minmax(160px, 0.9fr) auto;
+  align-items: center;
+  gap: $spacing-xl;
+  padding: $spacing-3xl ($spacing-3xl + $spacing-sm);
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  overflow: hidden;
+  transition:
+    box-shadow $duration-fast cubic-bezier(0, 0, 0.2, 1),
+    border-color $duration-fast cubic-bezier(0, 0, 0.2, 1),
+    transform $duration-fast cubic-bezier(0, 0, 0.2, 1);
+
+  // hover 渐变叠加层（参照 holiday __card::before）
+  &::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    left: 2px;
+    background: linear-gradient(to right, transparent 20%, var(--board-accent));
+    background-size: 250%;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    transition:
+      opacity $duration-fast cubic-bezier(0, 0, 0.2, 1),
+      background-size $duration-fast cubic-bezier(0, 0, 0.2, 1);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @media (max-width: $breakpoint-xl) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// 左侧 4px accent 竖条（参照 holiday __card::after）
+.weather-day-card__surface::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--board-accent);
+  z-index: 1;
+}
+
+.weather-day-card:hover .weather-day-card__surface {
+  border-color: var(--board-accent);
+  box-shadow: 4px 4px 0 var(--board-line);
+
+  &::before {
+    opacity: 0.12;
+    background-size: 175%;
+  }
+}
+
+.weather-day-card--expanded .weather-day-card__surface {
+  border-color: var(--board-accent);
+  box-shadow: 4px 4px 0 var(--board-line);
+}
+
+.weather-day-card__date-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.weather-day-card__date {
+  font-family: var(--board-title);
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: var(--board-text);
+  letter-spacing: -0.3px;
+}
+
+.weather-day-card__date::first-letter {
+  color: var(--board-accent);
+}
+
+.weather-day-card__label {
+  font-family: $weather-font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.weather-day-card__visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xl;
+}
+
+.weather-day-card__icon-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-xl;
+  position: relative;
+
+  // 内嵌 accent multiply 叠层（参照 holiday hero-date::after）
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    border-radius: calc(#{$radius-xl} - 4px);
+    background-color: var(--board-accent);
+    mix-blend-mode: multiply;
+    opacity: 0.18;
+    z-index: 0;
+  }
+}
+
+.weather-day-card__icon-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.weather-day-card__desc-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.weather-day-card__desc {
+  font-family: var(--board-title);
+  font-size: $font-size-lg;
+  font-weight: 700;
+  color: var(--board-text);
+}
+
+.weather-day-card__temp-range {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.weather-day-card__temp-main {
+  font-family: var(--board-title);
+  font-size: $font-size-2xl;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--board-accent);
+}
+
+.weather-day-card__temp-sub {
+  font-family: var(--board-title);
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.weather-day-card__summary {
+  position: relative;
+  z-index: 2;
+}
+
+.weather-day-card__summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.weather-day-card__summary-label {
+  font-family: $weather-font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.weather-day-card__summary-value {
+  font-family: $weather-font-sans;
+  font-size: $font-size-md;
+  font-weight: 700;
+  color: var(--board-text);
+}
+
+.weather-day-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-lg;
+
+  @media (max-width: $breakpoint-md) {
+    justify-content: flex-start;
+  }
+}
+
+// 板报式 ghost 按钮：2px 边框 + UPPERCASE + letter-spacing + serif
+.weather-day-card__ghost-button {
+  height: 38px;
+  padding: 0 ($spacing-xl - $spacing-xs);
+  font-family: var(--board-title);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--board-text);
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition:
+    background-color $duration-fast cubic-bezier(0, 0, 0.2, 1),
+    border-color $duration-fast cubic-bezier(0, 0, 0.2, 1),
+    color $duration-fast cubic-bezier(0, 0, 0.2, 1);
+
+  &:hover {
+    color: var(--board-accent);
+    border-color: var(--board-accent);
+    background-color: color-mix(in srgb, var(--board-accent) 4%, transparent);
+  }
+}
+
+.weather-day-card__detail-button {
+  min-width: 104px;
+  height: 42px;
+  padding: 0 ($spacing-xl + $spacing-sm);
+  font-family: var(--board-title);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 2px solid var(--board-accent);
+  border-radius: $radius-sm;
+
+  &:not(:disabled):hover {
+    box-shadow: 4px 4px 0 var(--board-line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

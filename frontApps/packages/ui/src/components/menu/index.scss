@@ -1,0 +1,55 @@
+/**
+ * Menu 主题覆盖（thin wrapper，先例同 pagination/style.scss）：
+ * antd cssinjs 的 colorPrimary 不随 --ice-color-primary 主题选择器联动，且默认选中底
+ * 是固定浅色阶（暗色下刺眼）。这里全部走 CSS 变量：透明度阶梯 --ice-color-primary-0N
+ * 本身是 color-mix 定义、跟随主题色选择器，明暗切换自动成立，无需写 [theme='dark']。
+ * 特异性说明：antd 规则用 :where(<hash>) 归零 hash 段，同元素类链即可覆盖，
+ * 保留少量 !important 兜底 antd 的同级非 :where 规则（与既有封装写法一致）。
+ */
+
+.ice-menu {
+  background: var(--ice-color-bg-300);
+  color: var(--color-text-base);
+}
+
+.ice-menu,
+.ice-menu-submenu-popup .ice-menu {
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+}
+
+.ice-menu-item,
+.ice-menu-submenu-title {
+  color: var(--color-text-base);
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ice-menu-item-icon {
+  color: var(--color-text-secondary) !important;
+}
+
+/* 悬停：非选中叶子项与分组标题 */
+.ice-menu-item:not(.ice-menu-item-selected):hover,
+.ice-menu-submenu-title:hover {
+  background: var(--ice-color-bg-200) !important;
+}
+
+/* 选中态：主色 20% 透明底 + 主色文字（跟随主题色，明暗自适应） */
+.ice-menu-item-selected {
+  background: var(--ice-color-primary-02) !important;
+  color: var(--ice-color-primary) !important;
+  font-weight: 500;
+}
+
+.ice-menu-item-selected > .ice-menu-title-content,
+.ice-menu-submenu-selected > .ice-menu-submenu-title {
+  color: var(--ice-color-primary) !important;
+}
+
+/* 弹出层（折叠态/溢出分组）：跟随主题面板底，去内联边框 */
+.ice-menu-submenu-popup .ice-menu {
+  background: var(--ice-color-bg-300);
+  border: 0;
+  box-shadow: var(--ui-shadow-soft);
+}

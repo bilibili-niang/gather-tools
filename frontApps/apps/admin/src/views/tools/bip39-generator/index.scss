@@ -1,0 +1,30 @@
+// 助记词密码生成器（bip39-generator）页面私有样式
+// 2026-11-03 自 tool-plain.scss 迁出；跨工具共享面板类在 @/components/ToolPageShell/toolPlain.scss
+
+.bip39-pane__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+.bip39-pane__word {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-code, monospace);
+  font-size: 13px;
+}
+
+.bip39-pane__index {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  min-width: 20px;
+  text-align: right;
+}

@@ -1,0 +1,65 @@
+{
+  "setting": {
+    "providerForm": {
+      "fName": "Name", "fApiType": "API type",
+      "builtinHint": "Built-in provider; type cannot be changed",
+      "fEnabled": "Enabled", "fDefault": "Set as default",
+      "fPriority": "Priority (lower number = higher priority)",
+      "serpTitle": "SerpAPI config",
+      "fEndpoint": "Endpoint", "fEngine": "Engine", "fLang": "Language", "fCountry": "Country",
+      "fPerPage": "Results per page",
+      "bochaTitle": "Bocha API config",
+      "fSearchType": "Search type", "fFreshness": "Time range", "fCount": "Result count",
+      "ddgTitle": "DuckDuckGo (built-in · free · no key)",
+      "ddgHint": "DuckDuckGo HTML endpoint is public (no apiKey), but rate-limited (~20-30/min per IP triggers CAPTCHA) — good for dev/debug",
+      "tgTitle": "TG drive-channel search (built-in)",
+      "tgHint": "Search history of subscribed TG drive channels (t.me/s, via CF reverse proxy). Proxy addr reads cron_config telegramChannelMirror; nothing to configure here",
+      "fRegion": "Region", "fMaxResults": "Max results",
+      "fChannels": "Channels (comma-separated, no @)",
+      "fChannelLimit": "Per-channel message cap",
+      "fTimeout": "Timeout (ms)"
+    },
+    "provider": {
+      "pageTitle": "Search API config",
+      "pageDesc": "Manage search APIs used by pan-crawl: SerpAPI and Bocha API.",
+      "addBtn": "Add search API",
+      "tagBuiltin": "Built-in", "tagDefault": "Default", "tagDisabled": "Disabled",
+      "setDefault": "Set default", "testBtn": "Test", "editBtn": "Edit",
+      "builtinDelTip": "Built-in providers can't be deleted (edit config or disable instead)",
+      "lblEngine": "Engine:", "lblLang": "Language:", "lblCountry": "Country:",
+      "lblSearchType": "Search type:", "aiSearch": "AI search", "webSearch": "Web search",
+      "lblFreshness": "Time range:", "lblCount": "Count:",
+      "lblRegion": "Region:", "lblMaxResults": "Max results:", "lblTimeout": "Timeout:",
+    "profile": {
+      "avatar": "Avatar", "account": "Account", "nickname": "Nickname", "phone": "Phone", "email": "Email",
+      "curPwd": "Current password", "newPwd": "New password", "confirmPwd": "Confirm new password",
+      "saveBtn": "Save", "confirmChange": "Confirm change",
+      "unbind": "Unbind", "bindGithub": "Bind GitHub",
+      "notBound": "Not bound", "syncLabel": "Sync profile",
+      "syncTip": "When bound, GitHub avatar & email overwrite this account (nickname & password unaffected)"
+    },
+    "quark": {
+      "desc": "Set the Quark drive login cookie to enable online playback of file-tree videos on share detail pages.",
+      "loading": "Loading…",
+      "configured": "Configured", "notConfigured": "Not configured",
+      "updatedAt": "Updated {time}",
+      "hintBeforePlay": "Play buttons on video rows appear only after configuration",
+      "howto": "How to get: log in pan.quark.cn → F12 devtools → Network → pick any drive request → copy the whole Cookie header below.",
+      "saveCookie": "Save cookie",
+      "cookieHint": "The cookie equals your Quark login session; stored only in this DB for server-side calls. Logging out of Quark invalidates it — copy & save again then."
+    },
+    "gates": {
+      "released": "Released",
+      "desc": "Gate policy for public C-side search. Default matches historical behavior (strict); releasing takes effect immediately.",
+      "loading": "Loading…", "configured": "Configured", "updatedAt": "Updated {time}",
+      "defaultGate": "Default policy",
+      "notSaved": "No config saved yet; running on historical policy",
+      "whitelistTitle": "Share source whitelist (sourceType)",
+      "whitelistDesc": "Which sources may enter public search. manual (test rows) always excluded.",
+      "saveCfg": "Save config",
+      "hint": "Soft-deleted shares (deletedAt) are always invisible and out of scope; home aggregation caches 5 min — up to 5 min to converge after save."
+    },
+    "root": "Redirecting to settings..."
+    }
+  }
+}

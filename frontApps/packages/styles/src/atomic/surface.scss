@@ -1,0 +1,38 @@
+/* =============================================================
+ * 公共「卡片表面」原子类
+ * 用于：顶部工具栏、内容卡片、悬浮面板等需要统一视觉的容器
+ *
+ * 设计令牌全部走 CSS 变量，主题切换自动跟随。
+ * 其它项目 / 组件可直接 class 引入：
+ *   <div class="ice-surface-card">...</div>
+ *
+ * 变体：
+ *   .ice-surface-card             基础白底卡片（含阴影）
+ *   .ice-surface-card--flush      无阴影变体（嵌入式/紧凑场景）
+ *   .ice-surface-card--ghost      透明变体（welcome / landing 整页布局用）
+ * ============================================================= */
+
+.ice-surface-card {
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ui-glass-shadow);
+  transition:
+    box-shadow var(--interaction-transition) var(--interaction-easing),
+    background var(--interaction-transition) var(--interaction-easing);
+}
+
+/* 无阴影变体：仅去掉 box-shadow，保留边框/圆角；
+   适合嵌入式/紧凑容器（嵌套在更大卡片内、紧贴顶栏等），
+   避免阴影叠加产生「重影」 */
+.ice-surface-card--flush {
+  box-shadow: none;
+}
+
+/* 透明变体：用 ice-surface-card 占位但不需要视觉容器时（如 welcome / landing） */
+.ice-surface-card--ghost {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}

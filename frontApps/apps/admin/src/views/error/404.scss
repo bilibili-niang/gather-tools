@@ -1,0 +1,25 @@
+// 404 兜底页样式(独立页,无布局依赖)
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: var(--ice-spacing-md);
+  background: var(--ice-color-bg-200);
+
+  .not-found-page__code {
+    color: var(--ice-color-primary);
+    font-size: 96px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    line-height: 1;
+  }
+
+  .not-found-page__desc {
+    margin: 0;
+    color: var(--color-text-secondary);
+    /* 字面量：--text-base 全仓无定义，var() 解析失败会静默失效（B14 修复）；14px 对齐根字号 */
+    font-size: 14px;
+  }
+}

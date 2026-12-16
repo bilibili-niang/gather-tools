@@ -1,0 +1,115 @@
+@import '@/styles/design-tokens.scss';
+
+// ==================== 热门资源区：真实数据卡片网格 ====================
+.hot-resources-section {
+  padding: clamp(64px, 8vw, 96px) calc(var(--spacing) * 6);
+  background-color: var(--board-paper-alt);
+
+  &__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+
+  &__title {
+    font-family: var(--board-title);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--board-text);
+    margin: 0 0 calc(var(--spacing) * 2);
+
+    &::first-letter {
+      color: var(--board-accent);
+    }
+  }
+
+  &__desc {
+    font-size: var(--text-sm);
+    color: var(--board-text-soft);
+    margin: 0;
+  }
+
+  // 与 share-home__grid 同构：卡片（a.card-wrap）直接作为 grid item 被块化，
+  // aspect-ratio 才能生效
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: clamp(calc(var(--spacing) * 3), 2vw, calc(var(--spacing) * 6));
+    justify-content: center;
+  }
+
+  // 骨架：与 ResourceCard 卡片近似的海报比例块，呼吸动画
+  &__skeleton {
+    aspect-ratio: 3 / 4;
+    max-width: 320px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--board-line-soft);
+    background: color-mix(in srgb, var(--board-text) 4%, transparent);
+    animation: hot-resources-breath 1.6s ease-in-out infinite;
+  }
+
+  &__empty {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--board-text-soft);
+    padding: calc(var(--spacing) * 10) 0;
+  }
+
+  &__more {
+    text-align: center;
+    margin-top: calc(var(--spacing) * 8);
+  }
+
+  &__more-btn {
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 6);
+    background: transparent;
+    border: 2px solid var(--board-line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--text-base);
+    color: var(--board-text);
+    transition: border-color var(--interaction-transition) var(--interaction-easing),
+                color var(--interaction-transition) var(--interaction-easing);
+
+    &:hover {
+      border-color: var(--board-accent);
+      color: var(--board-accent);
+    }
+  }
+}
+
+@keyframes hot-resources-breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hot-resources-section__skeleton {
+    animation: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hot-resources-section {
+    padding: calc(var(--spacing) * 10) calc(var(--spacing) * 3);
+  }
+}
+
+@media (max-width: 640px) {
+  .hot-resources-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 2);
+  }
+}

@@ -1,0 +1,249 @@
+// 研判页（需求 §6）——统计行 + 双列时间线卡片；红涨绿跌色板走 constants/market 语义
+.ice-market-outlook {
+  min-height: 50vh;
+}
+
+// 命中统计行
+.ice-market-outlook__stats {
+  display: flex;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-lg);
+
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+  }
+}
+
+.ice-market-outlook__stat {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+}
+
+.ice-market-outlook__stat-num {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+.ice-market-outlook__stat--rate .ice-market-outlook__stat-num {
+  color: var(--ice-color-primary);
+}
+
+.ice-market-outlook__stat-label {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+// 命中曲线（echarts 容器需定高）
+.ice-market-outlook__curve {
+  margin-bottom: var(--ice-spacing-lg);
+  padding: var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+}
+
+.ice-market-outlook__curve-title {
+  margin-bottom: var(--ice-spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.ice-hit-curve {
+  height: 300px;
+}
+
+// 双列时间线
+.ice-market-outlook__timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ice-spacing-md);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ice-market-outlook__card {
+  padding: var(--ice-spacing-md);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+}
+
+.ice-market-outlook__card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  flex-wrap: wrap;
+}
+
+.ice-market-outlook__date {
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+// 实际涨跌：红涨绿跌（勿反）
+.ice-market-outlook__actual {
+  color: var(--color-text-secondary);
+
+  // 红涨（A股口径，与 constants/market.ts POSITIVE_COLOR 同源）
+  &.ice-market-outlook__actual--up {
+    color: #f5222d;
+  }
+
+  // 绿跌
+  &.ice-market-outlook__actual--down {
+    color: #52c41a;
+  }
+}
+
+.ice-market-outlook__card-body {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  flex-wrap: wrap;
+}
+
+.ice-market-outlook__action {
+  font-weight: 600;
+}
+
+.ice-market-outlook__amount {
+  padding: 0 var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-base);
+  background: var(--ice-color-bg-300);
+}
+
+// 置信度色点：强=红 / 中=橙 / 弱=灰
+.ice-market-outlook__conviction {
+  color: var(--color-text-secondary);
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: var(--ice-spacing-xs);
+    background: var(--color-text-secondary);
+  }
+
+  &[data-conviction='high']::before {
+    background: #f5222d;
+  }
+
+  &[data-conviction='medium']::before {
+    background: #faad14;
+  }
+}
+
+// 逐标的重点段
+.ice-market-outlook__focus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-xs);
+}
+
+.ice-market-outlook__focus-item {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+}
+
+.ice-market-outlook__focus-symbol {
+  flex: 0 0 88px;
+  color: var(--ice-color-primary);
+  font-weight: 600;
+}
+
+.ice-market-outlook__focus-conclusion {
+  color: var(--color-text-base);
+}
+
+// 理由折叠
+.ice-market-outlook__reasons-text {
+  padding: var(--ice-spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-bg-300);
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+}
+
+.ice-market-outlook__risk {
+  color: var(--ice-color-danger);
+  font-size: 13px;
+}
+
+.ice-market-outlook__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: var(--ice-spacing-xl) 0;
+}
+
+.ice-market-outlook__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-md);
+}
+
+.ice-market-outlook__pager-text {
+  color: var(--color-text-secondary);
+}
+
+// 命中率分桶（T0-4）：三组桶行式布局，命中率与随机基准对照着色
+.ice-market-outlook__buckets {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text-base) 10%, transparent);
+  border-radius: 8px;
+}
+
+.ice-market-outlook__bucket-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 4px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ice-market-outlook__bucket-label {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  min-width: 64px;
+}
+
+.ice-market-outlook__bucket-item {
+  color: var(--color-text-secondary);
+}
+
+.ice-market-outlook__bucket-rate {
+  font-weight: 600;
+
+  &[data-rate='good'] {
+    color: var(--market-up);
+  }
+
+  &[data-rate='bad'] {
+    color: var(--market-down);
+  }
+
+  &[data-rate='na'] {
+    color: var(--market-flat);
+  }
+}

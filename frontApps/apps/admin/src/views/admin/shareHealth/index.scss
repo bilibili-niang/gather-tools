@@ -1,0 +1,163 @@
+/**
+ * 资源健康度日报页样式（R11）
+ * 变量体系：--ice-color-*（通用管理后台）
+ */
+@use 'sass:math';
+
+.share-health-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* fillHeight 变体下卡片锁到视口高，页面根 100% 才有确定基准：
+   * 长数据（异常资源 20 行）走 SearchTable 表体内部滚动，不撑高卡片与整页 */
+  height: 100%;
+  min-height: 0;
+}
+
+/* SearchTable 限高链稳定化（先例：admin/share/list）：
+ * st-body 填满 st-container；表体限高只认 st-table-inner 的实测高度，
+ * 滚动唯一化到 antd 表体（scroll.y），外层 area 仅兜底，避免量高抖动双层滚动条 */
+.share-health-page .st-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.share-health-page .st-table-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+.share-health-page .st-table-area .st-table-area {
+  overflow-y: auto;
+}
+
+.share-health-abnormal-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.health-summary {
+  padding: 16px;
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: 8px;
+}
+
+.health-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.health-summary-date {
+  color: var(--color-text-base);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.health-summary-total {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.health-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.health-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--ui-bg-hover);
+  border-radius: 6px;
+
+  &.is-gap .health-card-value {
+    color: var(--ice-color-warning);
+  }
+
+  // 可下钻卡片：hover 提示可点击
+  &.is-clickable {
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      // primary-01 值本身就是完整颜色（color-mix 主色 10%），直接 var 引用、随主题色联动
+      background: var(--ice-color-primary-01);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.share-health-tabs {
+  align-self: flex-start;
+}
+
+.share-health-abnormal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+  margin-bottom: 12px;
+  // Segmented 单行不换行不滚动，7 个类型选项 ~605px 在窄屏必溢出（st-body overflow:hidden 裁剪）——
+  // 工具条放开横向滚动让全部类型可达（2026-10-09 移动端审查 P0 实测）
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.abnormal-reason {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.health-card-value {
+  color: var(--color-text-base);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.health-card-label {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.platform-expand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.platform-row {
+  display: grid;
+  grid-template-columns: 120px repeat(4, 90px);
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+
+  &:not(.platform-row-head):hover {
+    background: var(--ui-bg-hover);
+  }
+
+  &.platform-row-head .platform-cell {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+}
+
+.platform-cell {
+  color: var(--color-text-base);
+  font-size: 13px;
+}

@@ -1,0 +1,20 @@
+/* 非 scoped 全局样式中 ：deep() 会编译成非法选择器整条静默失效（edit/index.scss:33 同坑记载），
+   rowClassName 挂在表格 tr 上，直接写裸类名即可命中 */
+.workflow-runs__row-failed {
+  td {
+    background: color-mix(in srgb, var(--ice-color-danger) 6%, transparent);
+  }
+}
+
+.workflow-runs {
+  height: 100%;
+
+  &__link {
+    color: var(--ice-color-primary);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

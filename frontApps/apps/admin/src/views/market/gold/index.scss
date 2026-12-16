@@ -1,0 +1,143 @@
+/**
+ * 黄金行情页样式（黄金行情监听 M1，.docs/11-12/黄金行情监听需求.md）
+ *
+ * 变量体系：--ice-color-* / --color-text-* 双主题推导；涨跌语义色走 --market-*（common.scss），
+ * DOM 侧 data-change 属性驱动，禁止行内 style 传色（P5 口径延续）。
+ * 布局对齐兄弟页（news/quotes）：根容器零 padding，间距由 MainLayout .bottom-content 统一供给；
+ * 四内容区走 useTabSearchTable 的 st-tabs 标签栏，此处只管顶栏与自定义走势面板。
+ */
+.ice-market-gold {
+  min-height: 50vh;
+
+  // useTabSearchTable 的 config 分支固定 title={null}，但 SearchTable 仍渲染 32px 高的
+  // 空 H2 工具栏（纯空白）；本页未开 columnSettings、toolbar 无内容，直接塌缩消除 tab 下方空隙。
+  // 若日后给本页表格开 columnSettings（入口在 st-toolbar-actions），需改为按内容塌缩而非 display:none。
+  .st-toolbar {
+    display: none;
+  }
+
+  // 分页工具栏（共 N 条 + 分页器）与 tab 的间距收紧：全局 st-footer mt4+pt12 对本页偏松
+  .st-footer {
+    margin-top: 0;
+    padding-top: var(--ice-spacing-sm);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ice-spacing-sm);
+    margin-bottom: var(--ice-spacing-md);
+  }
+
+  &__bar-date {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+
+  // 涨跌语义色（data-change 驱动，与 quotes/events 页同口径）
+  [data-change='up'] {
+    color: var(--market-up);
+  }
+
+  [data-change='down'] {
+    color: var(--market-down);
+  }
+
+  [data-change='flat'] {
+    color: var(--market-flat);
+  }
+
+  &__change {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  // 快照最新价：首屏数字焦点，比同格其余数字重一档；行内单位小字弱化
+  &__price {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--color-text-base);
+  }
+
+  &__price-unit {
+    margin-left: var(--ice-spacing-sm);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+
+  // 异动表「变动」列：prev → curr，等宽数字对齐
+  &__move {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-base);
+  }
+
+  // 历史走势面板（tab 内自定义内容，非 SearchTable）
+  &__trend {
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--radius-lg);
+    background: var(--ice-color-bg-300);
+    padding: var(--ice-spacing-lg);
+  }
+
+  &__trend-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--ice-spacing-sm);
+    margin-bottom: var(--ice-spacing-md);
+  }
+
+  &__trend-hint {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  &__trend-select {
+    width: 180px;
+  }
+
+  // 走势图画布：echarts init 需要确定高度，不给会 0 高不渲染
+  .gold-trend-chart__canvas {
+    height: 320px;
+    width: 100%;
+  }
+
+  &__chart-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 160px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    border: 1px dashed color-mix(in srgb, var(--color-text-base) 10%, transparent);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (max-width: 768px) {
+    &__trend {
+      padding: var(--ice-spacing-md);
+    }
+
+    &__trend-select {
+      width: 100%;
+    }
+
+    &__trend-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
+
+// 黄金消息链接（M4）：继承 market/news 链接口径
+.ice-market-gold__news-link {
+  color: var(--ice-color-primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

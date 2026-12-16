@@ -1,0 +1,109 @@
+@import '@/styles/design-tokens.scss';
+
+// sans 字体栈：--font-sans 全仓无定义（幽灵变量），固化为与 @pkg/styles base.scss 一致的字面量栈
+$weather-font-sans: Inter, -apple-system, San Francisco, 'Noto sans SC', 'Microsoft YaHei', sans-serif;
+
+// HourlyPreview —— 板报式面板：2px 实线 + 顶部 3px dotted 分隔
+.hourly-preview-panel {
+  position: relative;
+  margin-top: $spacing-xl;
+  padding: $spacing-xl;
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.hourly-preview-panel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  border-top: 3px dotted var(--board-line-soft);
+  pointer-events: none;
+}
+
+.hourly-preview-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-md;
+  border-bottom: 3px dotted var(--board-line-soft);
+}
+
+.hourly-preview-panel__title {
+  font-family: var(--board-title);
+  font-size: $font-size-md;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--board-text);
+}
+
+.hourly-preview-panel__title::first-letter {
+  color: var(--board-accent);
+}
+
+.hourly-preview-panel__hint {
+  font-family: $weather-font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.hourly-preview-panel__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: $spacing-lg;
+}
+
+.hourly-preview-panel__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-xl;
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  // item 顶部 dotted 引导线（参照 holiday __card-chips）
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    border-top: 3px dotted var(--board-line-soft);
+    pointer-events: none;
+  }
+}
+
+.hourly-preview-panel__time {
+  font-family: $weather-font-sans;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.hourly-preview-panel__temp {
+  font-family: var(--board-title);
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: var(--board-text);
+}
+
+.hourly-preview-panel__extra {
+  font-family: $weather-font-sans;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,204 @@
+/**
+ * 定时任务管理页样式
+ *
+ * 颜色统一用现有 CSS 变量（--ice-color-* / --color-text-* / --color-border-*），
+ * 透明度用 color-mix()；类名完整书写（不用 &__ 缩写）。
+ * 间距/字号/圆角遵循项目现有页面（如 pan-crawl）的 px 惯例。
+ */
+
+.cron-job-list {
+  color: var(--color-text-base);
+}
+
+// ============ 任务表单弹层 ============
+
+.cron-job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.cron-job-form__field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cron-job-form__field--switch {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cron-job-form__label {
+  font-size: 13px;
+  color: var(--color-text-base);
+}
+
+.cron-job-form__required {
+  margin-left: 2px;
+  color: var(--ice-color-danger);
+}
+
+.cron-job-form__control {
+  width: 100%;
+}
+
+.cron-job-form__row {
+  display: flex;
+  gap: 12px;
+  // 「调度类型+间隔值+单位」三控件同行 ~620px，移动端弹窗 body ~320px 必截断——放开换行
+  flex-wrap: wrap;
+}
+
+.cron-job-form__row--interval {
+  flex: 1;
+}
+
+.cron-job-form__divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.cron-job-form__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-base);
+}
+
+.cron-job-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+// ============ 表单调度字段辅助区（快捷模板 / 反馈文案） ============
+
+.cron-job-form__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cron-job-form__preset {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.cron-job-form__preset:hover {
+  color: var(--ice-color-primary);
+}
+
+.cron-job-form__feedback {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.cron-job-form__feedback--error {
+  color: var(--ice-color-danger);
+}
+
+// ============ 任务详情弹层 ============
+
+.cron-job-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.cron-job-detail__placeholder {
+  min-height: 120px;
+}
+
+.cron-job-detail__section-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+.cron-job-detail__item {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.cron-job-detail__item-label {
+  flex-shrink: 0;
+  width: 72px;
+  color: var(--color-text-secondary);
+}
+
+.cron-job-detail__item-value {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+  color: var(--color-text-base);
+}
+
+.cron-job-detail__stats {
+  display: flex;
+  gap: 12px;
+}
+
+.cron-job-detail__stat-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--ice-color-bg-100) 80%, transparent);
+  border-radius: 8px;
+}
+
+.cron-job-detail__stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ice-color-primary);
+}
+
+.cron-job-detail__stat-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.cron-job-detail__config {
+  max-height: 200px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  font-size: 12px;
+  color: var(--color-text-base);
+  background: color-mix(in srgb, var(--ice-color-bg-200) 90%, transparent);
+  border-radius: 8px;
+}
+
+.cron-job-detail__log-message {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cron-job-detail__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

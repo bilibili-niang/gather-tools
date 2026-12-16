@@ -1,0 +1,240 @@
+.ui-expand-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.ui-expand-list__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--ice-color-bg-100);
+  border: 1px solid transparent;
+  border-radius: var(--border-radious);
+  box-shadow: var(--ui-shadow-soft);
+  cursor: pointer;
+  transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ui-expand-list__header:hover {
+  background: var(--ice-color-bg-300);
+  transform: translateY(-2px);
+  box-shadow: var(--ui-shadow-soft-hover);
+  z-index: 3;
+}
+.ui-expand-list__header .title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-base);
+}
+.ui-expand-list__header .prefix { display: flex; align-items: center; gap: 10px; }
+.ui-expand-list__header .prefix-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ice-color-primary-50);
+  color: var(--ice-color-primary-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all .2s;
+}
+.ui-expand-list__header:hover .prefix-icon {
+  background: var(--ice-color-primary-100);
+  color: var(--ice-color-primary-700);
+}
+.ui-expand-list__header .suffix { display: flex; align-items: center; gap: 10px; }
+.ui-expand-list__header .suffix-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--ice-color-bg-200);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ui-expand-list__header .add-action {
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--ice-color-primary-600);
+  background: var(--ice-color-primary-01);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.ui-expand-list__header .add-action:hover {
+  background: var(--ice-color-primary-02);
+  color: var(--ice-color-primary-700);
+}
+.ui-expand-list__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 8px 6px 6px;
+  margin-top: -12px;
+  padding-top: 20px;
+  border: 1px solid var(--color-border-base);
+  border-top: none;
+  border-radius: 0 0 var(--border-radious) var(--border-radious);
+  background: var(--ice-color-bg-50);
+  overflow: hidden;
+}
+/* 预览区域（未展开时显示） */
+.ui-expand-list__preview {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 12px;
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-top: 1px solid var(--color-border-secondary);
+  border-radius: 0 0 10px 10px;
+  z-index: 0;
+  box-shadow: var(--ui-shadow-soft);
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(6px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ui-expand-list__preview.is-expanded {
+  opacity: 0;
+  transform: translateY(0) scale(0.98);
+  z-index: -1;
+}
+/* 鼠标悬浮父级时预览条微微伸出 */
+.ui-expand-list:hover .ui-expand-list__preview:not(.is-expanded) {
+  transform: translateY(10px);
+  box-shadow: var(--ui-shadow-soft-hover);
+}
+
+.child-card {
+  position: relative;
+  padding: 10px 34px 10px 18px;
+  border: 1px solid var(--color-border-base);
+  border-radius: 8px;
+  background: var(--ice-color-bg-300);
+  cursor: pointer;
+  /* transform 参与拖动让位动画（sortable），all 会拖慢 transform 帧率故单独声明 */
+  transition: background-color .2s, border-color .2s, box-shadow .2s, transform .18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* 长按拖动排序：右侧手柄（长按 260ms 触发，未达标松手视为误触） */
+.sort-handle {
+  position: absolute;
+  right: 2px;
+  top: 4px;
+  bottom: 4px;
+  width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity .2s, background-color .2s;
+}
+.sort-handle::before {
+  content: '';
+  width: 8px;
+  height: 16px;
+  background-image: radial-gradient(circle, var(--color-text-tertiary) 1.5px, transparent 1.6px);
+  background-size: 4px 5px;
+  background-position: center;
+}
+.child-card:hover .sort-handle {
+  opacity: .65;
+}
+.sort-handle:hover {
+  opacity: 1 !important;
+  background: var(--ice-color-bg-200);
+}
+.sort-handle:active {
+  cursor: grabbing;
+}
+.child-card.is-dragging {
+  opacity: .88;
+  z-index: 3;
+  box-shadow: var(--ui-shadow-soft-hover);
+  border-color: var(--ice-color-primary-500);
+  /* 拖动卡需即时跟手，不吃让位用的 transform 过渡 */
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+/* 左侧边装饰线 */
+.child-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ice-color-primary-300);
+  opacity: 0.3;
+  transition: all .2s;
+}
+.child-card:hover {
+  background: var(--ice-color-bg-300);
+  border-color: var(--ice-color-primary-300);
+  box-shadow: var(--ui-shadow-soft);
+}
+.child-card:hover::before {
+  opacity: 1;
+  background: var(--ice-color-primary-500);
+  height: 100%;
+  top: 0;
+  bottom: 0;
+}
+/* 激活状态样式（primary-50/200 为固定浅色阶不随明暗切换，暗色下改用主题色透明度混合保证可读） */
+.ui-expand-list.has-active-child .ui-expand-list__header {
+  border-color: color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+}
+.ui-expand-list.has-active-child .ui-expand-list__header .prefix-icon {
+  background: var(--ice-color-bg-300);
+  color: var(--ice-color-primary-600);
+}
+.child-card.is-active {
+  background: var(--ice-color-bg-300);
+  border-color: var(--ice-color-primary-500);
+  box-shadow: 0 0 0 3px var(--ice-color-primary-100), var(--ui-shadow-soft-hover);
+  z-index: 2;
+  overflow: hidden;
+}
+.child-card.is-active::before {
+  opacity: 1;
+  background: var(--ice-color-primary-500);
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+}
+/* 简化：移除流光动画效果 */
+.child-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-base);
+  margin-bottom: 2px;
+}
+.child-sub {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.ui-expand-slide-enter-active, .ui-expand-slide-leave-active {
+  transition: all .22s ease;
+}
+.ui-expand-slide-enter-from, .ui-expand-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}

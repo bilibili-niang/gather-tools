@@ -1,0 +1,169 @@
+// car3d 色彩 token（--car3d-*，模块级单一数据源）
+@import '../../components/car3d/ui/tokens.scss';
+
+/**
+ * 3D汽车展示页面样式
+ */
+
+.car3d-view {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--car3d-ink);
+
+  &__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  &__shortcuts {
+    position: fixed;
+    right: 16px;
+    bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 100;
+  }
+
+  &__shortcut {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--car3d-ink-65);
+    backdrop-filter: blur(40px);
+    border: 1px solid var(--car3d-white-6);
+    border-radius: 8px;
+    color: var(--car3d-white-50);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--car3d-white-10);
+      color: var(--car3d-white);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__car-list {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 100;
+    background: var(--car3d-ink-60);
+    backdrop-filter: blur(40px);
+    border: 1px solid var(--car3d-white-6);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  &__car-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 18px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--car3d-white-50);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--car3d-white-6);
+      color: var(--car3d-white-80);
+    }
+
+    &--active {
+      background: var(--car3d-white-10);
+      color: var(--car3d-white);
+    }
+  }
+
+  &__car-name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__car-price {
+    font-size: 11px;
+    color: var(--car3d-white-35);
+  }
+}
+
+// 响应式适配
+@media (max-width: 768px) {
+  .car3d-view {
+    &__shortcuts {
+      right: 10px;
+      bottom: 64px;
+    }
+
+    &__shortcut {
+      width: 32px;
+      height: 32px;
+    }
+
+    &__car-list {
+      top: 64px;
+      gap: 4px;
+    }
+
+    &__car-item {
+      padding: 6px 12px;
+    }
+
+    &__car-name {
+      font-size: 12px;
+    }
+
+    &__car-price {
+      font-size: 10px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .car3d-view {
+    &__car-list {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}
+
+// 空闲状态：面板自动淡出
+.car3d-view--idle {
+  .color-picker,
+  .view-selector,
+  .environment-switcher,
+  .car3d-view__shortcuts,
+  .car3d-view__car-list {
+    opacity: 0.15;
+    transition: opacity 0.6s ease;
+  }
+
+  // hover 任何一个面板时恢复
+  .color-picker:hover,
+  .view-selector:hover,
+  .environment-switcher:hover,
+  .car3d-view__shortcuts:hover,
+  .car3d-view__car-list:hover {
+    opacity: 1;
+  }
+}

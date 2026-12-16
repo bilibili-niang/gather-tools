@@ -1,0 +1,21 @@
+{
+  "name": "@zandian/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "前后端共享契约常量（纯数据：as const 字面值 + typeof 派生类型 + 纯函数助手；禁止引入任何运行时依赖）",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

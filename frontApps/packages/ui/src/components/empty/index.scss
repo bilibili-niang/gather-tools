@@ -1,0 +1,52 @@
+// Empty 自定义插图：小黑 IP 空态插画，全部走主题变量，深浅色自适应
+.ice-empty-image {
+  display: block;
+  width: 128px;
+  height: auto;
+  margin: 0 auto;
+}
+
+// 紧凑变体：组件内置空态（Table/Select 等）
+.ice-empty-image-sm {
+  width: 88px;
+}
+
+// 小黑身体：实心填充（深色主题下用亮色反转保证可见）
+.ice-empty-image-body {
+  fill: var(--ice-empty-figure, var(--color-text-base));
+}
+
+.ice-empty-image-eye {
+  fill: var(--ice-color-bg-100);
+}
+
+// 细腿/细胳膊：手绘细线
+.ice-empty-image-limb {
+  fill: none;
+  stroke: var(--ice-empty-figure, var(--color-text-base));
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+// 箱子线稿
+.ice-empty-image-box {
+  fill: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+  stroke: color-mix(in srgb, var(--ice-color-primary) 50%, transparent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// 箱内空虚线
+.ice-empty-image-dash {
+  stroke: color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+// 地面短线
+.ice-empty-image-ground {
+  stroke: color-mix(in srgb, var(--color-text-base) 25%, transparent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}

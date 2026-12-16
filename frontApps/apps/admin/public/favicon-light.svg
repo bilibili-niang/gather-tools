@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 小黑抱军刀 · 亮色 favicon -->
+  <rect width="512" height="512" rx="96" fill="#ffffff"/>
+  <g transform="rotate(-4 256 300)" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- 大刀刃（右上，最长） -->
+    <path stroke-width="7" fill="#ffffff" d="M 372 292
+      C 410 240, 450 180, 484 122
+      Q 492 108, 485 128
+      C 462 186, 424 244, 386 294
+      Q 378 302, 372 292 Z"/>
+
+    <!-- 闪亮短线（橙，刀尖上方） -->
+    <path stroke="#F5862C" stroke-width="6" fill="none" d="M 458 92 L 450 76"/>
+    <path stroke="#F5862C" stroke-width="6" fill="none" d="M 478 108 L 492 96"/>
+    <path stroke="#F5862C" stroke-width="6" fill="none" d="M 486 138 L 504 134"/>
+
+    <!-- 剪刀（正上，X 交叉） -->
+    <path stroke-width="10" fill="none" d="M 270 288 Q 294 236 330 132"/>
+    <path stroke-width="10" fill="none" d="M 322 288 Q 300 240 262 136"/>
+    <circle cx="297" cy="218" r="10" fill="#1a1a1a" stroke="none"/>
+
+    <!-- 开罐器短杆（剪刀左侧） -->
+    <path stroke-width="8" fill="none" d="M 240 288 L 236 222 L 226 214"/>
+
+    <!-- 螺旋锥（左上，波浪） -->
+    <path stroke-width="9" fill="none" d="M 196 288
+      C 182 262, 208 252, 198 228
+      C 189 207, 213 198, 205 175
+      C 197 154, 217 145, 211 126"/>
+
+    <!-- 红色刀柄（横放） -->
+    <path stroke-width="7" fill="#E0312D" d="M 150 292
+      C 118 292, 108 316, 110 336
+      C 112 362, 128 378, 158 378
+      L 354 378
+      C 384 378, 400 364, 400 338
+      C 400 312, 388 292, 358 292 Z"/>
+    <path stroke-width="4" fill="none" d="M 160 294 C 156 320, 157 350, 166 376"/>
+    <path stroke-width="4" fill="none" d="M 350 294 C 354 320, 353 350, 346 376"/>
+
+    <!-- 小黑：双臂环抱刀柄 -->
+    <path stroke-width="6" fill="none" d="M 220 420 Q 186 420 168 400 Q 152 384 158 366"/>
+    <path stroke-width="6" fill="none" d="M 292 420 Q 326 420 344 400 Q 360 384 354 366"/>
+
+    <!-- 小黑身体：脸贴刀柄，仰望 -->
+    <path stroke-width="6" fill="#1a1a1a" d="M 256 388
+      C 222 388, 208 414, 210 442
+      C 212 470, 230 492, 256 492
+      C 284 492, 302 470, 302 442
+      C 302 412, 288 388, 256 388 Z"/>
+    <circle cx="244" cy="416" r="6" fill="#ffffff" stroke="none"/>
+    <circle cx="268" cy="416" r="6" fill="#ffffff" stroke="none"/>
+
+    <!-- 小短腿 -->
+    <path stroke-width="6" fill="none" d="M 240 490 L 238 508"/>
+    <path stroke-width="6" fill="none" d="M 272 490 L 274 508"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+@import '@/styles/design-tokens.scss';
+
+// ==================== design tokens（板报/画报风） ====================
+.landing-page {
+  // 组件级局部变量
+  --board-paper: var(--ice-color-bg-100);
+  --board-paper-alt: var(--ice-color-bg-300);
+  --board-line: var(--color-border-base);
+  --board-line-soft: var(--color-border-split);
+  --board-text: var(--color-text-base);
+  --board-text-soft: var(--color-text-tertiary);
+  --board-accent: var(--ice-color-primary);
+  --board-title: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--board-paper);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--board-text) 5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  background-blend-mode: multiply;
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// section 之间的板报风节奏：每两个 section 之间用一条短虚线分隔
+.landing-main > section:not(:first-child) {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    border-top: 3px dotted var(--board-line-soft);
+    pointer-events: none;
+  }
+}

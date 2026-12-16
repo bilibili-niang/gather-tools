@@ -1,0 +1,287 @@
+// Blog Edit — Notion 风白纸编辑器（顶栏工具条 + 居中 720px 正文 + 选区浮动条）
+// 幽灵变量禁用（AGENTS §17.14）：字号 px、曲线字面量 cubic-bezier
+.blog-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--ice-color-bg-200);
+  color: var(--color-text-base);
+}
+
+// ========== 顶栏 ==========
+.blog-editor__bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-sm) var(--ice-spacing-lg);
+  border-bottom: 1px solid var(--color-border-split);
+  background-color: var(--ice-color-bg-300);
+}
+
+.blog-editor__bar-side {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.blog-editor__bar-actions {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.blog-editor__title-input {
+  flex: 2;
+  max-width: 720px;
+
+  input {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.blog-editor__dirty {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.blog-editor__file-input {
+  display: none;
+}
+
+// ========== 纸面 ==========
+.blog-editor__canvas {
+  flex: 1;
+  padding: var(--ice-spacing-lg) var(--ice-spacing-md) calc(var(--ice-spacing-xl) * 3);
+}
+
+.blog-editor__surface {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--ice-spacing-lg);
+  border: 2px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+// ========== 正文 prose（Notion 风排版；.tiptap 是 ProseMirror 挂载类） ==========
+.blog-editor__prose {
+  min-height: 55vh;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.8;
+
+  .tiptap {
+    outline: none;
+  }
+
+  > * + * {
+    margin-top: 0.75em;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  ul,
+  ol {
+    padding-left: 22px;
+  }
+
+  blockquote {
+    padding: 8px 14px;
+    border-left: 3px solid var(--ice-color-primary);
+    border-radius: 2px;
+    background-color: var(--ice-color-bg-200);
+    color: var(--color-text-secondary);
+  }
+
+  pre {
+    padding: 12px 14px;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    background-color: var(--ice-color-bg-200);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background-color: var(--ice-color-bg-200);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+
+    &.ProseMirror-selectednode {
+      outline: 2px solid var(--ice-color-primary);
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border-split);
+  }
+
+  a {
+    color: var(--ice-color-primary);
+    text-decoration: underline;
+  }
+
+  p.is-editor-empty:first-child::before {
+    float: left;
+    height: 0;
+    color: var(--color-text-tertiary);
+    content: attr(data-placeholder);
+    pointer-events: none;
+  }
+}
+
+// ========== 选区浮动工具条 ==========
+.blog-editor__bubble {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-sm);
+  background-color: var(--ui-popup-bg);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.blog-editor__bubble-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-text-base);
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  &:hover {
+    background-color: var(--ui-bg-hover);
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--italic {
+    font-style: italic;
+  }
+
+  &--strike {
+    text-decoration: line-through;
+  }
+
+  &--code {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+  }
+
+  &--active {
+    color: var(--ice-color-primary);
+    background-color: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+  }
+}
+
+// ========== 链接弹窗 ==========
+.blog-editor__link-modal {
+  padding: var(--ice-spacing-xs) 0;
+}
+
+// ========== 移动端（断点 768） ==========
+@media (max-width: 768px) {
+  .blog-editor__bar {
+    flex-wrap: wrap;
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  }
+
+  .blog-editor__title-input {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .blog-editor__surface {
+    padding: var(--ice-spacing-md);
+  }
+}
+
+// ========== 发布弹窗（对齐掘金创作页） ==========
+.blog-editor__publish {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-editor__publish-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.blog-editor__publish-label {
+  width: 48px;
+  flex-shrink: 0;
+  padding-top: 5px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.blog-editor__publish-control {
+  width: 100%;
+}
+
+.blog-editor__publish-cover {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.blog-editor__publish-cover-img {
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}

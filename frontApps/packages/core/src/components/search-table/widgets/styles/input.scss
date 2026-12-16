@@ -1,0 +1,48 @@
+/* ---- Input 输入框：融入下划线风格 ---- */
+.st-filter .st-filter-item .st-filter-field {
+  .#{$prefix}-input {
+    background: none;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-base);
+    box-shadow: none !important;
+  }
+
+  .#{$prefix}-input-wrapper,
+  .#{$prefix}-input-affix-wrapper,
+  .#{$prefix}-input-group-wrapper {
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  &.#{$prefix}-input-affix-wrapper-focused,
+  &.#{$prefix}-input-number-affix-wrapper-focused {
+    border-bottom-color: var(--ice-color-primary) !important;
+    box-shadow: none !important;
+  }
+
+  .#{$prefix}-input-number {
+    height: 100% !important;
+    margin: 0;
+    border: none !important;
+    box-shadow: none !important;
+
+    .#{$prefix}-input-number-input {
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 400 !important;
+    }
+
+    .#{$prefix}-input-number-prefix {
+      font-size: 13px;
+      padding-left: calc(var(--spacing) * 0.5);
+      color: var(--color-text-tertiary);
+      margin-right: calc(var(--spacing) * 2);
+    }
+
+    .#{$prefix}-input-number-handler-wrap {
+      border-radius: inherit;
+      background: inherit;
+    }
+  }
+}

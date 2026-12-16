@@ -1,0 +1,196 @@
+/* UI 包全局颜色变量默认值（低优先级，宿主可覆盖） */
+/* 使用 :where() 降低选择器优先级，方便宿主项目覆盖 */
+
+/* 前缀变量 */
+$prefix: 'ice';
+
+/* 导入 SCSS 变量 */
+@import '../variables/colors-variables.scss';
+
+:where([theme="light"]) {
+  /* 文本 */
+  --color-text-base: rgba(0, 0, 0, 0.87);
+  --color-text-secondary: rgba(0, 0, 0, 0.6);
+  --color-text-tertiary: rgba(0, 0, 0, 0.5);
+  --color-text-disabled: rgba(0, 0, 0, 0.38);
+  --ice-color-primary-text: rgba(0, 0, 0, 0.87);
+  --ice-color-success: #2ecc71;
+  --ice-color-warning: #faad14;
+  --ice-color-danger: #eb2f06;
+  --ice-color-danger-hover: rgba(235, 47, 6, 0.7);
+  --ice-color-danger-active: #cf1322;
+
+  /* 边框与分割 */
+  --color-border-base: #e5e4e4;
+  --color-border-secondary: #f2f5f7;
+  --color-border-split: #edf0f2;
+
+  /* UI 背景与浮层 */
+  --ui-bg: #ffffff;
+  --ui-bg-hover: rgba(0, 0, 0, 0.03);
+  --ui-bg-lighten-2: #f7f7f7;
+  --ui-bg-lighten-4: #f2f2f2;
+  --ui-text: var(--color-text-base);
+  --ui-border-color: var(--color-border-base);
+  --ui-popup-bg: #ffffff;
+  --ui-switch-bg: rgba(0, 0, 0, 0.05);
+  --ui-switch-bg-hover: rgba(0, 0, 0, 0.1);
+  --ui-accent-gradient-start: var(--ice-color-primary-400);
+  --ui-accent-gradient-end: var(--ice-color-primary-700);
+  --ui-accent-shadow: 0 2px 12px color-mix(in srgb, var(--ice-color-primary-500) 32%, rgba(15, 23, 42, 0.08));
+  --ui-accent-shadow-hover: 0 8px 25px color-mix(in srgb, var(--ice-color-primary-500) 40%, rgba(15, 23, 42, 0.08));
+  --ui-overlay-soft: rgba(15, 23, 42, 0.12);
+  /* 图片/海报上的文字底衬：底衬不随主题反转，两主题同值 */
+  --ui-media-scrim: rgba(0, 0, 0, 0.55);
+  --ui-media-scrim-text: #ffffff;
+  --ui-shadow-soft: 0 0 4px rgba(15, 23, 42, 0.2);
+  --ui-shadow-soft-hover: 0 0 6px rgba(15, 23, 42, 0.25);
+}
+
+:where([theme="dark"]) {
+  /* 文本 */
+  --color-text-base: rgba(255, 255, 255, 0.87);
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-text-tertiary: rgba(255, 255, 255, 0.5);
+  --color-text-disabled: rgba(255, 255, 255, 0.38);
+  --ice-color-primary-text: rgba(255, 255, 255, 0.87);
+  --ice-color-success: #2ecc71;
+  --ice-color-warning: #faad14;
+  --ice-color-danger: #ff7875;
+  --ice-color-danger-hover: #ff9c9a;
+  --ice-color-danger-active: #ff4d4f;
+
+  /* 边框与分割 */
+  --color-border-base: #383838;
+  --color-border-secondary: #343434;
+  --color-border-split: #343434;
+
+  /* UI 背景与浮层 */
+  --ui-bg: rgba(255, 255, 255, 0.07);
+  --ui-bg-hover: rgba(255, 255, 255, 0.1);
+  --ui-bg-lighten-2: rgba(255, 255, 255, 0.08);
+  --ui-bg-lighten-4: rgba(255, 255, 255, 0.14);
+  --ui-text: var(--color-text-base);
+  --ui-border-color: transparent;
+  --ui-popup-bg: rgba(24, 26, 31, 0.72);
+  --ui-switch-bg: rgba(255, 255, 255, 0.2);
+  --ui-switch-bg-hover: rgba(255, 255, 255, 0.3);
+  --ui-accent-gradient-start: var(--ice-color-primary-400);
+  --ui-accent-gradient-end: var(--ice-color-primary-600);
+  --ui-accent-shadow: 0 2px 12px color-mix(in srgb, var(--ice-color-primary-500) 24%, rgba(0, 0, 0, 0.24));
+  --ui-accent-shadow-hover: 0 8px 25px color-mix(in srgb, var(--ice-color-primary-500) 30%, rgba(0, 0, 0, 0.28));
+  --ui-overlay-soft: rgba(0, 0, 0, 0.24);
+  --ui-media-scrim: rgba(0, 0, 0, 0.55);
+  --ui-media-scrim-text: #ffffff;
+  --ui-shadow-soft: 0 0 4px rgba(0, 0, 0, 0.28);
+  --ui-shadow-soft-hover: 0 0 6px rgba(0, 0, 0, 0.34);
+}
+
+/* 主色默认值与兼容变量映射（宿主可用 primary-color 覆盖） */
+:root {
+  /* Ant Design Vue 主色占位（宿主 theme.scss 会按 primary-color 设置） */
+  --color-6: #1677ff;
+  --color-5: #4096ff;
+  --color-4: #69b1ff;
+
+  /* ice 前缀变量与通用变量映射，供 SCSS 中的 $color-* 使用 */
+  --ice-color-primary: var(--color-6, #1677ff);
+  --ice-color-primary-400: var(--color-4, #69b1ff);
+
+  /* 间距单位（css-variable-reference skill P1） */
+  --spacing: 0.25rem;
+  --spacing-md: 0.75rem;
+  /* 固定 header 高 56px + 呼吸间距；必须用 px——宿主根字号是 14px（base.scss），
+   * rem 写法会算出 49px 导致内容顶进 header */
+  --page-header-offset: clamp(64px, 6vw, 80px);
+  --interaction-transition: 220ms;
+
+  /* 字号阶梯（css-variable-reference 已记载语义与取值，但源码此前缺定义；
+     根字号为 14px，用 px 固定值避免 rem 换算偏差：0.75rem 会算成 10.5px） */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+
+  /* 交互缓动曲线：与既有 --interaction-transition 配套命名，语义化且规则化 */
+  --interaction-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  /* 快速反馈时长（输入控件 hover/focus 等即时响应），与标准 220ms 分档 */
+  --interaction-transition-fast: 150ms;
+
+  /* 字重阶梯：替代全仓无定义的 --font-weight-* 幽灵变量 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 标准组件高度（输入框/选择器/按钮等） */
+  --ui-component-height: 36px;
+
+  /* 透明度序列，使用 color-mix 兼容生成（老浏览器会退化为透明） */
+  --ice-color-primary-01: color-mix(in oklab, var(--color-6, #1677ff) 10%, transparent);
+  --ice-color-primary-02: color-mix(in oklab, var(--color-6, #1677ff) 20%, transparent);
+  --ice-color-primary-03: color-mix(in oklab, var(--color-6, #1677ff) 30%, transparent);
+  --ice-color-primary-04: color-mix(in oklab, var(--color-6, #1677ff) 40%, transparent);
+  --ice-color-primary-05: color-mix(in oklab, var(--color-6, #1677ff) 50%, transparent);
+  --ice-color-primary-06: color-mix(in oklab, var(--color-6, #1677ff) 60%, transparent);
+  --ice-color-primary-07: color-mix(in oklab, var(--color-6, #1677ff) 70%, transparent);
+  --ice-color-primary-08: color-mix(in oklab, var(--color-6, #1677ff) 80%, transparent);
+  --ice-color-primary-09: color-mix(in oklab, var(--color-6, #1677ff) 90%, transparent);
+
+  /* 主色 50-950 兜底（宿主未提供 primary-color 主题时使用 antd 默认蓝色） */
+  --ice-color-primary-50: #e6f4ff;
+  --ice-color-primary-100: #bae0ff;
+  --ice-color-primary-200: #91caff;
+  --ice-color-primary-300: #69b1ff;
+  --ice-color-primary-400: #4096ff;
+  --ice-color-primary-500: #1677ff;
+  --ice-color-primary-600: #0958d9;
+  --ice-color-primary-700: #0747a6;
+  --ice-color-primary-800: #053a85;
+  --ice-color-primary-900: #03265c;
+  --ice-color-primary-950: #03265c;
+
+  /* 纯白纯黑：深色渐变按钮文字用 */
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+/* 基础元素默认文本颜色（低优先级，便于宿主覆盖） */
+/* 使用 :where() 降低选择器权重，避免影响组件库样式 */
+:where(body) { color: var(--color-text-base); }
+:where(h1, h2, h3, h4, h5, h6) { color: var(--color-text-base); }
+/* :where(p, div, span, small, label) { color: var(--color-text-base); } */
+
+/* 预览壳：简化为纯色背景，无装饰性伪元素 */
+.ui-liquid-glass-canvas {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+/* =============================================================
+ * iOS 触屏输入防自动放大（2026-10-09 移动端审查 P1）
+ * iOS Safari 聚焦 font-size < 16px 的输入框会自动放大视口且需手动缩回。
+ * 触屏设备（hover:none + pointer:coarse）下把输入类控件字号提到 16px；
+ * 双类写法压过 antd cssinjs 注入的同特异性规则（AGENTS §17.15）。
+ * 桌面端（可 hover）不受影响，保持 14px 紧凑排版。
+ * ============================================================= */
+@media (hover: none) and (pointer: coarse) {
+  input.ice-input,
+  textarea.ice-input,
+  .ice-input-affix-wrapper input.ice-input,
+  .ice-select-selection-search-input,
+  .ice-picker-input input {
+    font-size: 16px;
+  }
+}
+
+/* 触屏下 small 按钮放大到 28px+（antd small 24px 低于触控下限，后台操作列/工具条大量使用） */
+@media (hover: none) and (pointer: coarse) {
+  .ice-btn-sm {
+    height: 30px;
+    padding-inline: 12px;
+  }
+}

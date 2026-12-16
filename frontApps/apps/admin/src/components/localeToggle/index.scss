@@ -1,0 +1,93 @@
+@import '@/styles/design-tokens.scss';
+
+/**
+ * 语言切换器视觉收敛（2026-12-08）：
+ * 顶栏里铃铛/头像都是「透明底、无边框、34px、hover 显主色淡底」的图标按钮，
+ * 而裸 @pkg/ui Select 自带白底 + 边框 + 阴影 + 固定 100px 宽，夹在中间像表单控件，视觉突兀。
+ * 这里把触发器改写成与铃铛同款的图标按钮语言；功能（键盘可达 / 三语原生名 / antd locale 联动）完全不变。
+ * 两处复用（MainLayout 顶栏、LandingHeader）共用同一套样式，不各自维护。
+ *
+ * 宽度固定（2026-12-16）：触发器与下拉面板统一取 $header-locale-width，
+ * 三语切换时宽度不再随文案长度变化，相邻的铃铛 / 头像也不再来回跳动。
+ */
+.locale-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.locale-toggle__select {
+  // 固定宽度：原 width:auto 会让触发器按当前语言文案伸缩（English 最窄、简体中文最宽），
+  // 切换语言时顶栏布局左右跳动；改为按最长选项「简体中文」预留的固定宽度。
+  width: $header-locale-width !important;
+
+  // 选择器本体：去边框 / 去背景 / 去阴影，对齐铃铛的 34px 图标按钮高度
+  .ice-select-selector {
+    // 全局 min-height 36px 会把统一热区撑高，覆盖为共享契约尺寸
+    height: $header-control-size !important;
+    min-height: $header-control-size !important;
+    // antd 的 select-arrow 是 position:absolute 贴右（insetInlineEnd≈11px + 图标宽≈12px = 23px），
+    // 而全局 selector 的 padding 为 0、原本只靠固定 100px 拉开空间；
+    // 现容器为固定 $header-locale-width，右侧预留仍须 >= 箭头占位 23px，否则箭头会压住选中文字。
+    // 取 *7（基准 --spacing=.25rem@14px => 24.5px）而非 *6（21px）：后者仍比箭头占位少 2px，
+    // 仅靠「文字未撑满 selection-item 盒子」侥幸不重叠，换语言/字体/缩放即复现。
+    padding: 0 calc(var(--spacing) * 7) 0 calc(var(--spacing) * 2) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: var(--radius-sm) !important;
+    // 全局 selector 的 color 特异性更高，需 !important 才能与铃铛图标同为 secondary 色
+    color: var(--color-text-secondary) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  // 选中文案：靠左排列并撑满热区高度，取消全局的居中与顶对齐残留。
+  // 显式 line-height 取热区高度，让文字行盒与 34px 容器同心——避免与 22px 开关并列时视觉偏高。
+  .ice-select-selection-item {
+    justify-content: flex-start !important;
+    padding-inline-end: calc(var(--spacing) * 2) !important;
+    line-height: $header-control-size !important;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  // 箭头弱化，跟随文字色；hover 时同步转主色
+  .ice-select-arrow {
+    color: var(--color-text-tertiary);
+  }
+
+  // hover / 展开：与铃铛同款主色 8% 淡底 + 主色文字，形成一致的操作反馈
+  &:hover .ice-select-selector,
+  &.ice-select-open .ice-select-selector {
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent) !important;
+    color: var(--ice-color-primary) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  &:hover .ice-select-arrow,
+  &.ice-select-open .ice-select-arrow {
+    color: var(--ice-color-primary);
+  }
+
+  // 展开时覆盖全局「文字变淡」规则，保持与 hover 同色
+  &.ice-select-open .ice-select-selection-item {
+    color: var(--ice-color-primary) !important;
+  }
+
+  // 键盘焦点：保留可见焦点环（WCAG 2.2 2.4.11），用主色描边而非表单框阴影
+  &.ice-select-focused .ice-select-selector {
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent) !important;
+    color: var(--ice-color-primary) !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: 2px solid var(--ice-color-primary);
+    outline-offset: 1px;
+  }
+}
+
+// 下拉面板与触发器同宽：切换语言时面板宽度保持一致，左右边缘也与触发器对齐。
+// 下拉层 teleport 到 body，只能靠组件私有 class 做全局约束；antd 会内联 min-width，需 !important 覆盖。
+.locale-toggle__dropdown {
+  width: $header-locale-width !important;
+  min-width: $header-locale-width !important;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@pkg/json-render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "description": "@json-render 统一出口包装：隔离上游 0.x breaking change，收敛 zod v4 依赖边界",
+  "dependencies": {
+    "@json-render/core": "^0.23.1",
+    "@json-render/vue": "^0.23.1",
+    "zod": "^4.0.0"
+  }
+}

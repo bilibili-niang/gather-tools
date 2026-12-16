@@ -1,0 +1,113 @@
+/**
+ * 滚动动画样式
+ */
+
+@import '@/styles/design-tokens.scss';
+
+// 基础动画容器
+[data-animate] {
+  opacity: 0;
+  transition: opacity $duration-slow ease, transform $duration-slow ease;
+}
+
+// 动画触发类
+[data-animate].animate-in {
+  opacity: 1;
+}
+
+// 从下方滑入
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+}
+
+[data-animate="fade-up"].animate-in {
+  transform: translateY(0);
+}
+
+// Footer 专用的更强滑入效果 - 初始完全隐藏
+.footer-section[data-animate="fade-up"] {
+  opacity: 0 !important;
+  transform: translateY(100px) !important;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.footer-section[data-animate="fade-up"].animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+// 从左方滑入
+[data-animate="fade-left"] {
+  transform: translateX(-40px);
+}
+
+[data-animate="fade-left"].animate-in {
+  transform: translateX(0);
+}
+
+// 从右方滑入
+[data-animate="fade-right"] {
+  transform: translateX(40px);
+}
+
+[data-animate="fade-right"].animate-in {
+  transform: translateX(0);
+}
+
+// 缩放进入
+[data-animate="scale-in"] {
+  transform: scale(0.9);
+}
+
+[data-animate="scale-in"].animate-in {
+  transform: scale(1);
+}
+
+// 交错动画延迟
+[data-animate-delay="100"] { transition-delay: 0.1s; }
+[data-animate-delay="200"] { transition-delay: 0.2s; }
+[data-animate-delay="300"] { transition-delay: 0.3s; }
+[data-animate-delay="400"] { transition-delay: 0.4s; }
+[data-animate-delay="500"] { transition-delay: 0.5s; }
+[data-animate-delay="600"] { transition-delay: 0.6s; }
+
+// 弹性缓动效果
+[data-animate-easing="elastic"] {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+// 底部信息区 - 整段"从下方大幅滑入 + 缩放 + 淡入"
+// 只有滚到接近页面底部时才触发
+[data-animate="reveal-up"] {
+  opacity: 0;
+  transform: translateY(120px) scale(0.96);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-animate="reveal-up"].animate-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+// 底部信息区 - 内部条目"依次从下方错位滑入"
+[data-animate="reveal-up-item"] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity $duration-slow cubic-bezier(0.16, 1, 0.3, 1),
+              transform $duration-slow cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-animate="reveal-up-item"].animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+// 动效降级：偏好减弱动效时直接呈现终态，不做位移/缩放过渡
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

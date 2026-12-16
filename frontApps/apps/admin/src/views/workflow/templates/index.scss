@@ -1,0 +1,11 @@
+.workflow-templates {
+  height: 100%;
+
+  // 沙箱预览 iframe（AI 生成 HTML 隔离渲染）
+  &__frame {
+    width: 100%;
+    height: 72vh;
+    border: none;
+    background: #fff;
+  }
+}

@@ -1,0 +1,27 @@
+// 高度过渡：0fr → 1fr 能随内容自适应，且可被浏览器补间（Chrome 107+ 支持）
+// 内层 overflow hidden 保证收起时内容不溢出；min-height: 0 避免 grid 子项按内容撑开
+.expand-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s ease,
+    opacity 0.2s ease;
+}
+
+.expand-reveal--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand-reveal__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+// 尊重系统「减少动态效果」偏好
+@media (prefers-reduced-motion: reduce) {
+  .expand-reveal {
+    transition: none;
+  }
+}

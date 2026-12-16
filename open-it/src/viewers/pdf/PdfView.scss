@@ -1,0 +1,56 @@
+// PDF 查看器样式（TSX 全局类名，pdf- 前缀收口）
+.pdf-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.pdf-toolbar {
+  flex-shrink: 0;
+  padding: var(--oi-space-1, 4px) var(--oi-space-4, 16px);
+  border-bottom: 1px solid var(--oi-border);
+  background: var(--oi-bg-raised);
+  color: var(--oi-fg-muted, #888);
+  font-size: 12px;
+}
+
+.pdf-error {
+  margin: 0;
+  padding: var(--oi-space-4, 16px);
+  color: #e5484d;
+  font-size: 13px;
+}
+
+.pdf-scroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, #525659 60%, var(--oi-bg));
+}
+
+.pdf-stack {
+  position: relative;
+  width: 100%;
+}
+
+.pdf-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.pdf-mount {
+  display: block;
+  line-height: 0;
+}
+
+.pdf-page {
+  display: block;
+  margin: 8px auto;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}

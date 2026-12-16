@@ -1,0 +1,40 @@
+.ice-table {
+  /* Table 样式扩展 */
+}
+
+/* 滚动条不出容器：antd scroll 模式（scroll.x / scroll.y）会把 .ice-table-body 置为
+ * overflow: scroll，横竖滚动条轨道常驻；Windows 经典滚动条（占位 17px、直角）下
+ * 轨道会顶出表格容器的圆角边框。容器统一裁剪 + 横向改为按需显示。 */
+.ice-table-container {
+	overflow: hidden;
+}
+
+.ice-table .ice-table-body {
+	overflow-x: auto;
+}
+
+// 排序图标跟随主题色：antd cssinjs 默认 tableHeaderIconColor
+// (= colorTextTertiary × opacityLoading)，既不随项目主题色选择器联动，
+// 激活态还会露 antd 默认蓝（BaseApp 的 ConfigProvider token 为空）。
+// 按 fork 样式 es/table/style/sorter.js 的三个颜色出场位逐一覆盖到 CSS 变量链路。
+//
+// 特异性：cssinjs 规则形如 :where(hash) .ice-table-wrapper .ice-table-thead
+// th.ice-table-column-has-sorters .ice-table-column-sorter，:where 只归零 hash 段，
+// 后续类链照常计特异性——沿用 pagination 先例：同元素双类开头 + 完整类链压过。
+.#{$prefix}-table-wrapper.#{$prefix}-table-wrapper .#{$prefix}-table-thead th.#{$prefix}-table-column-has-sorters {
+  // 未激活：主题色淡化一档（-06 = 主色 60%，随主题色选择器联动）
+  .#{$prefix}-table-column-sorter {
+    color: var(--ice-color-primary-06);
+  }
+
+  // hover：提亮到主色 80%
+  .#{$prefix}-table-column-sorters:hover .#{$prefix}-table-column-sorter {
+    color: var(--ice-color-primary-08);
+  }
+
+  // 激活态：完整主题色，避免 antd token 的默认蓝露出
+  .#{$prefix}-table-column-sorter-up.active,
+  .#{$prefix}-table-column-sorter-down.active {
+    color: var(--ice-color-primary);
+  }
+}

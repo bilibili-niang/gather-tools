@@ -1,0 +1,118 @@
+// 表格预览样式（TSX 全局类名：根类 .sheet-view 收口）
+.sheet-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+
+  .toolbar {
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--oi-space-3, 12px);
+    align-items: center;
+    padding: var(--oi-space-2, 8px) var(--oi-space-4, 16px);
+    border-bottom: 1px solid var(--oi-border);
+    background: var(--oi-bg-raised);
+  }
+
+  .sheet-select {
+    max-width: 200px;
+    padding: 4px 8px;
+    border: 1px solid var(--oi-border);
+    border-radius: 6px;
+    background: var(--oi-bg);
+    color: var(--oi-text);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .filter-input {
+    flex: 1;
+    max-width: 320px;
+    padding: 4px 10px;
+    border: 1px solid var(--oi-border);
+    border-radius: 6px;
+    background: var(--oi-bg);
+    color: var(--oi-text);
+    font-size: 13px;
+    outline: none;
+
+    &:focus {
+      border-color: var(--oi-accent);
+    }
+  }
+
+  .stats {
+    flex-shrink: 0;
+    color: var(--oi-fg-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .banner {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 4px var(--oi-space-4, 16px);
+    background: color-mix(in srgb, #f5a623 14%, transparent);
+    color: #f5a623;
+    font-size: 12px;
+
+    &.error {
+      background: color-mix(in srgb, #e5484d 14%, transparent);
+      color: #e5484d;
+    }
+  }
+
+  .grid {
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .canvas {
+    position: relative;
+    font-family: var(--oi-font-mono);
+    font-size: 12px;
+    min-width: max-content;
+  }
+
+  .row {
+    position: absolute;
+    left: 0;
+    display: flex;
+    white-space: nowrap;
+    line-height: 24px;
+    border-bottom: 1px solid color-mix(in srgb, var(--oi-border) 50%, transparent);
+  }
+
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--oi-bg-raised);
+    font-weight: 600;
+  }
+
+  .head-cell {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      color: var(--oi-accent);
+    }
+  }
+
+  .cell {
+    flex-shrink: 0;
+    width: 160px;
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 1px solid color-mix(in srgb, var(--oi-border) 40%, transparent);
+  }
+
+  .sort-mark {
+    font-style: normal;
+    color: var(--oi-accent);
+  }
+}

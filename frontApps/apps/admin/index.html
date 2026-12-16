@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-cn" theme="dark" primary-color="cyan">
+<head>
+    <meta charset="UTF-8"/>
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="/favicon-light.svg"/>
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="/favicon-dark.svg"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <!-- 全站不发 Referer：夸克 CDN 直链拉流校验 Referer（本地 referer 403），no-referrer 后
+         浏览器登录夸克的场景 video 直连可过（2026-10-06 实测矩阵：cookie+无referer=200） -->
+    <meta name="referrer" content="no-referrer"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="theme-color" content="#06b6d4"/>
+    <meta name="robots" content="index, follow"/>
+    <meta name="author" content="bilibili-niang"/>
+    <meta name="description" content="攒点工具——慢慢攒起来的 C 端实用工具集合，覆盖资源分享、简历、二维码、图片处理等工具，帮求职者高效完成日常任务。"/>
+    <meta name="keywords" content="攒点工具,工具集合,资源分享,网盘,阿里云盘,夸克,百度网盘,简历,求职工具,二维码"/>
+    <title>攒点工具 | 资源分享社区</title>
+    <link rel="canonical" href="https://www.fight4beauty.com/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="攒点工具 | 资源分享社区"/>
+    <meta property="og:description" content="攒点工具——慢慢攒起来的 C 端实用工具集合，覆盖资源分享、简历、二维码、图片处理等工具，帮求职者高效完成日常任务。"/>
+    <meta property="og:url" content="https://www.fight4beauty.com/"/>
+    <meta property="og:site_name" content="攒点工具"/>
+    <meta property="og:locale" content="zh_CN"/>
+    <meta property="og:image" content="/og-cover.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="攒点工具 | 资源分享社区"/>
+    <meta name="twitter:description" content="攒点工具——慢慢攒起来的 C 端实用工具集合，覆盖资源分享、简历、二维码、图片处理等工具，帮求职者高效完成日常任务。"/>
+    <meta name="twitter:image" content="/og-cover.png"/>
+    <style>
+      .empty-box {
+        display: flex;
+        width: 100px;
+        height: 100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      #app[data-mounted] + #app-loading {
+        display: none;
+      }
+      #app-loading {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #fff;
+      }
+      @keyframes spin {
+        0% {
+          transform: translateY(-50%) scaleX(0.6);
+          opacity: 0.6;
+        }
+        25% {
+          transform: translateY(-50%) scaleX(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(-50%) scaleX(0.8);
+          opacity: 0.8;
+        }
+        75% {
+          transform: translateY(-50%) scaleX(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-50%) scaleX(0.6);
+          opacity: 0.6;
+        }
+      }
+      // loading
+      .c_spin {
+        font-size: 64px;
+        width: 1em;
+        height: 1em;
+        position: relative;
+      }
+      .c_wave {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .c_wave::before,
+      .c_wave::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80%;
+        height: 80%;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(0.45);
+        opacity: 0.9;
+        animation: c_wave_pulse 1.6s ease-out infinite;
+      }
+      .c_wave::after {
+        animation-delay: 0.8s;
+        opacity: 0.6;
+      }
+      .c_wave__dot {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.18em;
+        height: 0.18em;
+        background: none;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      @keyframes c_wave_pulse {
+        0% {
+          transform: translate(-50%, -50%) scale(0.45);
+          opacity: 0.9;
+        }
+        70% {
+          opacity: 0.15;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0;
+        }
+      }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
+<!-- Cloudflare Web Analytics（RUM 手动安装模式——主站灰云直连 Vercel，自动注入不生效；
+     CF beacon 自动忽略 localhost，dev 无需环境门） -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e66b0f3a386047c7b68207a7fb4d260a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

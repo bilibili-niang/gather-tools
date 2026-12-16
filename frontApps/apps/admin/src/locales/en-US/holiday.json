@@ -1,0 +1,102 @@
+{
+  "holiday": {
+    "ui": {
+      "nextHoliday": "Until the next holiday",
+      "holidayLength": "{days}-day holiday",
+      "pending": "Schedule not announced",
+      "makeupDays": "{days} makeup day(s)",
+      "empty": "No holiday data",
+      "remainingWorkdays": "Workdays left this year",
+      "inHoliday": "Enjoying the {name} holiday — have a great break",
+      "today": "Today",
+      "daysLeft": "{days} days to go",
+      "daysPast": "{days} days ago",
+      "month": "Month {month}",
+      "workRhythm": "Work Rhythm",
+      "collapseSettings": "Hide settings",
+      "adjustTime": "Adjust time",
+      "offworkCountdown": "Countdown to off work",
+      "paydayCountdown": "Countdown to payday",
+      "monthlyPay": "On the {day}th of each month",
+      "workStart": "Start time",
+      "workEnd": "End time",
+      "payday": "Payday",
+      "saveSettings": "Save settings",
+      "resetDefault": "Restore defaults",
+      "yearOverview": "{year} Holiday Overview",
+      "yearCount": "{count} total",
+      "switchYear": "Switch year",
+      "yearLabel": "Year {year}",
+      "expandStory": "Read story",
+      "collapseStory": "Close story",
+      "storySource": "Compiled from built-in holiday references"
+    },
+    "unit": {
+      "day": "d"
+    },
+    "weekday": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "status": {
+      "offWork": "Until off work",
+      "nextWorkdayOffwork": "Until next workday ends",
+      "beforeWork": "Before work today",
+      "toPayday": "Until payday"
+    },
+    "msg": {
+      "saveFail": "Failed to save settings. Please check browser storage permissions.",
+      "saved": "Settings saved",
+      "resetFail": "Failed to restore defaults. Please check browser storage permissions.",
+      "resetDone": "Defaults restored"
+    },
+    "name": {
+      "newYear": "New Year's Day",
+      "spring": "Spring Festival",
+      "qingming": "Qingming Festival",
+      "labor": "Labor Day",
+      "dragonBoat": "Dragon Boat Festival",
+      "midAutumn": "Mid-Autumn Festival",
+      "nationalDay": "National Day"
+    },
+    "story": {
+      "newYear": {
+        "summary": "The first day of the new year, carrying hopes of renewal.",
+        "content": "\"New Year's Day\" marks the beginning of a year. In ancient China, the start of the year varied by calendar; after the Xinhai Revolution, January 1 was gradually adopted as New Year's Day. Today people mark it with greetings, family gatherings, and new plans."
+      },
+      "spring": {
+        "summary": "From the legend of Nian to reunions, Spring Festival is the grandest tradition.",
+        "content": "Spring Festival evolved from ancient year-start prayers. Customs such as couplets, firecrackers, visits, and staying up late took shape over time. The legend of \"Nian\" tells how people drove away a beast with red, firelight, and noise — traditions that became symbols of good fortune."
+      },
+      "qingming": {
+        "summary": "Qingming is both a time for outings and for remembering ancestors.",
+        "content": "Qingming Festival emerged from older customs such as the Cold Food and Shangsi festivals. Legend links it to Jie Zitui and the cold-food tradition. Since the Tang and Song dynasties, tomb-sweeping and spring outings have become its two central expressions."
+      },
+      "labor": {
+        "summary": "A May tribute to every diligent worker and creator.",
+        "content": "International Workers' Day originated in the 19th-century movement for reasonable working hours. In 1889 the Second International resolved in Paris to designate May 1 as the international workers' holiday, later shared worldwide."
+      },
+      "dragonBoat": {
+        "summary": "Mugwort, zongzi, and dragon boats shape the summer memory of Duanwu.",
+        "content": "Dragon Boat Festival carries ancient meanings of warding off illness and praying for health. Its best-known story tells of Qu Yuan: people raced boats and threw zongzi to protect his body, giving rise to dragon-boat racing and other customs."
+      },
+      "midAutumn": {
+        "summary": "On the full-moon night, people express longing beneath the bright moon.",
+        "content": "Mid-Autumn Festival began with ancient autumn moon rituals and became a celebration of appreciation and reunion after the Tang and Song dynasties. The Chang'e legend, mooncakes, and osmanthus wine give it a romantic, gentle character."
+      },
+      "nationalDay": {
+        "summary": "A day of national celebration and a shared point of memory.",
+        "content": "On October 1, 1949, the Central People's Government was founded and the founding ceremony was held. October 1 later became National Day, celebrated with flag-raising, ceremonies, travel, and reunions."
+      },
+      "fallback": {
+        "summary": "A traditional festival tied to the season, folklore, and daily life.",
+        "content": "This day carries wishes for reunion, health, and a good life. Different regions develop distinctive celebrations, keeping the festival culture alive in everyday life."
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+// 文件类型 icon：颜色集中在 fi-* 类，svg 一律 currentColor / var 引用，不写行内样式
+.file-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  display: block;
+
+  &.fi-text {
+    color: #8a94a6;
+  }
+
+  &.fi-code {
+    color: #3b82f6;
+  }
+
+  &.fi-markdown {
+    color: #5b6bd5;
+  }
+
+  &.fi-csv {
+    color: #16a34a;
+  }
+
+  &.fi-sheet {
+    color: #107c41;
+  }
+
+  &.fi-word {
+    color: #2b579a;
+  }
+
+  &.fi-pdf {
+    color: #d0342c;
+  }
+
+  &.fi-xmind {
+    color: #f59e0b;
+  }
+
+  &.fi-image {
+    color: #10b981;
+  }
+
+  &.fi-media {
+    color: #a855f7;
+  }
+
+  &.fi-model {
+    color: #f97316;
+  }
+
+  &.fi-binary {
+    color: #64748b;
+  }
+
+  // 深色主题自适应：低饱和灰系提亮一档保证对比度；
+  // 高饱和品牌色（md/csv/xls/doc/pdf/xmind/image/media/model）明暗通用不动
+  [data-theme='dark'] &.fi-text {
+    color: #a8b1c2;
+  }
+
+  [data-theme='dark'] &.fi-binary {
+    color: #94a3b8;
+  }
+
+  // badge 形态：矩形本体 + 白字
+  .fi-bg {
+    fill: currentColor;
+  }
+
+  .fi-label {
+    fill: #fff;
+    font-weight: 700;
+    font-family: var(--oi-font-ui);
+    dominant-baseline: middle;
+  }
+
+  // symbol 形态：描边/填充随类型色
+  &.symbol {
+    .fi-stroke {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      &.thin {
+        stroke-width: 1.4;
+      }
+    }
+
+    .fi-fill {
+      fill: currentColor;
+    }
+  }
+}

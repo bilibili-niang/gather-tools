@@ -1,0 +1,24 @@
+{
+  "activeUser": {
+    "refresh": "Refresh",
+    "empty": "No active-user data",
+    "noData": "No verified human activity in this window",
+    "loadFail": "Failed to load active-user data",
+    "note": "Scope: only signed-in user actions (playback heartbeat, likes/favorites, comments), deduplicated by user across sources. Public requests, sign-up/sign-in and admin actions are excluded. Day boundaries use Beijing time.",
+    "cards": {
+      "dau": "Active users today",
+      "dauHint": "deduped today",
+      "wau": "Active users (7 days)",
+      "wauHint": "deduped in 7 days",
+      "mau": "Active users (30 days)",
+      "mauHint": "deduped in 30 days",
+      "total": "Total active users ({days} days)",
+      "totalHint": "deduped in window"
+    },
+    "chart": {
+      "series": "Active users",
+      "dau": "Verified active (deduped): {count}",
+      "sources": "Playback: {play} · Interaction: {interaction}"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.#{$prefix}-switch {
+  background-color: $ui-switch-bg;
+  border: 1px solid var(--color-border-base);
+  box-shadow: var(--ui-shadow-soft);
+  &:hover:not(&-disabled) {
+    background-color: $ui-switch-bg-hover;
+    border-color: var(--color-border-secondary);
+    box-shadow: var(--ui-shadow-soft-hover);
+  }
+  &:focus {
+    outline-color: $color-primary;
+  }
+  .#{$prefix}-switch-handle {
+    background: transparent;
+  }
+}
+.#{$prefix}-switch.#{$prefix}-switch-checked {
+  background-color: $color-primary;
+  border-color: color-mix(in oklab, $color-primary 65%, white 35%);
+  &:hover:not(.#{$prefix}-switch-disabled) {
+    background-color: $color-primary-hover;
+  }
+}

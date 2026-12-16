@@ -1,0 +1,39 @@
+{
+  "dict": {
+    "platform": {
+      "ALIYUN": "Aliyun Drive", "QUARK": "Quark Drive", "BAIDU": "Baidu Netdisk", "PAN_115": "115 Cloud",
+      "LANZOU": "Lanzou Cloud", "PAN_123": "123 Cloud", "TIANYI": "Cloud 189", "CMCC": "Mobile Cloud",
+      "MAGNET": "Magnet/eD2K", "ONEDRIVE": "OneDrive", "GOOGLE": "Google Drive", "OTHER": "Other"
+    },
+    "platformAll": "All platforms",
+    "link": { "unchecked": "Unchecked", "valid": "Valid", "invalid": "Dead", "error": "Error" },
+    "shareStatus": { "online": "Online", "offline": "Offline", "deleted": "Deleted" },
+    "sourceType": { "manual": "Manual", "crawl": "Crawled", "import": "Imported" },
+    "aiReview": {
+      "passed": "Passed", "unbound": "Mis-matched", "suspicious": "Needs review", "offlineIllegal": "Unpublished (illegal)",
+      "failed": "Review failed", "contentBlocked": "Content blocked", "deletedInvalid": "Deleted (invalid)", "none": "Unreviewed"
+    },
+    "metaMatch": { "unmatched": "Not scraped", "matched": "Matched", "notFound": "Not found" },
+    "country": {
+      "CN": "China (mainland)", "HK": "Hong Kong, China", "TW": "Taiwan, China", "US": "United States", "KR": "South Korea",
+      "JP": "Japan", "GB": "United Kingdom", "FR": "France", "DE": "Germany", "TH": "Thailand", "IN": "India", "CA": "Canada"
+    },
+    "genre": {
+      "科幻": "Sci-Fi", "动作": "Action", "喜剧": "Comedy", "剧情": "Drama", "悬疑": "Mystery",
+      "惊悚": "Thriller", "恐怖": "Horror", "犯罪": "Crime", "爱情": "Romance", "动画": "Animation",
+      "奇幻": "Fantasy", "冒险": "Adventure", "战争": "War", "纪录": "Documentary"
+    },
+    "year": { "y2024": "2024 - now", "y2020_2023": "2020 - 2023", "y2010_2019": "2010 - 2019", "yBefore2010": "Before 2010" },
+    "yearAll": "All years",
+    "reportStatus": { "pending": "Pending", "handled": "Handled", "ignored": "Ignored" },
+    "itemStatus": { "show": "Visible", "hide": "Hidden" },
+    "itemMatch": { "pending": "Pending", "matched": "Matched", "verified": "Verified", "notFound": "Not found" },
+    "kind": {
+      "movie": "Movie", "tv": "TV series", "game": "Game", "book": "Book", "comic": "Comic",
+      "software": "Software", "course": "Course", "music": "Music", "other": "Other"
+    },
+    "externalNone": "None",
+    "linkUnknown": "Unknown status",
+    "landing": { "statShares": "Shares indexed", "statPlatforms": "Platforms covered", "statMovies": "Items matched" }
+  }
+}

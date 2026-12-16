@@ -1,0 +1,64 @@
+/**
+ * CodeScope 渲染层公共类（原各 .vue scoped 内重复定义的 ws-btn/ws-seg 统一收口）。
+ * 类名全局唯一，由 main.ts 引入一次；组件 scss 不再复制本表。
+ */
+.ws-btn {
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &--primary {
+    background: var(--ice-color-primary, #4b5bd6);
+    border-color: transparent;
+    color: #fff;
+  }
+}
+
+.ws-seg {
+  display: flex;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+
+  &--disabled {
+    opacity: 0.5;
+  }
+
+  &__item {
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &--active {
+      background: var(--ice-color-primary, #4b5bd6);
+      color: #fff;
+    }
+  }
+}
+
+.ws-muted {
+  color: var(--color-text-tertiary);
+}
+
+.ws-section-title {
+  margin: 0 0 calc(var(--spacing) * 2);
+  font-weight: 600;
+}
+
+.ws-metric {
+  font-size: 1.5rem;
+}

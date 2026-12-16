@@ -1,0 +1,56 @@
+// 媒体查看器样式（TSX 全局类名，media- 前缀收口）
+.media-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.media-error {
+  margin: 0;
+  padding: var(--oi-space-2, 8px) var(--oi-space-4, 16px);
+  color: #e5484d;
+  font-size: 13px;
+}
+
+.media-open-system {
+  margin-left: var(--oi-space-2, 8px);
+  padding: 2px 10px;
+  border: 1px solid var(--oi-border);
+  border-radius: 4px;
+  background: none;
+  color: var(--oi-text);
+  cursor: pointer;
+  font-size: 12px;
+
+  &:hover {
+    border-color: var(--oi-accent);
+    color: var(--oi-accent);
+  }
+}
+
+.media-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #101114;
+
+  &.is-audio {
+    background: var(--oi-bg);
+  }
+
+  video {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.media-audio-name {
+  margin: 0;
+  padding: var(--oi-space-3, 12px);
+  text-align: center;
+  color: var(--oi-text-secondary);
+  font-size: var(--oi-font-size-sm, 12px);
+  word-break: break-all;
+}

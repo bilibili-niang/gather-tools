@@ -1,0 +1,93 @@
+/* ---- 分页组件样式覆盖 ---- */
+.#{$prefix}-pagination {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	color: var(--color-text-secondary);
+	font-size: 13px;
+	font-variant: tabular-nums;
+	line-height: 1.5;
+	list-style: none;
+	font-feature-settings: "tnum";
+
+	.#{$prefix}-pagination-item {
+		border-color: var(--color-border-base);
+		background: transparent;
+		border-radius: var(--radius-md);
+
+		a { color: var(--color-text-base); }
+
+		&:hover {
+			border-color: var(--ice-color-primary);
+
+			a { color: var(--ice-color-primary); }
+		}
+	}
+
+	.#{$prefix}-pagination-item-active {
+		background: var(--ice-color-primary);
+		border-color: var(--ice-color-primary);
+		border-width: 1px;
+
+		a {
+			color: var(--ice-color-bg-300);
+			font-weight: var(--font-weight-semibold);
+		}
+
+		&:hover {
+			background: var(--ice-color-primary-600);
+			border-color: var(--ice-color-primary-600);
+
+			a { color: var(--ice-color-bg-300); }
+		}
+	}
+
+	.#{$prefix}-pagination-prev .#{$prefix}-pagination-item-link,
+	.#{$prefix}-pagination-next .#{$prefix}-pagination-item-link {
+		background-color: transparent;
+		border: 1px solid var(--color-border-base);
+		border-radius: var(--radius-md);
+	}
+
+	.#{$prefix}-pagination-disabled .#{$prefix}-pagination-item-link,
+	.#{$prefix}-pagination-disabled:hover .#{$prefix}-pagination-item-link {
+		color: var(--color-text-disabled);
+		border: 1px solid var(--color-border-base);
+	}
+
+	.#{$prefix}-pagination-prev .#{$prefix}-pagination-item-link,
+	.#{$prefix}-pagination-next .#{$prefix}-pagination-item-link {
+		color: var(--color-text-base);
+	}
+
+	.#{$prefix}-pagination-jump-prev .#{$prefix}-pagination-item-container .#{$prefix}-pagination-item-ellipsis,
+	.#{$prefix}-pagination-jump-next .#{$prefix}-pagination-item-container .#{$prefix}-pagination-item-ellipsis {
+		color: var(--color-text-disabled);
+	}
+
+	.#{$prefix}-pagination-options .#{$prefix}-select-selector {
+		background-color: transparent !important;
+		height: initial !important;
+		border-radius: var(--radius-md) !important;
+	}
+
+	.#{$prefix}-pagination-options-quick-jumper {
+		margin-left: calc(var(--spacing) * 4);
+
+		input {
+			background-color: transparent;
+			border-color: var(--color-border-base);
+			color: inherit;
+			font-weight: var(--font-weight-medium);
+			border-radius: var(--radius-md);
+
+			&:hover { border-color: var(--ice-color-primary); }
+			/* shadow: focus 环，无项目 token */
+			&:focus { box-shadow: 0 0 0 3px var(--ice-color-primary-02); }
+		}
+	}
+}
+
+/* ---- 排序列表头 ---- */
+.ice-table-wrapper .ice-table-thead th.ice-table-column-sort { background: transparent; &:hover { background: transparent; } }
+.ice-table-wrapper .ice-table-thead th.ice-table-column-has-sorters:hover { background: transparent; }

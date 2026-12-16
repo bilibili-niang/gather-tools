@@ -1,0 +1,612 @@
+/* ================================================================
+ *  SearchTable - 全新视觉方案
+ *  设计语言：扁平化 + 细线分隔 + 紧凑布局
+ *  与原版差异：无卡片边框、无毛玻璃、无渐变装饰
+ * ================================================================ */
+
+/* ---- 容器 ---- */
+.st-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  max-width: 100%;
+  min-height: 0;
+
+  &[hiddenTitle='true'] .st-toolbar h2 {
+    opacity: 0;
+  }
+
+  &.--tab .st-toolbar h2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.st-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  position: relative;
+  width: 100%;
+
+  &.fullscreen {
+    background-color: var(--ice-color-bg-200);
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    padding: calc(var(--spacing) * 5);
+
+    .st-body {
+      max-width: 100vw !important;
+    }
+  }
+}
+
+/* ---- 主内容体：紧凑垂直排列，白色底 ---- */
+.st-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  /* 宽度上限跟随布局变量（原为 JS 快照 tableMaxWidth，侧栏收起时不重算致右侧留白）。
+   * --sidebar-width 由 MainLayout 定义：展开 240px / 收起归零；弹窗等无该变量的场景回退 0px。 */
+  max-width: calc(100vw - var(--sidebar-width, 0px));
+  padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 3) 0;
+  background: var(--ice-color-bg-300);
+}
+
+/* ================================================================
+ *  头部区域 —— 白色底 + 底部细线分隔
+ * ================================================================ */
+.st-header {
+  margin-bottom: 0;
+  position: relative;
+  background: var(--ice-color-bg-300);
+}
+
+.#{$prefix}-modal .st-header {
+  padding-top: 0;
+}
+
+/* ---- 标题栏 ---- */
+.st-toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2.5);
+  margin-bottom: 0;
+
+  h2 {
+    flex: 1;
+    color: var(--color-text-base);
+    height: 32px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+  }
+}
+
+/* 分隔线：更淡 */
+/* TODO(下次重构 search-table 时): grep 全工程未发现 JSX 渲染该类，确认无引用后删除整块 */
+.st-toolbar-divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--color-border-base);
+  margin-left: var(--spacing);
+  opacity: 1;
+}
+
+/* 操作按钮区 */
+.st-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+/* ---- 工具按钮组：文字按钮风格 ---- */
+.st-tools {
+  display: flex;
+  gap: var(--spacing);
+  align-items: center;
+}
+
+.st-tool-btn {
+  flex-shrink: 0;
+  height: 30px;
+  background: transparent;
+  border-radius: var(--radius-md);
+  align-self: center;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 0 calc(var(--spacing) * 2.5);
+  gap: calc(var(--spacing) * 1.25);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  border: none;
+  outline: none;
+
+  &.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  span {
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+  }
+
+  &:hover:not(.disabled) {
+    color: var(--ice-color-primary);
+    background-color: var(--ice-color-primary-50);
+  }
+
+  &.active {
+    color: var(--ice-color-primary-600);
+    background-color: var(--ice-color-primary-100);
+  }
+}
+
+/* ================================================================
+ *  表格区域 —— 白色底融入头部
+ * ================================================================ */
+.st-table-area {
+  flex: 1;
+  background: var(--ice-color-bg-300);
+  border-radius: 0;
+  display: flex;
+  margin-right: 0;
+  min-height: 0;
+  border: none;
+  overflow: hidden;
+}
+
+.#{$prefix}-modal .st-table-area {
+  margin-right: 0;
+}
+
+.st-table-inner {
+  width: 100%;
+  flex: 1;
+  padding: calc(var(--spacing) * 3.5) 0 var(--spacing);
+  min-height: 0;
+}
+
+/* ================================================================
+ *  底部信息栏 —— 顶部细线分隔，紧凑布局
+ * ================================================================ */
+.st-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: calc(var(--spacing) * 3);
+  margin-top: var(--spacing);
+
+  // 摘要+分页同行 ~500px，窄屏被宿主 st-body overflow:hidden 裁剪——放开换行（2026-10-09 移动端审查）
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    row-gap: calc(var(--spacing) * 2);
+  }
+
+  .st-summary {
+    color: var(--color-text-tertiary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-size: var(--text-xs);
+  }
+}
+
+// 左侧分组（展示列 + 摘要），保持「摘要靠左 / 分页靠右」的既有两端布局
+.st-footer-left {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+}
+
+/* ---- 动态展示列：多选 Select（@pkg/ui 封装，maxTagCount=0 + 自解释文案保持紧凑） ---- */
+.st-column-settings-select {
+  min-width: 130px;
+  max-width: 150px;
+}
+
+/* ---- 自定义 loading 指示器：环形旋转动画 ---- */
+.st-loading-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.st-loading-svg {
+  width: 36px;
+  height: 36px;
+  animation: st-rotate 1s linear infinite;
+
+  circle {
+    stroke: var(--ice-color-primary, #1677ff);
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+    stroke-linecap: round;
+    animation: st-dash 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes st-rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes st-dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* ================================================================
+ *  Tab 导航 —— 下划线指示器风格（非背景填充）
+ * ================================================================ */
+.st-tabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  position: relative;
+  height: 40px;
+  margin-bottom: 0;
+  margin-left: 0;
+  z-index: 81;
+  top: auto;
+  left: auto;
+  width: 100%;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.st-tab-item {
+  pointer-events: all;
+  border-radius: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4.5) calc(var(--spacing) * 2.5);
+  opacity: 1;
+  transition:
+    color 0.2s ease,
+    border-bottom-color 0.2s ease;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-sm);
+  position: relative;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  margin-bottom: -1px;
+
+  span {
+    display: block;
+  }
+
+  &:hover {
+    color: var(--color-text-secondary);
+  }
+
+  &.--active {
+    color: var(--ice-color-primary-600);
+    background: transparent;
+    border-bottom-color: var(--ice-color-primary-600);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+/* ================================================================
+ *  Modal 内适配
+ * ================================================================ */
+.#{$prefix}-modal {
+  .st-tabs {
+    top: auto;
+    left: auto;
+  }
+
+  .st-toolbar h2 {
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .st-table-inner {
+    padding: calc(var(--spacing) * 2) 0 var(--spacing);
+    min-height: 300px;
+  }
+
+  .st-body {
+    background: var(--ice-color-bg-300);
+    border-radius: 0;
+    padding: calc(var(--spacing) * 1.25);
+    max-height: 80vh;
+
+    .st-toolbar {
+      padding-right: calc(var(--spacing) * 10);
+      padding-left: 0;
+      position: relative;
+    }
+  }
+
+  .st-header {
+    margin: 0;
+    background: var(--ice-color-bg-300);
+    padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 5) calc(var(--spacing) * 4);
+    border-bottom-color: var(--color-border-base);
+  }
+
+  .st-table-area {
+    border-radius: 0;
+  }
+}
+
+.#{$prefix}-modal-wrap.ui-modal-fullscreen {
+  .st-container, .st-wrapper, .st-body {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .st-body {
+    max-height: none;
+    border-radius: 0;
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  }
+
+  .st-header {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .st-table-inner {
+    min-height: 0;
+  }
+}
+
+/* ================================================================
+ *  操作列 —— 链接按钮风格
+ * ================================================================ */
+  .st-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content 由 .st-row-actions--align-* 修饰符控制，避免基础类与修饰符同优先级耦合 */
+    gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+
+    a {
+      white-space: nowrap;
+      font-size: var(--text-xs);
+      cursor: pointer;
+      color: var(--ice-color-primary);
+      transition: color 0.15s ease;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--ice-color-primary-700);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* 移动端触控目标升级（2026-10-09 展示优化）：裸链接可点区 ~16px 远低于 28px 下限，
+         padding 撑出拇指热区、负 margin 抵消布局位移 */
+      @media (hover: none) and (pointer: coarse) {
+        padding: 6px 8px;
+        margin: -6px -8px;
+        font-size: 13px;
+      }
+    }
+
+    &.--danger {
+      color: var(--ice-color-danger);
+
+      &:hover {
+        color: var(--ice-color-danger-active);
+      }
+    }
+
+    &.--disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+/* ---- 错误状态 ---- */
+.st-error {
+  color: var(--ice-color-danger);
+  display: flex;
+  align-items: center;
+  padding-left: var(--spacing);
+  gap: calc(var(--spacing) * 1.5);
+  font-size: var(--text-xs);
+}
+
+/* ---- 长文本截断 ---- */
+.st-ellipsis-text {
+  white-space: nowrap;
+  overflow: hidden;
+  max-height: 28px;
+  position: relative;
+  padding-right: calc(var(--spacing) * 9);
+}
+
+.st-ellipsis-text-content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-ellipsis-text-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--ice-color-primary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.st-modal-long-text {
+  width: 600px;
+  height: 400px;
+  overflow: hidden auto;
+  padding: 0 calc(var(--spacing) * 6);
+}
+
+.st-modal-long-text-content {
+  white-space: pre-wrap;
+}
+
+/* ---- 图片列表 ---- */
+.st-img-list {
+  display: flex;
+  gap: calc(var(--spacing) * 1.5);
+  overflow-x: auto;
+  padding: calc(var(--spacing) * 0.5) 0;
+  cursor: pointer;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.st-img-list__item {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: var(--ice-color-bg-100);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-base);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+}
+
+.st-img-preview {
+  width: 600px;
+  height: auto;
+  max-height: 80vh;
+  padding: 0 calc(var(--spacing) * 6) calc(var(--spacing) * 12);
+  overflow-y: auto;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+}
+
+/* ================================================================
+ *  公共原子类 - 行内样式抽离
+ * ================================================================ */
+
+/* 多选复选框放大 1.5 倍：原 inline transform 抽离
+ * class 加在 <Checkbox> 时，渲染产物根节点带该 class，transform 直接生效；
+ * 加在容器上时，由后代选择器命中内部 .ice-checkbox。 */
+.st-multiple-checkbox {
+  transform: scale(1.5);
+}
+
+.st-multiple-checkbox .ice-checkbox {
+  transform: scale(1.5);
+}
+
+/* useTableAction 操作列对齐 */
+.st-row-actions--align-left   { justify-content: flex-start; }
+.st-row-actions--align-center { justify-content: center; }
+.st-row-actions--align-right  { justify-content: flex-end; }
+
+/* 表格地址列图标对齐 */
+.st-table-address-icon {
+  position: relative;
+  top: 2px;
+  margin-right: var(--spacing);
+}
+
+/* ---- 滚动条美化：表格区与表体统一细圆角，主题色半透明 ---- */
+.st-table-area,
+.st-table-area .ice-table-body {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-text-base) 28%, transparent) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full, 999px);
+    background: color-mix(in srgb, var(--color-text-base) 28%, transparent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-text-base) 42%, transparent);
+    }
+  }
+}
+
+/* ================================================================
+ *  移动端表格密度（2026-10-09 展示优化）
+ *  antd 默认单元格 padding 16px，375px 视口一屏只装得下 2~3 列——
+ *  收紧到 10px/8px 多看 1~2 列；双类特异性压过 antd cssinjs（AGENTS §17.15）
+ * ================================================================ */
+@media (max-width: 768px) {
+  .ice-table.ice-table {
+    > .ice-table-container {
+      .ice-table-thead > tr > th,
+      .ice-table-tbody > tr > td {
+        padding: 10px 8px;
+      }
+    }
+  }
+}

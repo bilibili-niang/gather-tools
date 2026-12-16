@@ -1,0 +1,329 @@
+// 市场自选页（管理后台，2026-11-19 json-render 重构）
+// 布局口径：auto-fill 紧凑网格（最小 300px）替换原 2 列大卡；卡片内 text 操作替换原三按钮 foot
+// 色彩口径：涨跌语义色沿用 data-change 档位（红涨绿跌，--market-*，.docs/11-12 P5）
+.ice-market-watch {
+  min-height: 50vh;
+}
+
+// ---------- 页面操作条（2026-11-19 修正：搜索框不再撑满整行） ----------
+.ice-market-watch__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-md);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.ice-market-watch__search {
+  flex: 0 1 420px;
+  // 420px 上限：联想输入框语义是"搜索"，撑满整行视觉失衡
+  max-width: 420px;
+  min-width: 240px;
+}
+
+.ice-market-watch__hint {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+// 搜索候选浮层
+.ice-market-watch__candidates {
+  border: 1px solid color-mix(in srgb, var(--color-text-base) 12%, transparent);
+  border-radius: var(--ice-border-radius, 8px);
+  margin-bottom: var(--ice-spacing-md);
+  overflow: hidden;
+}
+
+.ice-market-watch__candidate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+
+  & + & {
+    border-top: 1px solid color-mix(in srgb, var(--color-text-base) 7%, transparent);
+  }
+}
+
+.ice-market-watch__candidate-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ice-market-watch__candidate-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ice-market-watch__candidate-code {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+// 搜索候选「关注」按钮（原 antd Button 蓝底改轻量描边，弱化视觉权重）
+.jr-follow-btn {
+  min-width: 76px;
+  padding: 2px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text-base) 18%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary, #1677ff);
+    color: var(--color-primary, #1677ff);
+  }
+
+  &--active {
+    color: var(--color-text-secondary);
+
+    &:hover:not(:disabled) {
+      color: var(--color-error, #ff4d4f);
+      border-color: var(--color-error, #ff4d4f);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.ice-market-watch__loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+// ---------- json-render：WatchGrid ----------
+.jr-watch-grid__stats {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-sm);
+  font-size: 13px;
+}
+
+.jr-watch-grid__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--color-text-secondary);
+}
+
+.jr-watch-grid__stat-num {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jr-watch-grid__stat--flat {
+  color: var(--color-text-secondary);
+}
+
+.jr-watch-grid__hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text-secondary) 75%, transparent);
+}
+
+// auto-fill 紧凑网格：300px 起步自动铺列（大屏 4~5 列，不再两列大卡留白）
+.jr-watch-grid__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--ice-spacing-sm);
+}
+
+// ---------- json-render：WatchCard ----------
+.jr-watch-card {
+  border: 1px solid color-mix(in srgb, var(--color-text-base) 10%, transparent);
+  border-radius: var(--ice-border-radius, 8px);
+  padding: 10px 12px;
+  background: var(--ice-color-bg-200);
+  transition: border-color 0.2s;
+}
+
+.jr-watch-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  cursor: pointer;
+  user-select: none;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-text-base) 4%, transparent);
+  }
+}
+
+.jr-watch-card__id {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jr-watch-card__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.jr-watch-card__dir {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 5px;
+}
+
+.jr-watch-card__quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  // 无行情（--）时收窄占位，避免把 space-between 撑出大空洞
+  min-width: 52px;
+}
+
+.jr-watch-card__price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.jr-watch-card__pct {
+  font-size: 12px;
+}
+
+.jr-watch-card__holdings {
+  margin-top: var(--ice-spacing-sm);
+  padding: var(--ice-spacing-sm);
+  border-radius: var(--ice-border-radius, 8px);
+  background: color-mix(in srgb, var(--color-text-base) 4%, transparent);
+}
+
+.jr-watch-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+
+  // 按钮之间分隔点（text 按钮轻量化，视觉上是一行链接）
+  & > * + *::before {
+    content: '';
+  }
+}
+
+// ---------- json-render：HoldingsPanel ----------
+.jr-holdings__loading {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.jr-holdings__meta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--ice-spacing-sm);
+}
+
+.jr-holdings__row {
+  display: grid;
+  grid-template-columns: 1fr 64px 64px;
+  padding: 3px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+
+  span:nth-child(2),
+  span:nth-child(3) {
+    text-align: right;
+  }
+
+  &--head {
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text-base) 7%, transparent);
+  }
+}
+
+.jr-holdings__note {
+  margin-top: var(--ice-spacing-sm);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+// ---------- 涨跌语义色（data-change 档位 → --market-*） ----------
+.ice-market-watch [data-change='up'] {
+  color: var(--market-up);
+}
+
+.ice-market-watch [data-change='down'] {
+  color: var(--market-down);
+}
+
+.ice-market-watch [data-change='flat'] {
+  color: var(--market-flat);
+}
+
+// ---------- 事件回顾抽屉（保留原生实现，样式不变） ----------
+.ice-market-watch__events {
+  display: flex;
+  flex-direction: column;
+}
+
+.ice-market-watch__event-item {
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-base) 7%, transparent);
+}
+
+.ice-market-watch__event-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.ice-market-watch__event-time {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ice-market-watch__event-impact {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.ice-market-watch__event-analysis {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ice-market-watch__event-snap {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ice-market-watch__events-note {
+  padding-top: 10px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}

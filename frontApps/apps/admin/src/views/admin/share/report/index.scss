@@ -1,0 +1,51 @@
+// 后台侵权投诉列表页样式
+.admin-share-report-list {
+  // useSearchTable 通用布局由 @pkg/core 提供，这里只补页面级微调
+}
+
+// ========== 批量处理条（与资源列表 admin-share-batch-bar 同构，2026-10-10） ==========
+.share-report-batch-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  flex-wrap: wrap;
+}
+
+// 选中徽章样式已收敛到 components/BatchSelection（admin-share-batch-selection）
+// 处理弹窗（useModal rootClassName 穿透：rootClassName 挂在 modal wrapper 上，弹层类穿透用该钩子）
+.share-report-handle {
+  padding: 4px 0;
+
+  &__reason {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px dashed rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    word-break: break-all;
+  }
+
+  &__note {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border-base);
+    border-radius: 6px;
+    background: var(--ice-color-bg-200);
+    color: var(--color-text-base);
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: var(--ice-color-primary);
+    }
+  }
+}
+
+html[theme="dark"] .share-report-handle {
+  &__reason {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}

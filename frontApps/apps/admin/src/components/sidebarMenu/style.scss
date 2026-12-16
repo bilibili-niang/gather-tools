@@ -1,0 +1,38 @@
+.main-sidebar {
+	user-select: none;
+	display: block;
+
+	// 容器化：仅根菜单占满侧栏（> 限定，嵌套的 .ice-menu-sub 不能被 height:100% 压缩，
+	// 否则收起动画挂 overflow:hidden 的瞬间内容会从溢出态突跳为裁剪态），去 antd 内联默认内边距与右侧分隔线
+	> .ice-menu {
+		height: 100%;
+		padding: 0;
+		margin: 0;
+		border-inline-end: 0;
+	}
+
+	.ice-menu-root.ice-menu-inline {
+		padding-block: 0;
+	}
+
+	// 二级项保留层级缩进
+	.ice-menu-sub .ice-menu-item {
+		padding-left: 32px;
+	}
+}
+
+// 移动端抽屉（≤768 由 MainLayout 切换）：放大触控目标与字号
+@media (max-width: 768px) {
+	.main-sidebar {
+		.ice-menu-item,
+		.ice-menu-submenu-title {
+			height: 44px;
+			line-height: 44px;
+			font-size: 15px;
+		}
+
+		.ice-menu-sub .ice-menu-item {
+			padding-left: 36px;
+		}
+	}
+}

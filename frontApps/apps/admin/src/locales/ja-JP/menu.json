@@ -1,0 +1,91 @@
+{
+  "menu": {
+    "siteFallbackTitle": "Zandian | リソース共有コミュニティ",
+    "home": "ホーム",
+    "landing": "ホーム",
+    "welcome": "ウェルカム",
+    "workflow": {
+      "title": "ワークフロー",
+      "list": "マイワークフロー",
+      "cron": "定期ジョブ",
+      "templates": "メールテンプレート",
+      "runs": "実行履歴",
+      "run-detail": "実行詳細",
+      "edit": "キャンバス編集"
+    },
+    "admin": {
+      "title": "リソース運用",
+      "share": {
+        "pan-crawl": "クラウドクロール",
+        "list": "共有管理",
+        "items": "アイテム管理",
+        "review": "レビュー",
+        "tag": "タグ管理",
+        "report": "侵害通報",
+        "works": "作品管理"
+      },
+      "shareHealth": "リンク健全性",
+      "activeUser": "実ユーザーアクティビティ"
+    },
+    "market": {
+      "title": "市場インテリジェンス",
+      "gold": "ゴールド相場",
+      "news": "市場ニュース",
+      "events": "イベントタイムライン",
+      "watch": "ウォッチリスト",
+      "outlook": "分析メモ",
+      "symbols": "銘柄プール",
+      "quotes": "チャート",
+      "settings": "購読設定"
+    },
+    "ai-quiz": "AI診断記録",
+    "resume": "履歴書",
+    "setting": {
+      "title": "システム設定",
+      "account": "アカウント設定",
+      "profile": "マイアカウント",
+      "llm-provider": "AIプロバイダー",
+      "search-provider": "検索API設定",
+      "search-gates": "検索ゲート設定",
+      "quark-play": "Quark再生設定"
+    },
+    "permission": {
+      "title": "権限管理",
+      "role": "ロール管理",
+      "list": "権限ポイント",
+      "account": "アカウント管理"
+    },
+    "decoration": {
+      "title": "ページ装飾",
+      "list": "ナビ管理",
+      "navigation": "ページ一覧",
+      "new": "新規ページ",
+      "systempage": {
+        "list": "システムページ管理",
+        "decorate": "システムページ編集"
+      }
+    },
+    "blog": {
+      "title": "記事",
+      "manage": "記事管理",
+      "edit": "記事を書く",
+      "detail": "記事詳細"
+    },
+    "tools": "ツールボックス",
+    "myResume": "マイ履歴書",
+    "playHistory": "再生履歴",
+    "accountSetting": "アカウント設定",
+    "enterAdmin": "管理画面へ",
+    "logout": "ログアウト",
+    "nav": {
+      "resume": "履歴書",
+      "quiz": "AI性格分析",
+      "share": "クラウドドライブ",
+      "blog": "記事",
+      "weather": "天気予報",
+      "holiday": "祝日計算",
+      "shareRank": "リソースランキング",
+      "car3d": "3Dカープレビュー"
+    }
+  }
+}

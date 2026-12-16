@@ -1,0 +1,8 @@
+dist/
+dist-electron/
+release/
+*.tsbuildinfo
+
+# F8 基准项目集不进 git（工程章程 §7；README 除外）
+.test/fixtures/*
+!.test/fixtures/README.md

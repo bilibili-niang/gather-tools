@@ -1,0 +1,10 @@
+// C 端「加载更多」按钮壳（0922 T3.2）：间距/圆角走变量，hover 过渡 0.2s（AGENTS.md §2 动效要求）
+.share-load-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--ice-spacing-xl) 0 48px;
+}
+
+.share-load-more__btn {
+  min-width: 160px;
+}

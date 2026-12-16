@@ -1,0 +1,43 @@
+/* ---- Select 下拉选择：融入下划线风格 ---- */
+.st-filter .st-filter-item {
+  .#{$prefix}-select {
+    flex: 1;
+    /* 撑满字段 34px 高度：组件默认 32px 与下方 34px 行高错位，文字整体偏高 2px */
+    height: 100%;
+    position: static !important;
+
+    &::before {
+      content: none; /* 去掉原有的聚焦边框装饰 */
+    }
+
+    .#{$prefix}-select-selection-item {
+      line-height: 34px !important;
+      font-size: 13px;
+      font-weight: 400 !important;
+      color: var(--color-text-base) !important;
+    }
+
+    .#{$prefix}-select-selector {
+      height: 100% !important;
+      line-height: 1 !important;
+      background: none !important;
+      border: none !important;
+      padding: 0 calc(var(--spacing) * 2.5) 0 calc(var(--spacing) * 0.5) !important;
+      box-shadow: none !important;
+    }
+
+    /* 同元素状态类（&.xxx 复合选择器，非后代选择器） */
+    &.#{$prefix}-select-open {
+      border-bottom-color: var(--ice-color-primary) !important;
+    }
+  }
+
+  &:hover .#{$prefix}-select {
+    border-bottom-color: var(--color-text-tertiary);
+  }
+}
+
+/* 下拉弹出层主题（背景/选中态/hover 态）由 @pkg/ui Select 封装统一治理：
+ * 弹出层挂在 body 下，这里的全局 .ice-select-dropdown 覆盖会命中页面上所有下拉，
+ * 且与封装层的 !important 规则打架（浅色阶背景 + 白字），暗色主题下不可读。 */
+

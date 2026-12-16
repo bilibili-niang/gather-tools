@@ -1,0 +1,186 @@
+# ============================================
+# frontAndBehind Monorepo - 统一 Git 忽略规则
+# ============================================
+
+# ---------- 依赖目录 ----------
+node_modules/
+jspm_packages/
+bower_components/
+web_modules/
+.pnpm-store/
+
+# ---------- 编译产物 ----------
+dist/
+dist-ssr
+build/Release
+lib-cov/
+*.tsbuildinfo
+
+# ---------- 环境变量 ----------
+.env*
+!.env.example
+
+# ---------- 日志文件 ----------
+logs/
+*.log
+*.txt.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+/.log/
+!.log/
+
+# ---------- 缓存文件 ----------
+.cache/
+.parcel-cache/
+.npm
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.vite.config.js.timestamp-*
+.vite.config.ts.timestamp-*
+
+# ---------- 测试与覆盖率 ----------
+coverage/
+*.lcov
+.nyc_output
+test-reports/
+/cypress/videos/
+/cypress/screenshots/
+.vscode-test
+
+# ---------- 运行时数据 ----------
+pids
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.local
+*.local.*
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.husky/_
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 框架构建产物 ----------
+.next/
+out/
+.nuxt/
+.vuepress/dist/
+.svelte-kit/
+**/.vitepress/dist
+**/.vitepress/cache
+.docusaurus/
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
+.vercel
+
+# ---------- Taro 小程序 ----------
+deploy_versions/
+mini-app/**/.temp/
+.rn_temp/
+.swc
+/docs/.vitepress/
+
+# ---------- 工具配置 ----------
+_bmad-output/
+.trae/
+.grunt
+.lock-wscript
+.tern-port
+
+# ---------- 项目特定规则 ----------
+# crossPlatformBackend: 正式环境配置，仅保留在部署服务器
+backend/apps/crossPlatformBackend/.env.production
+
+# file-manager-server: 本地数据库与缩略图
+backend/apps/fileManagerServer/src/data/superutils.db
+backend/apps/fileManagerServer/.thumbnails/
+
+
+# crossPlatformBackend: 上传目录
+backend/apps/crossPlatformBackend/src/upload/**
+
+# file-manager: 数据目录
+frontApps/apps/file-manager/server/src/data/
+
+# file-manager: 发布包（Electron 构建产物）
+frontApps/apps/file-manager/release/
+frontApps/apps/file-manager/release2/
+
+# admin: 发布包（Electron 构建产物，electron-builder 输出 win-unpacked 与安装包）
+frontApps/apps/admin/release/
+
+# code-scope: 扫描索引（引擎生成产物，随时可重建）
+**/.codescope/
+
+# upload 目录（旧路径）
+behind/src/upload/**
+
+
+# ---------- 覆盖全局 gitignore（~/.gitignore）规则 ----------
+# 全局规则排除了 AGENTS.md 和 _bmad/，本项目需要纳入版本控制
+!AGENTS.md
+!/_bmad/
+
+# 本地工具目录
+/.playwright-mcp/
+
+# Windows 保留设备名（Git on Windows 误报为 untracked 文件）
+NUL
+
+stats.html
+# 多 AI 会话公告板与留言板：随项目提交（2026-09-12 拍板），作为跨会话/跨机器的知识沉淀
+# /.ai-sessions/
+
+# ===== ↑ 以上同步自 .gitignore（「从 .gitignore 同步」只重写以上部分）=====
+.git/
+.hg/
+.svn/
+__pycache__/
+site-packages/
+venv/
+htmlcov/
+lcov-report/
+cmakefiles/
+cmake-build-*/
+bazel-*/
+pods/
+deriveddata/
+storybook-static/
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+cdk.out/
+*.egg-info/
+*.dist-info/
+eggs/
+pip-wheel-metadata/
+wheels/
+# ----- ↑ 以上为 ZCode 默认排除规则（自定义规则请写在本行下方，不会被同步/恢复改动）-----
+# 自定义规则写在下方（本行提示可删除）

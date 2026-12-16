@@ -1,0 +1,558 @@
+/* 三栏简历编辑器：顶部工具栏 + 左（组件库）/ 中（A4 画布舞台）/ 右（属性面板） */
+/* 渲染树样式 (.a4-pages/.a4-page/.a4-block/.widget) 抽至 render-shared.scss，与公开分享页共用 */
+
+@use './render-shared';
+
+@keyframes slideInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideInRight {
+	from {
+		opacity: 0;
+		transform: translateX(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes scaleIn {
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes resume-create-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.resume-create-page {
+	display: grid;
+	/* 三列三行：左右面板通高跨三行，工具栏+AI概要条占中间列，画布占剩余 */
+	grid-template-columns: minmax(260px, 20%) minmax(0, 1fr) minmax(260px, 20%);
+	grid-template-rows: auto auto minmax(0, 1fr);
+	grid-template-areas:
+		"left toolbar right"
+		"left ai-summary right"
+		"left stage  right";
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+	box-sizing: border-box;
+
+	.resume-left { grid-area: left; }
+
+	.resume-right { grid-area: right; }
+
+	.resume-center { grid-area: stage; }
+
+	/* 未选中组件时收起右侧面板 (2026-11-17): 不再渲染「未选中组件」占位, 画布列吃满剩余宽度 */
+	&.right-collapsed {
+		grid-template-columns: minmax(260px, 20%) minmax(0, 1fr);
+		grid-template-areas:
+			"left toolbar"
+			"left ai-summary"
+			"left stage";
+
+		.resume-right { display: none; }
+	}
+
+	/* AI 概要折叠条 (2026-11-20): 与画布同宽, 默认收起, 仅已保存简历显示 */
+	.ai-summary-bar {
+		grid-area: ai-summary;
+		background: var(--ice-color-bg-100);
+		border-bottom: 1px solid var(--color-border-base);
+		overflow: hidden;
+
+		&__head {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			width: 100%;
+			padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			text-align: left;
+			transition: background 0.2s ease;
+
+			&:hover {
+				background: var(--ice-color-bg-150);
+			}
+		}
+
+		&__tag {
+			flex-shrink: 0;
+			padding: 2px 10px;
+			font-size: 12px;
+			font-weight: 600;
+			color: var(--ice-color-primary-600);
+			background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+			border-radius: 999px;
+		}
+
+		&__hint {
+			flex: 1;
+			font-size: 13px;
+			color: var(--color-text-secondary);
+		}
+
+		&__body {
+			padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 3);
+		}
+
+		&__text {
+			margin: 0;
+			font-size: 14px;
+			line-height: 1.7;
+			color: var(--color-text-base);
+			white-space: pre-wrap;
+		}
+
+		&__error {
+			font-size: 13px;
+			color: var(--ice-color-danger);
+		}
+
+		&__loading {
+			display: inline-flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			font-size: 13px;
+			color: var(--color-text-secondary);
+
+			.spinner {
+				width: 14px;
+				height: 14px;
+				border: 2px solid var(--color-border-base);
+				border-top-color: var(--ice-color-primary-500);
+				border-radius: 50%;
+				animation: resume-create-spin 1s linear infinite;
+			}
+		}
+	}
+
+	/* 画布列顶栏：标题输入 + 主操作区，宽度即中间列宽度 */
+	.resume-create-page__toolbar {
+		grid-area: toolbar;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: calc(var(--spacing) * 3);
+		min-height: calc(var(--spacing) * 14);
+		padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+		background: var(--ice-color-bg-100);
+		border-bottom: 1px solid var(--color-border-base);
+
+		.title-input {
+			flex: 1;
+			min-width: 200px;
+			max-width: 480px;
+		}
+
+		/* 自动保存状态短提示 (2026-11-17 编写打磨④): 成功后显示 3s */
+		.autosave-hint {
+			font-size: 12px;
+			color: var(--color-text-tertiary);
+			white-space: nowrap;
+			animation: autosaveFadeIn 0.2s ease;
+		}
+
+		@keyframes autosaveFadeIn {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
+
+		.toolbar-actions {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			margin-left: auto;
+
+			/* 语言切换 (2026-11-12 扩展⑨多语言): 新建态中文/EN 二段小组 */
+			.lang-switch {
+				display: inline-flex;
+				overflow: hidden;
+				border: 1px solid var(--color-border-base);
+				border-radius: 999px;
+
+				&__item {
+					padding: 4px 12px;
+					font-size: 12px;
+					color: var(--color-text-secondary);
+					background: transparent;
+					border: none;
+					cursor: pointer;
+					transition: background 0.2s ease, color 0.2s ease;
+					white-space: nowrap;
+
+					&:hover {
+						color: var(--color-text-base);
+					}
+
+					&.is-active {
+						color: var(--ice-color-primary-600);
+						background: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+					}
+				}
+			}
+
+			/* 公开分享开关组 (2026-11-12 扩展①): 标签 + Switch + 查看按钮 */
+			.share-toggle-wrap {
+				display: inline-flex;
+				align-items: center;
+				gap: calc(var(--spacing) * 1.5);
+
+				.share-toggle-label {
+					font-size: 12px;
+					color: var(--color-text-secondary);
+					white-space: nowrap;
+				}
+			}
+		}
+
+		/* 更多菜单 (2026-11-12 扩展⑥): JSON 导入导出 + 长图 */
+		.more-menu {
+			position: relative;
+
+			&__dropdown {
+				position: absolute;
+				top: 100%;
+				right: 0;
+				z-index: 50;
+				display: flex;
+				flex-direction: column;
+				min-width: 120px;
+				padding: 4px;
+				background: var(--ice-color-bg-100);
+				border: 1px solid var(--color-border-base);
+				border-radius: var(--radius-lg, 8px);
+				box-shadow: 0 6px 20px color-mix(in srgb, var(--color-text-base) 14%, transparent);
+			}
+
+			&__item {
+				padding: 6px 12px;
+				font-size: 13px;
+				text-align: left;
+				color: var(--color-text-base);
+				background: transparent;
+				border: none;
+				border-radius: 6px;
+				cursor: pointer;
+				transition: background 0.15s ease;
+				white-space: nowrap;
+
+				&:hover {
+					background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+					color: var(--ice-color-primary-600);
+				}
+			}
+		}
+
+		.json-import-input {
+			display: none;
+		}
+
+		/* 完整度诊断条 (2026-11-12 扩展⑤; 2026-11-17 同排改版): 紧跟标题同排, 竖直居中,
+		 窄屏随 toolbar flex-wrap 整块换行; 缺项清单下挂弹层不占行高 */
+		.completeness-bar {
+			position: relative;
+			display: flex;
+			align-items: center;
+			flex: 0 1 auto;
+			min-width: 0;
+
+			&__track {
+				display: flex;
+				align-items: center;
+				gap: calc(var(--spacing) * 2);
+				cursor: pointer;
+				user-select: none;
+
+				&.is-good .completeness-bar__fill {
+					background: var(--ice-color-success, #30a46c);
+				}
+			}
+
+			&__fill {
+				/* 固定宽度: 同排后 track 为 shrink-to-fit, flex-basis 在固有尺寸链上被算成 0 (实测), 显式 width 撑宽 */
+				width: 200px;
+				flex-shrink: 1;
+				height: 4px;
+				border-radius: 999px;
+				background: var(--color-border-base);
+				position: relative;
+				overflow: hidden;
+
+				/* 进度值经 CSS 变量驱动 (attr() 不参与 width 计算, 由行内变量注入) */
+				&::before {
+					content: '';
+					position: absolute;
+					inset: 0;
+					width: calc(var(--completeness-pct, 0) * 1%);
+					border-radius: inherit;
+					background: var(--ice-color-primary);
+					transition: width 0.3s ease;
+				}
+			}
+
+			&__label {
+				flex-shrink: 0;
+				font-size: 12px;
+				color: var(--color-text-secondary);
+			}
+
+			/* 缺项清单: 同排后改为下挂弹层 (与 more-menu__dropdown 同款浮层形态);
+			 width:max-content 摆脱宿主条宽的 containing block 限制, 按内容自然展开 */
+			&__panel {
+				position: absolute;
+				top: calc(100% + calc(var(--spacing) * 1.5));
+				left: 0;
+				z-index: 50;
+				display: flex;
+				flex-wrap: wrap;
+				width: max-content;
+				max-width: min(420px, calc(100vw - var(--spacing) * 8));
+				gap: calc(var(--spacing) * 1.5);
+				padding: calc(var(--spacing) * 2);
+				background: var(--ice-color-bg-100);
+				border: 1px solid var(--color-border-base);
+				border-radius: var(--radius-lg, 8px);
+				box-shadow: 0 6px 20px color-mix(in srgb, var(--color-text-base) 14%, transparent);
+
+				.panel-done {
+					font-size: 12px;
+					color: var(--ice-color-success, #30a46c);
+				}
+
+				.panel-item {
+					display: inline-flex;
+					align-items: center;
+					gap: calc(var(--spacing) * 1.5);
+					padding: 3px 10px;
+					font-size: 12px;
+					border-radius: 999px;
+					cursor: pointer;
+					transition: all 0.2s ease;
+					background: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+					border: 1px solid color-mix(in srgb, var(--ice-color-primary) 25%, transparent);
+					color: var(--color-text-base);
+
+					&:hover {
+						background: color-mix(in srgb, var(--ice-color-primary) 14%, transparent);
+						border-color: var(--ice-color-primary);
+					}
+
+					.panel-item__label {
+						font-weight: 600;
+					}
+
+					.panel-item__score {
+						color: var(--color-text-secondary);
+					}
+
+					.panel-item__go {
+						color: var(--ice-color-primary-600);
+					}
+				}
+			}
+		}
+	}
+
+	/* 面板入场动画 */
+	.resume-left { animation: slideInLeft 0.5s ease-out 0.1s both; }
+
+	.resume-right { animation: slideInRight 0.5s ease-out 0.1s both; }
+
+	.resume-center { animation: scaleIn 0.4s ease-out 0.05s both; }
+
+	.pdf-modal { position: fixed; inset: 0; background: color-mix(in srgb, var(--color-text-base) 35%, transparent); display: flex; align-items: center; justify-content: center; z-index: 100; }
+
+	.pdf-modal .modal-card { width: 360px; background: var(--ice-color-bg-100); border: 1px solid var(--color-border-base); border-radius: var(--radius-lg); box-shadow: 0 10px 24px color-mix(in srgb, var(--color-text-base) 25%, transparent); padding: calc(var(--spacing) * 4); }
+
+	.pdf-modal .modal-title { font-weight: 600; margin-bottom: calc(var(--spacing) * 3); }
+
+	.pdf-modal .modal-body { display: flex; gap: calc(var(--spacing) * 3); align-items: center; }
+
+	.pdf-modal .modal-body .radio { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5); color: var(--color-text-base); cursor: pointer; user-select: none; }
+
+	.pdf-modal .modal-body .radio input[type="radio"] { accent-color: var(--ice-color-primary-500); cursor: pointer; }
+
+	.pdf-modal .modal-actions { display: flex; justify-content: flex-end; gap: calc(var(--spacing) * 2); margin-top: calc(var(--spacing) * 3); }
+
+	.global-overlay { position: fixed; inset: 0; background: color-mix(in srgb, var(--color-text-base) 28%, transparent); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+
+	.global-overlay .card { min-width: 200px; padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5); border-radius: var(--radius-lg); background: var(--ice-color-bg-100); border: 1px solid var(--color-border-base); box-shadow: 0 10px 24px color-mix(in srgb, var(--color-text-base) 25%, transparent); display: flex; align-items: center; gap: calc(var(--spacing) * 3); }
+
+	.global-overlay .spinner { width: 24px; height: 24px; border: 3px solid var(--color-border-base); border-top-color: var(--ice-color-primary-500); border-radius: 50%; animation: spin 1s linear infinite; }
+
+	@keyframes spin {
+		to { transform: rotate(360deg); }
+	}
+
+	/* 多页 A4 页间视觉间距已随渲染树样式抽至 render-shared.scss */
+	/* 编辑器专属：A4 页面内容不被用户选中（分享页有独立样式） */
+	.a4-page { user-select: none; }
+}
+
+/* 禁用导出时的 hover/选中视觉效果 */
+.exporting-pdf .a4-page { box-shadow: none !important; }
+.exporting-pdf .a4-block,
+.exporting-pdf .a4-block.is-active,
+.exporting-pdf .a4-block:hover {
+	outline: none !important;
+	box-shadow: none !important;
+	background: none !important;
+}
+.exporting-pdf .a4-block-controls { display: none !important; }
+.exporting-pdf .resume-left,
+.exporting-pdf .resume-right,
+.exporting-pdf .resume-create-page__toolbar,
+.exporting-pdf .pdf-modal { display: none !important; }
+
+@media print {
+	@page {
+		size: A4;
+		margin: 0;
+	}
+	* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	/* 仅打印画布区域 */
+	body * { visibility: hidden !important; }
+	.a4-page, .a4-page * { visibility: visible !important; }
+
+	.resume-left, .resume-right, .resume-create-page__toolbar, .pdf-modal { display: none !important; }
+	/* 2026-11-17 打印补漏：缩放条/块悬浮控件/移动端右栏遮罩不进打印产物
+	   （块控件在 .a4-page 内，会被上面的 visibility 规则带出来，必须显式隐藏） */
+	.canvas-zoom-slider, .a4-block-controls, .right-sheet-mask, .global-overlay { display: none !important; }
+	.resume-center { padding: 0 !important; border: none !important; }
+	/* 画布缩放走 --resume-zoom 变量，打印一律按 100% 版式 */
+	.a4-canvas-wrapper { zoom: 1 !important; }
+	.a4-measure { display: none !important; }
+	.a4-pages { gap: 0 !important; }
+	.a4-page { break-after: page; box-shadow: none; }
+	.a4-page:last-child { break-after: auto; }
+	.a4-block, .a4-block.is-active { outline: none !important; box-shadow: none !important; background: none !important; }
+}
+
+/* 窄屏：三栏改抽屉/弹层（2026-11-12 扩展⑦）
+ * 左栏: 默认滑出屏外, toolbar「组件」按钮唤出为左侧抽屉 (drawer-open 控制)
+ * 右栏: 默认滑出屏外, 选中模块时底部半屏弹层 (sheet-open 控制), 遮罩点击关闭
+ * 画布: 占满全宽横向滚动 */
+@media (max-width: 768px) {
+	.resume-create-page {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		overflow: hidden;
+
+		.resume-create-page__toolbar {
+			order: -1;
+			padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+		}
+
+		/* 左栏抽屉: 固定定位滑入滑出 */
+		.resume-left {
+			position: fixed;
+			top: 0;
+			left: 0;
+			bottom: 0;
+			z-index: 150;
+			width: min(78vw, 320px);
+			height: auto;
+			max-height: none;
+			overflow-y: auto;
+			border-right: 1px solid var(--color-border-base);
+			transform: translateX(-105%);
+			transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+			box-shadow: 4px 0 24px color-mix(in srgb, var(--color-text-base) 18%, transparent);
+		}
+
+		&.drawer-open .resume-left {
+			transform: translateX(0);
+		}
+
+		/* 右栏弹层: 底部半屏滑入滑出 */
+		.resume-right {
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 160;
+			height: 62vh;
+			max-height: none;
+			overflow-y: auto;
+			width: 100%;
+			border-left: none;
+			border-top: 1px solid var(--color-border-base);
+			border-radius: 16px 16px 0 0;
+			transform: translateY(105%);
+			transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+			box-shadow: 0 -8px 30px color-mix(in srgb, var(--color-text-base) 20%, transparent);
+			padding-bottom: env(safe-area-inset-bottom, 0);
+		}
+
+		&.sheet-open .resume-right {
+			transform: translateY(0);
+		}
+	}
+
+	/* 右栏弹层遮罩 (Teleport 无需, 同容器 fixed) */
+	.right-sheet-mask {
+		position: fixed;
+		inset: 0;
+		z-index: 155;
+		background: color-mix(in srgb, var(--color-text-base) 32%, transparent);
+		animation: sheetMaskIn 0.2s ease both;
+	}
+
+	@keyframes sheetMaskIn {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+
+	.resume-center {
+		flex: 1;
+		min-height: 70vh;
+		overflow: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.resume-left,
+	.resume-right,
+	.resume-center {
+		animation: none;
+	}
+}
+
+/* 拖拽幽灵胶囊（Teleport 到 body，全局作用域；位置由 render 组件注入 --resume-ghost-x/y） */
+.canvas-drag-ghost {
+	position: fixed;
+	left: var(--resume-ghost-x, 0);
+	top: var(--resume-ghost-y, 0);
+	z-index: 3000;
+	pointer-events: none;
+	padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+	background: var(--ice-color-primary);
+	color: var(--color-white);
+	border-radius: 999px;
+	font-size: 12px;
+	box-shadow: var(--ui-shadow-soft-hover);
+	white-space: nowrap;
+}

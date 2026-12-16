@@ -1,0 +1,9 @@
+// 装修库异步加载 loading / error 提示
+.decoration-async-hint {
+  padding: 24px;
+  color: var(--ice-color-text-tertiary, var(--ice-color-neutral-6, #909090));
+
+  &--error {
+    color: var(--ice-color-error, #e5484d);
+  }
+}

@@ -1,0 +1,79 @@
+// AI 答题记录后台页（views/ai-quiz）专属样式
+// 完整类名 + CSS 变量，暗色模式自动适配（style-writing 规范）
+
+.ai-quiz-records__link {
+  color: var(--ice-color-primary);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.ai-quiz-records__loading {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.ai-quiz-records__meta {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.ai-quiz-records__qa {
+  margin-bottom: 12px;
+}
+
+.ai-quiz-records__question {
+  margin: 0 0 2px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.ai-quiz-records__answer {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ai-quiz-records__analysis {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-base);
+}
+
+.ai-quiz-records__analysis-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--ice-color-primary);
+}
+
+.ai-quiz-records__dim {
+  margin-bottom: 12px;
+}
+
+.ai-quiz-records__dim-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.ai-quiz-records__comment {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  line-height: 1.6;
+}
+
+.ai-quiz-records__summary {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--color-text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}

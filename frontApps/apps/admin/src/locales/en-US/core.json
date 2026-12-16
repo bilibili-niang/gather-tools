@@ -1,0 +1,67 @@
+{
+  "core": {
+    "filter": {
+      "search": "Search",
+      "reset": "Reset",
+      "more": "More",
+      "collapse": "Collapse",
+      "widgetMissing": "Widget \"{type}\" not found, check your config"
+    },
+    "table": {
+      "loading": "Loading...",
+      "loadFailed": "Failed to load, please retry later",
+      "total": "{n} total",
+      "range": ", showing {from} ~ {to}",
+      "rangeSingle": ", showing {from}",
+      "selectedItems": "{count}／{total} selected",
+      "selectedColumns": "{n} columns selected",
+      "columnSettings": "Columns",
+      "tabLabel": "Table {n}",
+      "deadAction": "You clicked \"{title}\" but nothing happened",
+      "requestURLWarning": "requestURL is required"
+    },
+    "sizeCondition": {
+      "label": "Size condition",
+      "gte": "≥",
+      "lte": "≤",
+      "eq": "=",
+      "sizePlaceholder": "Size (MB)"
+    },
+    "selectCustom": "Select or type a custom value",
+    "rangePicker": {
+      "today": "Today", "yesterday": "Yesterday", "tomorrow": "Tomorrow",
+      "thisWeek": "This week", "lastWeek": "Last week", "thisMonth": "This month", "lastMonth": "Last month",
+      "thisYear": "This year", "lastYear": "Last year",
+      "past7": "Past 7 days", "past14": "Past 14 days", "past30": "Past 30 days", "past90": "Past 90 days",
+      "future7": "Next 7 days", "future14": "Next 14 days",
+      "past": "Past", "future": "Future", "static": "Static", "custom": "Custom",
+      "quickSelect": "Quick select",
+      "selectPrompt": "Please select",
+      "specificDate": "Specific date",
+      "chooseRange": "Choose date range",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "week": { "1": "Mo", "2": "Tu", "3": "We", "4": "Th", "5": "Fr", "6": "Sa", "7": "Su" },
+      "enterPositive": "Enter a positive integer",
+      "enterDays": "Enter number of days",
+      "day": "days",
+      "start": "Start",
+      "end": "End",
+      "pastDays": "Past {n} days",
+      "futureDays": "Next {n} days",
+      "referenceDate": "Reference date"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "batchLimit": "At most {max} items per {verb}, {count} selected — please select fewer"
+    },
+    "delete": {
+      "okText": "Delete",
+      "tip": "Delete",
+      "confirmTitle": "Confirm: {tip}?",
+      "content": "Are you sure you want to {tip} {name}?",
+      "success": "Done"
+    },
+    "networkError": "Network hiccup, please try again later"
+  }
+}

@@ -1,0 +1,68 @@
+// 设计令牌系统
+// 统一管理所有设计相关的变量
+
+// ==================== 间距 ====================
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+$spacing-3xl: 48px;
+
+// ==================== 字号 ====================
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 30px;
+
+// ==================== 圆角 ====================
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-full: 9999px;
+
+// ==================== 阴影 ====================
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+// ==================== 动画 ====================
+$duration-fast: 150ms;
+$duration-normal: 250ms;
+$duration-slow: 350ms;
+
+// ==================== 图标 ====================
+$icon-size-sm: 18px;
+$icon-size-md: 24px;
+$icon-size-lg: 32px;
+
+// ==================== 顶栏交互控件热区 ====================
+// 语言切换 / 主题开关 / 色板共用的点击热区尺寸，与 MessageBell 图标按钮 34px 对齐。
+// 统一引用本变量，避免各控件各自写 34/24/22px 造成视觉错位；新增同类控件请沿用。
+$header-control-size: 34px;
+
+// ==================== 顶栏语言切换器宽度 ====================
+// 触发器与下拉面板共用的固定宽度：按最长选项「简体中文」（4 个中文字 + 左右内边距 + 箭头占位）预留。
+// 三语（简体中文 / English / 日本語）宽度一致，切换语言时顶栏相邻控件不再左右跳动。
+$header-locale-width: 104px;
+
+// ==================== 断点 ====================
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// ==================== z-index ====================
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;

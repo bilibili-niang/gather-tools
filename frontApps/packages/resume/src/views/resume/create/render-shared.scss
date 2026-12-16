@@ -1,0 +1,184 @@
+/*
+ * 简历画布渲染共享样式（2026-11-12 扩展①公开分享抽出）
+ *
+ * create（编辑器画布）与 view（公开分享页）共用同一套 Render 组件，
+ * 渲染树结构（.a4-pages/.a4-page/.a4-block/.widget）必须一致才能保证
+ * 分页与排版在两处表现相同。交互态样式（hover/active/drop 线）保留在本文件，
+ * 分享页通过容器 .resume-view-page 根部覆盖关闭。
+ */
+
+.a4-pages { display: flex; flex-direction: column; gap: 24px; }
+
+.a4-page {
+	width: 794px;
+	height: 1123px;
+	flex-shrink: 0;
+	position: relative;
+	background: #fff;
+	box-shadow: 0 0 12px color-mix(in srgb, var(--color-text-base) 25%, transparent);
+	box-sizing: border-box;
+	/* 页边距由 render 组件注入 --resume-page-padding (2026-11-12 行内样式治理) */
+	padding: var(--resume-page-padding, 24px);
+	/* 字体栈由 render 注入 --resume-font-family (2026-11-17 样式补全)；
+	   未注入时 unset→inherit 落回 body 栈 = 默认观感 */
+	font-family: var(--resume-font-family);
+}
+
+/* 超长块独占一页时撑高页（内容不裁切） */
+.a4-page.is-stretched { height: auto; min-height: 1123px; }
+
+/* 隐藏测量树：离屏量块高，供分页装箱 (宽度与画布内容区同源) */
+.a4-measure {
+	position: absolute;
+	left: -10000px;
+	top: 0;
+	visibility: hidden;
+	pointer-events: none;
+	width: var(--resume-content-width, 746px);
+	/* 与 .a4-page 同源字体栈：量高口径 = 渲染口径，否则分页错位 */
+	font-family: var(--resume-font-family);
+}
+
+/* 拖拽插入线：落在目标模块首块顶部 */
+.a4-block.drop-before::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(var(--spacing) * -1.5);
+	height: 2px;
+	background: var(--ice-color-primary);
+	z-index: 5;
+}
+
+/* 块内边距与块间距由 render 组件注入 --resume-block-padding / --resume-block-gap */
+.a4-block { border-bottom: none; padding: var(--resume-block-padding, 16px); margin-bottom: var(--resume-block-gap, 12px); transition: background .15s ease, outline-color .15s ease; outline: 2px dashed transparent; border-radius: var(--border-radious); position: relative; }
+
+.a4-block:hover { outline-color: var(--ice-color-primary-400); background: color-mix(in srgb, var(--color-text-base) 5%, transparent); }
+
+.a4-block.is-active { outline: 2px solid var(--ice-color-primary-300); background: var(--ice-color-bg-150); border-radius: var(--border-radious); box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text-base) 6%, transparent); }
+
+.a4-block-controls { position: absolute; right: -64px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
+
+.a4-block-controls .ctrl-btn { width: 26px; height: 26px; border-radius: var(--border-radious); border: 1px solid var(--ice-color-primary-300); background: var(--ice-color-bg-100); display: flex; align-items: center; justify-content: center; color: var(--ice-color-primary-600); cursor: pointer; box-shadow: 0 2px 6px color-mix(in srgb, var(--color-text-base) 10%, transparent); }
+
+.a4-placeholder { height: 8px; border-radius: 4px; background: var(--ice-color-primary-300); margin: 6px 0; }
+
+.a4-placeholder .placeholder-block { display: flex; align-items: center; }
+
+.a4-placeholder .placeholder-title { font-size: 14px; font-weight: 600; color: var(--ice-color-primary-700); }
+
+.widget { color: #222; }
+
+/* markdown 渲染文字固定纸墨色 (2026-11-18): .markdown-render 默认吃应用主题文字色
+ (MarkdownRender/style.scss var(--color-text-base)), 暗色主题下浅字落白纸不可见——
+ 症状是列表圆点(#666 固定)可见而文字消失; A4 纸恒白, 与 .widget #222 同口径 */
+.a4-block .markdown-render { color: #222; }
+
+.widget .title { font-size: 20px; font-weight: 600; }
+
+/* 章节标题消费主题色 --resume-primary（2026-11-17 样式补全；未注入时 #222 = 原观感） */
+.widget .section-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; color: var(--resume-primary, #222); }
+
+/* 基本信息双列网格 (原行内样式, 2026-11-12 行内样式治理) */
+.widget-basic-info { display: grid; grid-template-columns: 100px 1fr; gap: 12px; align-items: center; }
+
+.widget-basic-info .avatar img { width: 90px; height: 90px; object-fit: cover; }
+
+.a4-block .block-divider { position: absolute; left: 0; right: 0; bottom: 0; height: var(--resume-divider-width, 1px); background: var(--resume-divider-color, rgba(0, 0, 0, 0.06)); }
+
+/* 教育经历横向布局 */
+.widget-education.layout-horizontal {
+	.education-content {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		align-items: center;
+
+		.meta {
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.text {
+			width: 100%;
+			margin-top: 8px;
+		}
+	}
+}
+
+/* ============================================================================
+ * 模板变体（2026-11-12 扩展③模板系统）
+ * modern = 默认（无额外作用域样式）；classic / minimal 通过 Render 根节点
+ * class（.resume-template-*）作用域覆盖，只改观感不改 DOM，块高变化由
+ * 既有 repaginate watch 自动重排。
+ * ==========================================================================*/
+
+/* classic：大写标题 + 双栏 meta + 重分隔线（2026-11-17 移除 Georgia 字体硬编码——
+   字体统一走 --resume-font-family，衬线观感经字体预设「衬线（Georgia）」复得；
+   保留字重/字距/大写/双线等结构特征） */
+.resume-template-classic {
+	.widget .title {
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+
+	.widget .section-title {
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		border-bottom: 2px solid #333;
+		padding-bottom: 4px;
+		margin-bottom: 10px;
+	}
+
+	/* 双栏 meta：条目的两行元信息改为左右分布 */
+	.widget .meta {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 16px;
+	}
+
+	.widget-basic-info {
+		grid-template-columns: 80px 1fr;
+		border-bottom: 3px double #333;
+		padding-bottom: 12px;
+	}
+
+	.block-divider {
+		background: #333 !important;
+	}
+}
+
+/* minimal：无框线 + 大留白 + 细字重标题 */
+.resume-template-minimal {
+	.a4-block {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.widget .title {
+		font-weight: 300;
+		font-size: 24px;
+		letter-spacing: 0.02em;
+	}
+
+	.widget .section-title {
+		font-weight: 400;
+		font-size: 13px;
+		letter-spacing: 0.14em;
+		/* 2026-11-17 移除 #888 硬编码：颜色统一跟随 --resume-primary */
+		border-bottom: none;
+		margin-bottom: 12px;
+	}
+
+	.block-divider {
+		display: none !important;
+	}
+
+	.widget .meta {
+		color: #555;
+	}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@pkg/resume",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "dependencies": {
+    "@pkg/core": "workspace:*",
+    "@pkg/markdown": "workspace:*",
+    "@pkg/ui": "workspace:*",
+    "@pkg/utils": "workspace:*",
+    "@zandian/contracts": "link:../../../backend/packages/contracts",
+    "docx": "^9.15.4",
+    "html-to-image": "^1.11.11",
+    "pdf-lib": "^1.17.1",
+    "vue": "^3.3.11"
+  },
+  "peerDependencies": {
+    "pinia": "^2.1.7",
+    "vue-router": "^4.2.5"
+  }
+}

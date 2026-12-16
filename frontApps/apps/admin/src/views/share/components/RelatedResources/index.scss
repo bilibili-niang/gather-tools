@@ -1,0 +1,77 @@
+// RelatedResources — 详情页/作品页底部「相关资源」内链区块（2026-11-20 收录优化②）
+// 目的：给长尾页补内链，让 sitemap 条目变成可抓取图谱。
+// 风格对齐 share-detail 板报风：卡片网格复用 @pkg/ui ResourceCard（与 HotResourcesSection 同构）。
+// 变量沿用详情页局部变量体系（--share-detail-*），深色主题随主题切换自动适配。
+.related-resources {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--spacing) * 8);
+  padding-top: calc(var(--spacing) * 6);
+  border-top: 1px solid var(--color-border-base);
+}
+
+.related-resources__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ice-spacing-sm);
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.related-resources__title {
+  margin: 0;
+  color: var(--color-text-base);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.related-resources__tag {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+// 与 HotResourcesSection / share-home 同构：卡片（a.card-wrap）直接作为 grid item 被块化，
+// aspect-ratio 才能生效；包一层 div 会停下 blockification 致卡片塌高
+.related-resources__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: calc(var(--spacing) * 4);
+}
+
+// 骨架：与 ResourceCard 海报比例近似的呼吸块
+.related-resources__skeleton {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--color-border-base);
+  background: color-mix(in srgb, var(--color-text-base) 4%, transparent);
+  animation: related-resources-breath 1.6s ease-in-out infinite;
+}
+
+@keyframes related-resources-breath {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .related-resources {
+    margin-top: calc(var(--spacing) * 6);
+    padding-top: calc(var(--spacing) * 4);
+  }
+
+  .related-resources__grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: calc(var(--spacing) * 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related-resources__skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,537 @@
+@import '@/styles/design-tokens.scss';
+
+// ==================== design tokens（板报/画报风） ====================
+.landing-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: 99;
+  background: color-mix(in srgb, var(--ice-color-bg-100) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-base);
+
+  &--share {
+    background: var(--ice-color-bg-100);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.landing-header__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--spacing) * 6);
+  gap: calc(var(--spacing) * 6);
+}
+
+.landing-header__logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.landing-header__logo-text {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--ice-color-primary);
+  letter-spacing: -0.5px;
+}
+
+.landing-header__nav {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  flex: 1;
+}
+
+.landing-header__nav-item {
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  transition: background var(--interaction-transition) var(--interaction-easing),
+              color var(--interaction-transition) var(--interaction-easing);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+    color: var(--color-text-base);
+  }
+}
+
+.landing-header__nav-item.is-active {
+  background: var(--ice-color-primary-02);
+  color: var(--ice-color-primary);
+  font-weight: 500;
+}
+
+/* 工具下拉(hover 纯 CSS 展开) */
+.landing-header__dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.landing-header__dropdown-caret {
+  margin-left: var(--spacing);
+  font-size: 10px;
+  transform-origin: center;
+  transition: transform var(--interaction-transition) var(--interaction-easing);
+}
+
+.landing-header__dropdown:hover .landing-header__dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.landing-header__dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 148px;
+  padding: calc(var(--spacing) * 2) 0;
+  background: var(--ice-color-bg-100);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ui-shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity var(--interaction-transition) var(--interaction-easing),
+              transform var(--interaction-transition) var(--interaction-easing),
+              visibility var(--interaction-transition) var(--interaction-easing);
+  z-index: 10;
+}
+
+.landing-header__dropdown:hover .landing-header__dropdown-panel,
+.landing-header__dropdown:focus-within .landing-header__dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 2px);
+}
+
+.landing-header__dropdown-item {
+  display: block;
+  width: 100%;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text-base);
+  text-align: left;
+  white-space: nowrap;
+  transition: background var(--interaction-transition) var(--interaction-easing),
+              color var(--interaction-transition) var(--interaction-easing);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+    color: var(--ice-color-primary);
+  }
+}
+
+.landing-header__dropdown-item.is-active {
+  background: var(--ice-color-primary-02);
+  color: var(--ice-color-primary);
+  font-weight: 500;
+}
+
+.landing-header__user {
+  display: flex;
+  align-items: center;
+}
+
+.landing-header__auth {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.landing-header__guest-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.landing-header__avatar-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  transition: background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+  }
+}
+
+.landing-header__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ui-bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.landing-header__initials {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.landing-header__caret {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+/* User popover */
+.landing-user-popover {
+  min-width: 180px;
+  padding: calc(var(--spacing) * 2) 0;
+}
+
+.landing-user-popover__info {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2.5);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+}
+
+.landing-user-popover__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ui-bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.landing-user-popover__initials {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.landing-user-popover__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.landing-user-popover__name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.landing-user-popover__divider {
+  height: 1px;
+  background: var(--color-border-base);
+  margin: 4px 0;
+}
+
+.landing-user-popover__item {
+  display: block;
+  width: 100%;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text-base);
+  text-align: left;
+  transition: background var(--interaction-transition) var(--interaction-easing);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+  }
+
+  &--danger {
+    color: var(--ice-color-danger);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landing-header__nav {
+    display: none;
+  }
+
+  .landing-header__inner {
+    padding: 0 calc(var(--spacing) * 3);
+    gap: calc(var(--spacing) * 3);
+  }
+
+  .landing-header__logo-text {
+    font-size: var(--text-lg);
+  }
+
+  .landing-header__guest-actions {
+    gap: var(--spacing);
+  }
+
+  // 移动端收窄：主题色板低频操作收起，只留明暗切换 + 登录/注册。
+  // 隐藏的必须是 Popover 触发器（default slot）；.theme-color-picker 是 teleport 到 body 的弹层内容，
+  // 选它只会隐藏已经弹出的面板，顶栏红点依旧在——旧选择器写错，这里一并修正。
+  .landing-header__guest-actions .theme-color-picker__trigger {
+    display: none;
+  }
+
+  // 56px 高度内保持横排紧凑；竖排会溢出 header
+  .landing-header__auth {
+    gap: calc(var(--spacing) * 0.5);
+  }
+
+  .landing-header__nav-item {
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+    font-size: var(--text-xs);
+  }
+}
+
+/* Mobile menu */
+.landing-header__mobile-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  box-sizing: border-box;
+
+  &:hover {
+    background: var(--ui-bg-hover);
+  }
+}
+
+.landing-header__hamburger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-header__hamburger::before,
+.landing-header__hamburger::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 2px;
+  background: var(--color-text-base);
+  border-radius: 2px;
+  /* 字面量曲线：var(--interaction-transition)/var(--interaction-easing) 不存在，会让整条 transition 失效 */
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.landing-header__hamburger::before {
+  top: 8px;
+}
+
+.landing-header__hamburger::after {
+  bottom: 8px;
+}
+
+.landing-header__hamburger.is-active::before {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.landing-header__hamburger.is-active::after {
+  bottom: 50%;
+  transform: translate(-50%, 50%) rotate(-45deg);
+}
+
+.landing-header__mobile-menu {
+  position: fixed;
+  /* 坑：.landing-header 的 backdrop-filter 会让子元素 fixed 退化为其 containing block
+   * （inset:0 实测被压成 header 高 55px，内容 1700px+ 居中后大半溢出屏幕外）。
+   * header 本身 fixed 贴顶，故顺势相对 header 定位：从 header 下缘铺满整个视口。 */
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 98;
+  background: color-mix(in srgb, var(--ice-color-bg-100) 96%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  // 内容顶部对齐 + 面板内滚动（center 会在内容超高时上下双向溢出且滚不到顶）
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  overflow-y: auto;
+}
+
+.landing-header__mobile-menu-inner {
+  width: min(360px, 100%);
+  flex-shrink: 0;
+  // --ui-popup-bg = 弹层专用不透明 token（深 #444/浅 #fff）；bg-100 暗色下是半透明玻璃值，
+  // 会让菜单文字与页面背景穿透叠加（2026-09-29 移动端实测）
+  background: var(--ui-popup-bg, var(--ice-color-bg-100));
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ui-shadow-soft);
+  padding: calc(var(--spacing) * 3) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.landing-header__mobile-menu-item {
+  width: 100%;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-base);
+  color: var(--color-text-base);
+  text-align: left;
+  transition: background var(--interaction-transition) var(--interaction-easing);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+  }
+}
+
+.landing-header__mobile-menu-group-title {
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) calc(var(--spacing) * 1);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* =============================================================
+ * 移动端菜单进出场（Transition name="landing-menu"）
+ * 遮罩淡入淡出 + 面板自汉堡方向轻微下沉缩放；进出非对称时长
+ * ============================================================= */
+.landing-menu-enter-active {
+  transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.landing-menu-leave-active {
+  transition: opacity 0.18s ease-out;
+}
+
+.landing-menu-enter-from,
+.landing-menu-leave-to {
+  opacity: 0;
+}
+
+.landing-menu-enter-active .landing-header__mobile-menu-inner {
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.landing-menu-leave-active .landing-header__mobile-menu-inner {
+  transition: transform 0.18s ease-out;
+}
+
+.landing-menu-enter-from .landing-header__mobile-menu-inner {
+  transform: translateY(calc(var(--spacing) * -3)) scale(0.96);
+}
+
+.landing-menu-leave-to .landing-header__mobile-menu-inner {
+  transform: translateY(calc(var(--spacing) * -2)) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-menu-enter-active,
+  .landing-menu-leave-active,
+  .landing-menu-enter-active .landing-header__mobile-menu-inner,
+  .landing-menu-leave-active .landing-header__mobile-menu-inner {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-header__mobile-toggle {
+    display: block;
+  }
+
+  .landing-header__user {
+    gap: var(--spacing);
+  }
+}
+
+// —— 移动端工具分类手风琴（FR-A13，ToolMegaMenu 的移动端形态）——
+.landing-header__mobile-cat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 4px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text-base);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border-base);
+  cursor: pointer;
+  text-align: left;
+}
+
+.landing-header__mobile-cat-meta {
+  margin-left: auto;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-header__mobile-cat-caret {
+  font-size: 10px;
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.landing-header__mobile-cat-toggle.is-open .landing-header__mobile-cat-caret {
+  transform: rotate(180deg);
+}
+
+.landing-header__mobile-cat-body {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 8px 12px;
+}
+
+.landing-header__mobile-cat-planned {
+  padding: 8px 4px;
+  font-size: 13px;
+  color: var(--color-text-quaternary, var(--color-text-tertiary));
+  opacity: 0.6;
+}

@@ -1,0 +1,303 @@
+.workflow-editor {
+  display: flex;
+  flex-direction: column;
+  // purePage 全屏页：不存在的 60px 顶栏会让底部漏黑带，直接锁满视口
+  height: 100vh;
+  min-height: 0;
+  background: var(--ice-color-bg-400, var(--ice-color-bg-300));
+
+  &__main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  // 顶栏悬浮在画布上方（玻璃拟态条），不再占据通栏实心高度
+  &__topbar {
+    position: absolute;
+    top: var(--ice-spacing-md);
+    left: var(--ice-spacing-md);
+    right: var(--ice-spacing-md);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    padding: var(--ice-spacing-xs) var(--ice-spacing-md);
+    border: 1px solid color-mix(in srgb, var(--color-border-split) 80%, transparent);
+    border-radius: var(--ice-border-radius-lg, 8px);
+    background: color-mix(in srgb, var(--ice-color-bg-300) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 16px color-mix(in srgb, #000 14%, transparent);
+
+    // 本文件是全局样式（非 scoped），:deep() 会编译成非法选择器整块失效——必须写裸选择器
+    .workflow-editor__name {
+      width: 180px;
+      flex-shrink: 0;
+
+      input {
+        font-weight: 500;
+      }
+    }
+
+    .workflow-editor__desc {
+      width: 220px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    margin-left: auto;
+  }
+
+  &__action {
+    min-width: 96px;
+  }
+
+  &__palette {
+    width: 220px;
+    flex-shrink: 0;
+    overflow: auto;
+    border-right: 1px solid var(--color-border-split);
+    background: var(--ice-color-bg-300);
+    padding: var(--ice-spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-lg);
+  }
+
+  &__palette-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-sm);
+
+    &.ice-collapse-card--expanded .workflow-editor__palette-group-arrow {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__palette-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ice-spacing-xs);
+    border-radius: var(--ice-border-radius-base, 6px);
+    font-size: var(--ice-font-size-base, 14px);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-text-base) 6%, transparent);
+    }
+  }
+
+  &__palette-group-arrow {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__palette-group-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-sm);
+  }
+
+  &__palette-item {
+    padding: var(--ice-spacing-md);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--ice-border-radius-base, 6px);
+    background: var(--ice-color-bg-400, var(--ice-color-bg-300));
+    color: var(--color-text-base);
+    font-size: var(--ice-font-size-lg, 15px);
+    line-height: 1.4;
+    cursor: grab;
+    text-align: left;
+    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      border-color: var(--ice-color-primary);
+      background: color-mix(in srgb, var(--ice-color-primary) 6%, var(--ice-color-bg-400, var(--ice-color-bg-300)));
+      transform: translateX(2px);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__canvas {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+
+    .vue-flow__node-workflow {
+      cursor: pointer;
+    }
+
+    // 条件节点双出口水平错位（class 定位，不写行内样式）
+    .workflow-flow-node__handle-true {
+      left: 28% !important;
+    }
+
+    .workflow-flow-node__handle-false {
+      left: 72% !important;
+    }
+  }
+
+  &__run-panel {
+    position: absolute;
+    // 让出顶部悬浮工具条
+    top: 84px;
+    left: var(--ice-spacing-md);
+    width: 340px;
+    max-height: 70%;
+    overflow: auto;
+    padding: var(--ice-spacing-md);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--ice-border-radius-lg, 8px);
+    background: var(--ice-color-bg-300);
+    box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
+    z-index: 10;
+  }
+
+  &__console {
+    position: absolute;
+    right: 0;
+    // 让出顶部悬浮工具条
+    top: 84px;
+    bottom: 0;
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-sm);
+    padding: var(--ice-spacing-md);
+    border-left: 1px solid color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+    background: var(--ice-color-bg-300);
+    overflow: auto;
+    z-index: 10;
+  }
+
+  &__console-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--ice-font-size-sm, 13px);
+    color: var(--color-text-base);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    &__palette {
+      width: 140px;
+      padding: var(--ice-spacing-sm);
+    }
+
+    &__palette-item {
+      padding: var(--ice-spacing-sm);
+      font-size: var(--ice-font-size-sm, 13px);
+    }
+
+    &__topbar {
+      flex-wrap: wrap;
+
+      .workflow-editor__name,
+      .workflow-editor__desc {
+        flex: 1 1 150px;
+        width: auto;
+      }
+    }
+
+    &__actions {
+      margin-left: 0;
+    }
+  }
+}
+
+// 节点本体（VueFlow slot 内渲染）
+.workflow-flow-node {
+  min-width: 160px;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border: 2px solid var(--color-border-split);
+  border-radius: var(--ice-border-radius-base, 6px);
+  background: var(--ice-color-bg-300);
+  color: var(--color-text-base);
+  font-size: var(--ice-font-size-base, 14px);
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &--selected,
+  &:hover {
+    border-color: var(--ice-color-primary);
+  }
+
+  &--flow {
+    border-left-width: 4px;
+    border-left-color: color-mix(in srgb, var(--ice-color-primary) 55%, transparent);
+  }
+
+  &--business {
+    border-left-width: 4px;
+    border-left-color: color-mix(in srgb, var(--ice-color-warning, #f5a623) 65%, transparent);
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-xs);
+  }
+
+  &__icon {
+    display: inline-flex;
+    color: var(--ice-color-primary);
+  }
+
+  &__name {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__port-label {
+    position: absolute;
+    bottom: -18px;
+    font-size: 10px;
+    color: var(--color-text-secondary);
+
+    &--true {
+      left: 22%;
+    }
+
+    &--false {
+      right: 22%;
+    }
+  }
+
+  // 运行状态灯（编辑器内 WS 事件驱动 node.class）
+  &.wf-node--running,
+  &--running {
+    border-color: var(--ice-color-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+  }
+
+  &.wf-node--success,
+  &--success {
+    border-color: var(--ice-color-success, #30a46c);
+  }
+
+  &.wf-node--error,
+  &--error {
+    border-color: var(--ice-color-error, #e5484d);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice-color-error, #e5484d) 35%, transparent);
+  }
+
+  &.wf-node--skipped,
+  &--skipped {
+    opacity: 0.55;
+  }
+}

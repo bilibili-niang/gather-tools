@@ -1,0 +1,178 @@
+@import '@/styles/design-tokens.scss';
+
+// ==================== design tokens（与 holiday 同步） ====================
+// 板报/画报风设计令牌，按语义映射到项目 CSS 变量。
+// 局部变量提升可读性，避免散落硬编码。
+.weather-page {
+  // 组件级局部变量
+  --board-paper: var(--ice-color-bg-100); // 纸色背景
+  --board-line: var(--color-border-base); // 实线边框/分隔线
+  --board-line-soft: var(--color-border-split); // 次级分隔线（dotted 弱化）
+  --board-text: var(--color-text-base); // 主文字色
+  --board-text-soft: var(--color-text-tertiary); // 次文字色
+  --board-accent: var(--ice-color-primary); // 强调色
+  --board-title: Georgia, 'Times New Roman', 'Noto Serif SC', serif; // 板报展示字体
+
+  // 温度五档色（与 detail.scss / WeatherHero 共用）
+  --weather-temp-cold: var(--ice-color-primary-300);
+  --weather-temp-cold-dark: var(--ice-color-primary-600);
+  --weather-temp-cool: var(--ice-color-success);
+  --weather-temp-cool-dark: var(--ice-color-success);
+  --weather-temp-mild: var(--ice-color-warning);
+  --weather-temp-mild-dark: var(--ice-color-warning);
+  --weather-temp-warm: var(--ice-color-orange);
+  --weather-temp-warm-dark: var(--ice-color-orange);
+  --weather-temp-hot: var(--ice-color-danger);
+  --weather-temp-hot-dark: var(--ice-color-danger);
+
+  // 天气场景动画用色（rain/snow/thunder/sun 雨丝雪点半透效果）
+  --weather-scene-color: var(--ice-color-bg-100);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--board-paper);
+  // 纯 CSS 纸纹纹理（与 holiday 一致：极淡点阵模拟纸质感）
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--board-text) 5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  background-blend-mode: multiply;
+}
+
+.weather-page__shell {
+  position: relative;
+  width: min(1360px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 96px) 0 clamp(56px, 6vw, 80px);
+
+  @media (max-width: $breakpoint-md) {
+    width: calc(100% - 24px);
+    padding-top: clamp(48px, 8vw, 72px);
+  }
+}
+
+.weather-page__toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-xl;
+  margin: ($spacing-2xl + $spacing-sm) 0 ($spacing-3xl - $spacing-sm);
+  padding: $spacing-3xl $spacing-3xl;
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-page__toolbar::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  border-top: 3px dotted var(--board-line-soft);
+  pointer-events: none;
+}
+
+.weather-page__section-title {
+  margin: 0 0 $spacing-lg;
+  font-family: var(--board-title);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--board-text);
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+  padding-bottom: $spacing-md;
+  border-bottom: 3px dotted var(--board-accent);
+}
+
+.weather-page__section-title::first-letter {
+  color: var(--board-accent);
+}
+
+.weather-page__section-subtitle {
+  margin: 0;
+  font-size: $font-size-md;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.weather-page__days {
+  display: flex;
+  flex-direction: column;
+  gap: ($spacing-xl + $spacing-sm);
+  padding: $spacing-sm 0 0;
+  transition: opacity $duration-fast cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.is-switching {
+    opacity: 0.72;
+  }
+}
+
+.weather-page__loading-state {
+  display: flex;
+  flex-direction: column;
+  gap: ($spacing-xl + $spacing-sm);
+}
+
+.weather-page__loading-hero,
+.weather-page__loading-card {
+  background-color: var(--board-paper);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-text-tertiary) 10%, transparent) 20%,
+    color-mix(in srgb, var(--color-text-tertiary) 18%, transparent) 50%,
+    color-mix(in srgb, var(--color-text-tertiary) 10%, transparent) 80%
+  );
+  background-size: 200% 100%;
+  border: 2px solid var(--board-line);
+  animation: weather-skeleton 1.4s ease-in-out infinite;
+}
+
+.weather-page__loading-hero {
+  height: 280px;
+  border-radius: $radius-xl;
+}
+
+.weather-page__loading-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.weather-page__loading-card {
+  height: 124px;
+  border-radius: $radius-xl;
+}
+
+.weather-page__error-state {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-xl;
+  padding: $spacing-3xl;
+}
+
+@keyframes weather-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+/**
+ * 搜索接口配置——表单弹窗内容层样式（useModal 命令式弹窗）
+ *
+ * 弹窗骨架（遮罩/标题/关闭按钮/高度滚动预算/移动端适配）由 @pkg/ui Modal 体系提供；
+ * 列表与表单基础样式（.pan-crawl-panel/.search-provider-list/.search-provider-item/
+ * .form-group/.form-section/.form-hint--muted）由同目录 index.scss（页面入口 import）承载，
+ * 此处不重复定义，只放 Modal 化后新增的内容层样式。
+ */
+
+.search-provider-modal-form {
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,52 @@
+# Unity 工程忽略清单
+# 说明：本工程要求 ProjectSettings/EditorSettings.asset 的 Asset Serialization 为 ForceText、
+# Version Control Mode 为 Visible Meta Files。这两项需首次用 Unity 打开工程后在
+# Edit > Project Settings > Editor 里确认或由 Editor 生成，纯文本方式无法安全伪造该 .asset。
+
+# Unity 生成的本地缓存 / 临时目录
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity 自动生成的工程文件
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Visual Studio / Rider / VS Code 本地状态
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# 系统与崩溃
+.DS_Store
+Thumbs.db
+crashlytics-build.properties
+sysinfo.txt
+
+# Unity 崩溃与构建产物
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# 本工程约定（§2.7.3：阶段1 色块原型不应出现大二进制资产）
+# 单文件 >1MB 的 .png/.wav/.fbx 进库前必须过问；临时导出的中间文件不入库
+*.tmp

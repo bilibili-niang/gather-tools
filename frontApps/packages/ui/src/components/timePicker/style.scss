@@ -1,0 +1,73 @@
+.ui-time-picker.#{$prefix}-picker {
+  min-height: var(--ui-component-height);
+  border-color: var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  color: var(--color-text-base);
+  transition: border-color var(--interaction-transition-fast) var(--interaction-easing),
+    background-color var(--interaction-transition-fast) var(--interaction-easing),
+    box-shadow var(--interaction-transition-fast) var(--interaction-easing);
+
+  &:hover:not(.#{$prefix}-picker-disabled) {
+    border-color: var(--ice-color-primary-300);
+    background-color: var(--ice-color-bg-300);
+  }
+
+  &.#{$prefix}-picker-focused {
+    border-color: var(--ice-color-primary);
+    background-color: var(--ice-color-bg-300);
+    box-shadow: var(--ui-shadow-soft);
+  }
+
+  &.#{$prefix}-picker-disabled {
+    border-color: var(--color-border-secondary);
+    background-color: var(--ice-color-bg-100);
+    color: var(--color-text-disabled);
+  }
+}
+
+.ui-time-picker .#{$prefix}-picker-input > input {
+  color: var(--color-text-base);
+  font: inherit;
+}
+
+.ui-time-picker .#{$prefix}-picker-input > input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.ui-time-picker .#{$prefix}-picker-suffix,
+.ui-time-picker .#{$prefix}-picker-clear {
+  color: var(--color-text-tertiary);
+}
+
+.ui-time-picker .#{$prefix}-picker-clear {
+  background-color: var(--ice-color-bg-300);
+}
+
+.#{$prefix}-picker-dropdown {
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-popup-bg);
+  box-shadow: var(--ui-shadow-soft);
+  color: var(--color-text-base);
+}
+
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell .#{$prefix}-picker-time-panel-cell-inner {
+  color: var(--color-text-base);
+}
+
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell:hover .#{$prefix}-picker-time-panel-cell-inner {
+  background-color: var(--ui-bg-hover);
+}
+
+.#{$prefix}-picker-time-panel-column > li.#{$prefix}-picker-time-panel-cell-selected .#{$prefix}-picker-time-panel-cell-inner {
+  background-color: var(--ice-color-primary-02);
+  color: var(--ice-color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-time-picker.#{$prefix}-picker {
+    transition: none;
+  }
+}

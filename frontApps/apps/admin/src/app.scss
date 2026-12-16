@@ -1,0 +1,6 @@
+#app {
+  /* 100vh 作旧浏览器回退；dvh 跟随移动端浏览器地址栏收展，避免底部被裁切 */
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+}

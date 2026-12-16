@@ -1,0 +1,277 @@
+{
+  "car3d": {
+    "ui": {
+      "brand": "3D 汽车展示",
+      "loading": {
+        "tip": "拖拽旋转模型，滚轮缩放",
+        "modeling": "加载模型中...",
+        "done": "模型加载完成",
+        "failed": "模型加载失败",
+        "failLog": "模型加载失败:",
+        "failTip": "模型加载失败：Draco 解码器（gstatic CDN）或模型文件下载失败，已临时展示占位模型",
+        "initializing": "初始化中..."
+      },
+      "nav": {
+        "back": "返回"
+      },
+      "shortcut": {
+        "autoRotate": "自动旋转 (R)",
+        "fullscreen": "全屏 (F)"
+      },
+      "car": {
+        "priceFrom": "¥{price}万起"
+      },
+      "color": {
+        "title": "车身配色",
+        "selected": "当前选择",
+        "type": {
+          "metallic": "金属漆",
+          "matte": "哑光",
+          "pearl": "珠光",
+          "carbon": "碳纤维"
+        }
+      },
+      "control": {
+        "tab": {
+          "door": "车门",
+          "light": "灯光",
+          "engine": "引擎",
+          "airflow": "气流",
+          "color": "配色"
+        },
+        "door": {
+          "title": "车门控制",
+          "state": {
+            "closed": "已关闭",
+            "open": "已打开",
+            "opening": "动画中",
+            "closing": "动画中"
+          },
+          "openAll": "全部打开",
+          "closeAll": "全部关闭"
+        },
+        "light": {
+          "title": "灯光控制"
+        },
+        "engine": {
+          "title": "引擎控制",
+          "status": "状态",
+          "state": {
+            "off": "已关闭",
+            "starting": "启动中...",
+            "running": "运行中",
+            "stopping": "关闭中..."
+          },
+          "rpm": "转速",
+          "start": "启动引擎",
+          "stop": "关闭引擎"
+        },
+        "airflow": {
+          "title": "气流模拟",
+          "speed": "风速",
+          "density": "粒子密度",
+          "densityLow": "低",
+          "densityMedium": "中",
+          "densityHigh": "高"
+        },
+        "color": {
+          "title": "配色定制",
+          "hint": "请使用右侧面板选择颜色"
+        }
+      },
+      "environment": {
+        "showroom": "展厅",
+        "cityDay": "城市白天",
+        "cityDusk": "城市黄昏",
+        "night": "夜景",
+        "track": "赛道",
+        "rain": "雨天",
+        "snow": "雪地"
+      },
+      "view": {
+        "default": "默认",
+        "driver": "驾驶位",
+        "engine": "引擎舱",
+        "undercarriage": "底盘",
+        "exploded": "爆炸图",
+        "driving": "行驶"
+      },
+      "spec": {
+        "title": "技术参数",
+        "dimensions": "尺寸参数",
+        "lengthWidthHeight": "长×宽×高",
+        "wheelbase": "轴距",
+        "curbWeight": "整备质量",
+        "performance": "性能参数",
+        "engine": "动力系统",
+        "power": "最大功率",
+        "torque": "最大扭矩",
+        "topSpeed": "最高时速",
+        "dragCoefficient": "风阻系数",
+        "battery": "电池参数",
+        "batteryCapacity": "电池容量",
+        "range": "续航里程",
+        "chargeTime": "快充时间",
+        "interior": "内饰配置",
+        "seats": "座椅",
+        "audio": "音响",
+        "screen": "屏幕",
+        "assistant": "智能助手"
+      },
+      "hotspot": {
+        "category": {
+          "exterior": "外观",
+          "power": "动力",
+          "safety": "安全",
+          "tech": "智能科技"
+        }
+      }
+    },
+    "data": {
+      "color": {
+        "carbon-black": "碳纤维黑",
+        "electric-blue": "电光蓝",
+        "forest-green": "森林绿",
+        "glacier-white": "冰川白",
+        "midnight-black": "午夜黑",
+        "obsidian-black": "曜石黑",
+        "ocean-blue": "深海蓝",
+        "pearl-white": "珍珠白",
+        "racing-red": "竞速红",
+        "racing-yellow": "赛道黄",
+        "tech-silver": "科技银",
+        "titanium-gray": "钛金灰",
+        "volcano-red": "火山红"
+      },
+      "door": {
+        "sedan-luxury-2026": {
+          "front-left": "左前门",
+          "front-right": "右前门",
+          "hood": "引擎盖",
+          "rear-left": "左后门",
+          "rear-right": "右后门",
+          "trunk": "后备箱"
+        },
+        "sport-gt-2026": {
+          "front-left": "左车门",
+          "front-right": "右车门",
+          "frunk": "前备箱"
+        },
+        "suv-premium-2026": {
+          "front-left": "左前门",
+          "front-right": "右前门",
+          "rear-left": "左后门",
+          "rear-right": "右后门",
+          "trunk": "后备箱"
+        }
+      },
+      "feature": {
+        "sedan-luxury-2026": {
+          "0": "L3级自动驾驶",
+          "1": "空气悬架",
+          "2": "电吸门",
+          "3": "全景天幕",
+          "4": "数字大灯"
+        },
+        "sport-gt-2026": {
+          "0": "赛道模式",
+          "1": "碳纤维车身",
+          "2": "主动尾翼",
+          "3": "陶瓷刹车",
+          "4": "轻量化轮毂"
+        },
+        "suv-premium-2026": {
+          "0": "全地形模式",
+          "1": "空气悬架",
+          "2": "电吸门",
+          "3": "全景天幕",
+          "4": "越野套件"
+        }
+      },
+      "hotspot": {
+        "hs-1": {
+          "description": "采用Micro-LED技术，支持百万级像素投影，可实现路面信息实时标注。",
+          "title": "智能矩阵大灯"
+        },
+        "hs-2": {
+          "description": "根据车速和温度自动调节开合角度，优化空气动力学表现。",
+          "title": "主动式进气格栅"
+        },
+        "hs-3": {
+          "description": "感应式弹出，降低风阻系数0.01Cd。",
+          "title": "隐藏式门把手"
+        },
+        "hs-4": {
+          "description": "车顶128线激光雷达，探测距离300米，实现厘米级环境感知。",
+          "title": "激光雷达"
+        },
+        "hs-5": {
+          "description": "高速时自动展开，增加下压力，提升操控稳定性。",
+          "title": "主动式扩散器"
+        },
+        "hs-6": {
+          "description": "根据路况自动调节照射范围和亮度。",
+          "title": "自适应大灯"
+        },
+        "hs-7": {
+          "description": "优化散热和空气动力学。",
+          "title": "主动式进气格栅"
+        },
+        "hs-8": {
+          "description": "根据车速自动调节角度，提供最佳下压力。",
+          "title": "主动式尾翼"
+        }
+      },
+      "light": {
+        "sedan-luxury-2026": {
+          "ambient": "氛围灯",
+          "daytime": "日间行车灯",
+          "headlight": "大灯",
+          "taillight": "尾灯",
+          "turn-left": "左转向灯",
+          "turn-right": "右转向灯",
+          "welcome": "迎宾灯"
+        },
+        "sport-gt-2026": {
+          "daytime": "日间行车灯",
+          "headlight": "大灯",
+          "taillight": "尾灯"
+        },
+        "suv-premium-2026": {
+          "daytime": "日间行车灯",
+          "fog-light": "雾灯",
+          "headlight": "大灯",
+          "taillight": "尾灯"
+        }
+      },
+      "slogan": {
+        "sedan-luxury-2026": "驭风而行，定义未来",
+        "sport-gt-2026": "速度与激情，一触即发",
+        "suv-premium-2026": "探索无界，驾驭从容"
+      },
+      "spec": {
+        "sedan-luxury-2026": {
+          "assistant": "AI语音助手，支持连续对话",
+          "audio": "23扬声器杜比全景声",
+          "engine": "双电机四驱",
+          "screen": "17.3英寸4K中控屏 + 12.3英寸仪表",
+          "seats": "Nappa真皮，16向电动调节，加热/通风/按摩"
+        },
+        "sport-gt-2026": {
+          "assistant": "赛道模式专属助手",
+          "audio": "16扬声器运动音响",
+          "engine": "三电机四驱",
+          "screen": "12.3英寸中控屏 + 8英寸仪表",
+          "seats": "碳纤维赛车座椅，6点式安全带"
+        },
+        "suv-premium-2026": {
+          "assistant": "AI语音助手，支持多轮对话",
+          "audio": "25扬声器柏林之声",
+          "engine": "双电机四驱",
+          "screen": "15.6英寸中控屏 + 12.3英寸仪表 + HUD",
+          "seats": "Nappa真皮，18向电动调节，加热/通风/按摩/腿托"
+        }
+      }
+    }
+  }
+}

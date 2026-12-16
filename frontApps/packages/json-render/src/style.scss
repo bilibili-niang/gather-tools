@@ -1,0 +1,45 @@
+// @pkg/json-render 通用皮肤层（2026-11-19 上提）
+// 背景：watch / pan-crawl 两个消费方出现同构样式（面板容器 / 标题区 / 弱化文本 / 加载容器），
+// 按 lib.ts 职责 3 约定上提到本包，页面 scss 只留私有样式。
+// 口径：全运行时 CSS 变量（主题联动、暗色模式自动跟随），随 lib.ts import 全局注入，
+// 消费方无需显式引入。类名前缀 jr-（json-render）；页面私有样式继续用 jr-<page>- 前缀，不与此层冲突。
+
+// ---------- 通用面板容器 ----------
+.jr-panel {
+  padding: 20px;
+  background: var(--ice-color-bg-100);
+  border: 1px solid var(--color-border-base);
+  border-radius: 8px;
+}
+
+// 面板标题区：标题 + 辅助说明（左） / 附加元素（右）
+.jr-panel__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 5px 0 0;
+  }
+}
+
+// ---------- 弱化文本（辅助说明、计数、提示语） ----------
+.jr-muted {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+// ---------- 加载容器（Spin 占位） ----------
+.jr-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}

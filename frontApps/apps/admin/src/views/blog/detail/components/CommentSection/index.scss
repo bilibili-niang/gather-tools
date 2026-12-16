@@ -1,0 +1,174 @@
+.blog-comments {
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-base);
+  }
+
+  &__sort {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__sort-item--active {
+    color: var(--board-blog-accent);
+    font-weight: 600;
+  }
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    padding: 2px 8px;
+
+    &:hover {
+      color: var(--board-blog-accent);
+    }
+  }
+
+  &__liked {
+    color: var(--board-blog-accent) !important;
+  }
+
+  &__composer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  &__composer .ice-input,
+  &__composer textarea {
+    flex: 1;
+  }
+
+  &__composer-foot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  &__count-hint {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--ice-color-bg-400);
+
+    &--placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--board-blog-accent);
+      user-select: none;
+    }
+
+    &--sm {
+      width: 28px;
+      height: 28px;
+      font-size: 12px;
+    }
+  }
+
+  &__item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  &__row {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__row-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__author {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-base);
+  }
+
+  &__reply-at {
+    font-size: 12px;
+    color: var(--board-blog-accent);
+  }
+
+  &__time {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  &__content {
+    font-size: 14px;
+    color: var(--color-text-base);
+    line-height: 1.6;
+    margin-top: 4px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &__ops {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  &__reply-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+
+    input {
+      flex: 1;
+    }
+  }
+
+  &__replies {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--ice-color-bg-200);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__reply {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__more {
+    text-align: center;
+    padding: 16px 0;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@pkg/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "dependencies": {
+    "@pkg/ui": "workspace:*",
+    "@zandian/contracts": "link:../../../backend/packages/contracts",
+    "blueimp-md5": "^2.19.0",
+    "vue-i18n": "9.14.0"
+  },
+  "peerDependencies": {
+    "ant-design-vue": "workspace:*"
+  }
+}

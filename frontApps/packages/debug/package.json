@@ -1,0 +1,11 @@
+{
+  "name": "@pkg/debug",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "dependencies": {
+    "vue": "^3.4.21"
+  }
+}

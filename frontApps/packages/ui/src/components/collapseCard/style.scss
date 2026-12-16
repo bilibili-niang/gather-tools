@@ -1,0 +1,29 @@
+/**
+ * CollapseCard 主题样式：折叠面板高度动画走 grid-template-rows 0fr↔1fr
+ * （内容自适应，无需 JS 测高）；全部 CSS 变量，明暗自动适配。
+ */
+
+.ice-collapse-card__header {
+	cursor: pointer;
+	outline: none;
+
+	&:focus-visible {
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice-color-primary) 40%, transparent);
+		border-radius: var(--radius-md);
+	}
+}
+
+.ice-collapse-card__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.25s ease;
+}
+
+.ice-collapse-card--expanded .ice-collapse-card__panel {
+	grid-template-rows: 1fr;
+}
+
+.ice-collapse-card__panel-inner {
+	min-height: 0;
+	overflow: hidden;
+}

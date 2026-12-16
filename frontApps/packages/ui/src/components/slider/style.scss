@@ -1,0 +1,28 @@
+.#{$prefix}-slider {
+  height: 10px;
+  margin: 0;
+  .#{$prefix}-slider-rail {
+    background-color: $color-bg-500;
+  }
+  .#{$prefix}-slider-track {
+    background: linear-gradient(to right, $color-primary-100, $color-primary);
+  }
+  .#{$prefix}-slider-handle {
+    margin-top: -1px;
+    border-radius: 1px;
+    border-color: $color-primary;
+    box-shadow: var(--ui-shadow-soft);
+    &:focus {
+      box-shadow: var(--ui-shadow-soft-hover);
+    }
+  }
+  .#{$prefix}-slider-rail,
+  .#{$prefix}-slider-track,
+  .#{$prefix}-slider-step {
+    height: 3px;
+  }
+}
+.#{$prefix}-slider:hover .#{$prefix}-slider-handle:not(.#{$prefix}-tooltip-open) {
+  border-color: $color-primary-hover;
+  box-shadow: var(--ui-shadow-soft-hover);
+}

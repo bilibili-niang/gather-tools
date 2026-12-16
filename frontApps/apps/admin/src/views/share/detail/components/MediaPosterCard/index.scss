@@ -1,0 +1,72 @@
+// 详情页海报卡：PosterCard 壳（card-wrap 基座）+ 影视匹配空态。
+// 卡片视觉、3D 倾斜、投影、空态插画兜底全部来自 @pkg/ui 全局卡片样式，
+// 此处只保留详情页空态（Placeholder 插画 + 三态文案）的少量定制。
+
+// 详情左栏内顶格展示，不留列表卡片间的间距
+.media-poster-card.card-wrap {
+  margin: 0;
+}
+
+// 空态：Placeholder 插画 + 文案铺满卡片居中（渲染于 card-bg 层内）
+.media-poster-card__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.media-poster-card__empty p {
+  margin: 0;
+}
+
+// 空态不显示列表卡的 accent 斜纹装饰底，保持纸面干净
+.media-poster-card .card-bg--no-image::after {
+  display: none;
+}
+
+.ice-poster-placeholder {
+  width: calc(var(--spacing) * 38);
+  height: auto;
+}
+
+// 小黑身体：实心填充，深浅色自适应
+.ice-poster-placeholder-body {
+  fill: var(--ice-empty-figure, var(--color-text-base));
+}
+
+.ice-poster-placeholder-eye {
+  fill: var(--ice-color-bg-100);
+}
+
+// 细胳膊：手绘细线
+.ice-poster-placeholder-limb {
+  fill: none;
+  stroke: var(--ice-empty-figure, var(--color-text-base));
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+// 海报框
+.ice-poster-placeholder-frame {
+  fill: color-mix(in srgb, var(--ice-color-primary) 8%, var(--ice-color-bg-200));
+  stroke: color-mix(in srgb, var(--ice-color-primary) 40%, transparent);
+  stroke-width: 2;
+}
+
+// 海报内空虚线
+.ice-poster-placeholder-dash {
+  stroke: color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ice-poster-placeholder-ground {
+  stroke: color-mix(in srgb, var(--color-text-base) 25%, transparent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}

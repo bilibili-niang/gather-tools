@@ -1,0 +1,108 @@
+.node-config-drawer {
+  // 画布右侧 HUD 悬浮面板（原为挤窄画布的 docked 列，与悬浮工具条组合会溢出重叠）
+  position: absolute;
+  top: 84px; // 让出顶部悬浮工具条
+  right: var(--ice-spacing-md);
+  bottom: var(--ice-spacing-md);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--ice-border-radius-lg, 8px);
+  background: var(--ice-color-bg-300);
+  box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--ice-font-size-md, 14px);
+    color: var(--color-text-base);
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    padding: var(--ice-spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-md);
+    min-height: 0;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-xs);
+  }
+
+  &__label {
+    color: var(--color-text-base);
+    font-size: var(--ice-font-size-sm, 13px);
+    font-weight: 500;
+  }
+
+  &__required {
+    color: var(--ice-color-error, #e5484d);
+    margin-left: 2px;
+  }
+
+  &__select {
+    width: 100%;
+  }
+
+  // 纵向 flex 子项默认 stretch，会把开关拉成通栏长条
+  .ice-switch {
+    align-self: flex-start;
+  }
+
+  &__help {
+    color: var(--color-text-secondary);
+    font-size: var(--ice-font-size-xs, 12px);
+    line-height: 1.5;
+  }
+
+  &__vars {
+    border: 1px dashed var(--color-border-split);
+    border-radius: var(--ice-border-radius-base, 6px);
+    padding: var(--ice-spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-xs);
+  }
+
+  &__vars-title {
+    font-size: var(--ice-font-size-xs, 12px);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  &__var {
+    font-size: var(--ice-font-size-xs, 12px);
+    color: var(--color-text-base);
+    line-height: 1.6;
+
+    code {
+      color: var(--ice-color-primary);
+      background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+      border-radius: 3px;
+      padding: 0 3px;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ice-spacing-sm);
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border-top: 1px solid var(--color-border-split);
+  }
+}

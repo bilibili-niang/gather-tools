@@ -1,0 +1,624 @@
+/* 设计值全部走固定 token（2026-11-27）：字号/曲线 --text-* / --interaction-easing、
+   圆角 --radius-xs/sm/lg/xl、图片底衬 --ui-media-scrim(-text) 均在 @pkg/ui settings.scss
+   或 @pkg/styles variables/index.scss 定义。布局尺寸（海报宽高、点击区）保留字面量。 */
+.play-history-page {
+  min-height: 100vh;
+  background: var(--ice-color-bg-300);
+}
+
+.play-history {
+  max-width: 960px;
+  margin: 0 auto;
+  // LandingHeader 为 fixed 56px，顶部用全局 header 偏移 token 让位
+  padding: calc(var(--page-header-offset) + 20px) 16px 60px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    color: var(--color-text-base);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  /* 全局未完成置顶：横向滚动的「继续观看」卡片行，独立接口、不占时间线分组 */
+  &__continue {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+
+  &__continue-head {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+
+  &__continue-title {
+    color: var(--ice-color-primary);
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  &__continue-count {
+    color: var(--color-text-tertiary);
+    font-size: var(--text-xs);
+  }
+
+  &__continue-list {
+    display: flex;
+    gap: calc(var(--spacing) * 3);
+    overflow-x: auto;
+    padding-bottom: calc(var(--spacing) * 2);
+    scrollbar-width: thin;
+  }
+
+  &__continue-card {
+    flex: 0 0 160px;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing));
+    padding: calc(var(--spacing) * 1.5);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--radius-lg);
+    background: var(--ice-color-bg-300);
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow 0.2s var(--interaction-easing);
+
+    &:hover {
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ice-color-primary);
+      outline-offset: calc(var(--spacing) / 2);
+    }
+  }
+
+  &__continue-poster {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--ice-color-bg-200);
+  }
+
+  &__continue-name,
+  &__continue-progress {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__continue-name {
+    color: var(--color-text-base);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  &__continue-progress {
+    color: var(--ice-color-primary);
+    font-size: var(--text-xs);
+  }
+
+  /* 时间线容器：左侧竖线贯穿所有分组，组头圆点压在线上 */
+  &__timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 6);
+    padding-left: calc(var(--spacing) * 5);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--spacing) * 1.5);
+      top: calc(var(--spacing) * 2);
+      bottom: calc(var(--spacing) * 2);
+      width: 2px;
+      border-radius: var(--radius-sm);
+      background: var(--color-border-split);
+    }
+  }
+
+  &__group {
+    position: relative;
+  }
+
+  /* 组头 = 原生 button：键盘可聚焦、可切换；样式重置避免 UA 按钮外观污染时间线 */
+  &__group-head {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    width: 100%;
+    min-height: 32px;
+    margin: 0 0 calc(var(--spacing) * 3);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .play-history__group-label {
+      color: var(--ice-color-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ice-color-primary);
+      outline-offset: calc(var(--spacing) / 2);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__group-dot {
+    position: absolute;
+    /* 容器 padding 5×spacing - 线定位 1.5×spacing - 点半径 */
+    left: calc(var(--spacing) * -4);
+    box-sizing: border-box;
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+    border-radius: 50%;
+    background: var(--ice-color-primary);
+    box-shadow: 0 0 0 calc(var(--spacing)) var(--ice-color-bg-300);
+  }
+
+  /* 折叠态：实心节点变空心，与竖线上「收起」语义一致（色值仍走变量） */
+  &__group.is-collapsed &__group-dot {
+    background: var(--ice-color-bg-300);
+    border: 2px solid var(--ice-color-primary);
+  }
+
+  &__group-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-tertiary);
+    font-size: var(--text-sm);
+    line-height: 1;
+    transition: transform 0.2s var(--interaction-easing);
+  }
+
+  &__group.is-collapsed &__group-chevron {
+    transform: rotate(-90deg);
+  }
+
+  &__group-label {
+    color: var(--color-text-base);
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  &__group-count {
+    color: var(--color-text-tertiary);
+    font-size: var(--text-xs);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 3);
+
+    /* 作者样式 display:flex 会盖掉 UA 的 [hidden]{display:none}，必须显式复位。
+       用 hidden 而非条件渲染：aria-controls 指向的节点始终存在。 */
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* 整卡可点（封面/标题/空白区统一走卡片 onClick），故卡片自身承担 hover 与焦点语义 */
+  &__card {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    background: var(--ice-color-bg-300);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--radius-xl);
+    padding: 12px;
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--ice-color-primary) 10%, rgba(0, 0, 0, 0.08));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ice-color-primary);
+      outline-offset: calc(var(--spacing) / 2);
+    }
+  }
+
+  &__poster-wrap {
+    position: relative;
+    width: 150px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--ice-color-bg-200);
+    cursor: pointer;
+  }
+
+  &__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__resume-badge {
+    position: absolute;
+    inset: auto 0 0 0;
+    background: var(--ui-media-scrim);
+    color: var(--ui-media-scrim-text);
+    font-size: var(--text-xs);
+    text-align: center;
+    padding: 3px 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &__poster-wrap:hover .play-history__resume-badge {
+    opacity: 1;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__video-title {
+    color: var(--color-text-base);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ice-color-primary);
+    }
+  }
+
+  /* 新开页角标：独立于标题固定在卡片右上角，鼠标移入卡片即显现（触屏常显，见移动端块） */
+  &__card-open {
+    position: absolute;
+    top: calc(var(--spacing) * 2);
+    right: calc(var(--spacing) * 2);
+    color: var(--ice-color-primary);
+    font-size: var(--text-sm);
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.2s var(--interaction-easing);
+  }
+
+  &__card:hover &__card-open,
+  &__card:focus-visible &__card-open {
+    opacity: 1;
+  }
+
+  /* 删除为危险操作：默认藏、hover/focus-within 显现。focus-within 保证键盘 Tab 到删除钮时可见，
+     不用 visibility:hidden（会让按钮退出 Tab 序列） */
+  &__remove {
+    display: inline-flex;
+    opacity: 0;
+    transition: opacity 0.2s var(--interaction-easing);
+  }
+
+  &__card:hover &__remove,
+  &__card:focus-within &__remove {
+    opacity: 1;
+  }
+
+  &__file {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__file-name {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__platform {
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  &__progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__progress {
+    flex: 1;
+    height: 4px;
+    border-radius: var(--radius-xs);
+    background: var(--ice-color-bg-200);
+    overflow: hidden;
+  }
+
+  &__progress-bar {
+    height: 100%;
+    // 动态进度由 TSX 注入 --progress-width（行内样式零容忍的动态值口径：变量注入 + scss 规则本体）
+    width: var(--progress-width, 0%);
+    background: var(--ice-color-primary);
+    border-radius: var(--radius-xs);
+    transition: width 0.25s var(--interaction-easing);
+
+    // 已看完：进度条降为中性色，与"还剩 X%"的强调形成层级差（语义色不做装饰）
+    &.is-finished {
+      background: var(--color-text-tertiary);
+    }
+  }
+
+  &__progress-text {
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  /* 同作品多集：紧凑 chips（整卡仍可点，chip 内按钮已 stopPropagation） */
+  &__episodes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    padding-top: calc(var(--spacing) * 2);
+    border-top: 1px dashed var(--color-border-split);
+  }
+
+  &__episodes-count {
+    flex-shrink: 0;
+    color: var(--color-text-tertiary);
+    font-size: var(--text-xs);
+  }
+
+  &__episode-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 1.5);
+  }
+
+  &__episode {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--ice-color-bg-200);
+  }
+
+  &__episode-open,
+  &__episode-remove {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--text-xs);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--ice-color-primary);
+      outline-offset: calc(var(--spacing) / 2);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__episode-open {
+    padding: calc(var(--spacing) / 2) calc(var(--spacing) * 1.5);
+
+    &:hover {
+      color: var(--ice-color-primary);
+    }
+  }
+
+  &__episode-remove {
+    padding: calc(var(--spacing) / 2) calc(var(--spacing));
+    color: var(--color-text-tertiary);
+
+    &:hover {
+      color: var(--ice-color-primary);
+    }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__time {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  &__more {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 48px 0;
+  }
+
+  &__error-text {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+}
+
+/* =============================================================
+ * 移动端（≤767px）：海报收窄为比例列（对齐 detail 页豆瓣式并排先例），
+ * 间距收紧；续播徽章改为常显——触屏没有 hover，靠 hover 出现的
+ * 续播入口在手机上永远不可见。
+ * ============================================================= */
+@media (max-width: 767px) {
+  .play-history {
+    padding: calc(var(--page-header-offset) + 12px) 12px 48px;
+  }
+
+  .play-history__title {
+    font-size: var(--text-base);
+  }
+
+  .play-history__continue-card {
+    flex-basis: 132px;
+  }
+
+  /* 触屏无 hover/focus 反馈：组头保证 44px 最小点击区（WCAG 2.5.8） */
+  .play-history__group-head {
+    min-height: 44px;
+  }
+
+  .play-history__card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .play-history__poster-wrap {
+    width: clamp(120px, 34vw, 180px);
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .play-history__resume-badge {
+    opacity: 1;
+  }
+
+  .play-history__video-title {
+    font-size: var(--text-sm);
+  }
+
+  /* 触屏：集数 chips 加大点击区 */
+  .play-history__episode-open,
+  .play-history__episode-remove {
+    padding: calc(var(--spacing)) calc(var(--spacing) * 2);
+  }
+}
+
+/* 小屏（≤540px）：进一步收紧 */
+@media (max-width: 540px) {
+  .play-history__list {
+    gap: 8px;
+  }
+
+  .play-history__file {
+    gap: 8px;
+  }
+}
+
+/* =============================================================
+ * 首屏骨架屏（2026-11-27）：与真实卡片同构的占位，shimmer 用
+ * color-mix 派生（禁 rgba(var(--x), α)），暗色随变量自动适配。
+ * ============================================================= */
+.play-history__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+.play-history__skeleton-card {
+  display: flex;
+  gap: calc(var(--spacing) * 3.5);
+  padding: calc(var(--spacing) * 3);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-xl);
+  background: var(--ice-color-bg-300);
+}
+
+.play-history__skeleton-poster {
+  flex-shrink: 0;
+  width: 150px;
+  height: 100px;
+  border-radius: var(--radius-lg);
+  background: var(--ice-color-bg-200);
+  animation: play-history-shimmer 1.4s ease-in-out infinite;
+}
+
+.play-history__skeleton-lines {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing)) 0;
+}
+
+.play-history__skeleton-line {
+  height: calc(var(--spacing) * 2.5);
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-bg-200);
+  animation: play-history-shimmer 1.4s ease-in-out infinite;
+
+  &.is-title {
+    width: 72%;
+    height: calc(var(--spacing) * 4);
+  }
+
+  &.is-short {
+    width: 45%;
+  }
+}
+
+@keyframes play-history-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 767px) {
+  .play-history__skeleton-poster {
+    width: clamp(120px, 34vw, 180px);
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .play-history__skeleton-lines {
+    gap: calc(var(--spacing) * 1.5);
+  }
+
+  /* 触屏无 hover：新开页角标与删除按钮常显（与续播徽章同口径） */
+  .play-history__card-open,
+  .play-history__remove {
+    opacity: 1;
+  }
+}
+
+/* 动效降级（page-design §6 强制） */
+@media (prefers-reduced-motion: reduce) {
+  .play-history__skeleton-poster,
+  .play-history__skeleton-line,
+  .play-history__continue-card,
+  .play-history__card-open,
+  .play-history__remove,
+  .play-history__progress-bar,
+  .play-history__group-chevron,
+  .play-history__resume-badge {
+    animation: none;
+    transition: none;
+  }
+}

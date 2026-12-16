@@ -1,0 +1,11 @@
+{
+  "name": "@pkg/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "常量",
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "dependencies": {
+    "@zandian/contracts": "link:../../../backend/packages/contracts"
+  }
+}

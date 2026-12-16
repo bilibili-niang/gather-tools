@@ -1,0 +1,22 @@
+// Word 查看器样式（TSX 全局类名）
+.word-view {
+  height: 100%;
+  overflow: auto;
+  background: var(--oi-bg);
+}
+
+.word-view .hint,
+.word-view .error {
+  padding: var(--oi-space-4, 16px);
+  color: var(--oi-fg-muted, #888);
+  font-size: 13px;
+}
+
+.word-view .error {
+  color: #e5484d;
+}
+
+// docx-preview 默认注入 .docx-wrapper（灰底 + 居中纸张布局）——容器只管滚动
+.word-view .docx-container {
+  min-height: 100%;
+}

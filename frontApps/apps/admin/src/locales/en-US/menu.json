@@ -1,0 +1,91 @@
+{
+  "menu": {
+    "siteFallbackTitle": "Zandian | Resource Sharing Community",
+    "home": "Home",
+    "landing": "Home",
+    "welcome": "Welcome",
+    "workflow": {
+      "title": "Workflows",
+      "list": "My Workflows",
+      "cron": "Cron Jobs",
+      "templates": "Mail Templates",
+      "runs": "Run History",
+      "run-detail": "Run Detail",
+      "edit": "Canvas Editor"
+    },
+    "admin": {
+      "title": "Resources",
+      "share": {
+        "pan-crawl": "Pan Crawler",
+        "list": "Shares",
+        "items": "Items",
+        "review": "Review",
+        "tag": "Tags",
+        "report": "Takedown Reports",
+        "works": "Works"
+      },
+      "shareHealth": "Link Health",
+      "activeUser": "Real-user activity"
+    },
+    "market": {
+      "title": "Market Intel",
+      "gold": "Gold Prices",
+      "news": "Market News",
+      "events": "Event Timeline",
+      "watch": "Watchlist",
+      "outlook": "Analysis Notes",
+      "symbols": "Symbols",
+      "quotes": "Charts",
+      "settings": "Subscriptions"
+    },
+    "ai-quiz": "AI Quiz Records",
+    "resume": "Resume",
+    "setting": {
+      "title": "Settings",
+      "account": "Account Config",
+      "profile": "My Account",
+      "llm-provider": "AI Providers",
+      "search-provider": "Search API",
+      "search-gates": "Search Gates",
+      "quark-play": "Quark Playback"
+    },
+    "permission": {
+      "title": "Permissions",
+      "role": "Roles",
+      "list": "Permission Points",
+      "account": "Accounts"
+    },
+    "decoration": {
+      "title": "Page Builder",
+      "list": "Navigation",
+      "navigation": "Pages",
+      "new": "New Page",
+      "systempage": {
+        "list": "System Pages",
+        "decorate": "Edit System Page"
+      }
+    },
+    "blog": {
+      "title": "Articles",
+      "manage": "Manage Articles",
+      "edit": "Write Article",
+      "detail": "Article"
+    },
+    "tools": "Tools",
+    "myResume": "My Resume",
+    "playHistory": "Play History",
+    "accountSetting": "Account Settings",
+    "enterAdmin": "Admin Console",
+    "logout": "Log Out",
+    "nav": {
+      "resume": "Résumé",
+      "quiz": "AI Personality Analysis",
+      "share": "Cloud Drive",
+      "blog": "Articles",
+      "weather": "Weather",
+      "holiday": "Holidays",
+      "shareRank": "Resource Ranking",
+      "car3d": "3D Car Show"
+    }
+  }
+}

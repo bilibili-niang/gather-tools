@@ -1,0 +1,37 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": [
+    "env.d.ts",
+    "src/**/*",
+    "src/**/*.vue",
+    "src/**/*.json"
+  ],
+  "exclude": [
+    "src/**/__tests__/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "verbatimModuleSyntax": false,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "ant-design-vue": [
+        "../../node_modules/.pnpm/ant-design-vue@4.2.6_vue@3.5.39_typescript@5.3.3_/node_modules/ant-design-vue"
+      ],
+      "ant-design-vue/*": [
+        "../../node_modules/.pnpm/ant-design-vue@4.2.6_vue@3.5.39_typescript@5.3.3_/node_modules/ant-design-vue/*"
+      ],
+      "@tiptap/core": [
+        "../../node_modules/.pnpm/@tiptap+core@3.32.0_@tiptap+pm@3.32.0/node_modules/@tiptap/core"
+      ]
+    },
+    "jsx": "preserve",
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  }
+}

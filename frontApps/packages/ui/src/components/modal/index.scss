@@ -1,0 +1,272 @@
+.ice-confirm {
+	.ice-content {
+		background-color: $ui-popup-bg;
+		color: $color-text-base;
+	}
+}
+.ice-confirm .ice-confirm-body .ice-confirm-title {
+	color: $color-text-base;
+}
+.ice-confirm .ice-confirm-body .ice-confirm-content {
+	color: $color-text-base;
+}
+.#{$prefix}-modal-root .#{$prefix}-modal-wrap {
+	display: flex;
+	justify-content: center;
+	overflow: hidden;
+
+	&.#{$prefix}-modal-centered {
+		align-items: center;
+	}
+}
+.#{$prefix}-modal {
+	box-sizing: border-box;
+	color: $color-text-base;
+	font-size: inherit;
+	line-height: inherit;
+	pointer-events: none;
+	position: relative;
+	top: 100px;
+	width: auto;
+	max-width: calc(100vw - 32px);
+	/* 弹窗整体不超过视口：顶部偏移 + header/footer/余量预算，超出部分由 body 内部滚动，
+	 * 保证窗口高度不够时 footer 按钮始终可见 */
+	max-height: calc(100vh - (var(--ice-modal-offset-top) + var(--ice-modal-offset-extra)));
+	margin: 0 auto;
+	padding: 0;
+	/* 保留 antd zoom 出入场动画（原 transition:none 会把弹窗动画压成瞬变，
+	 * 观感僵硬），缩放/淡入曲线由 antd zoom-* 类自带 */
+
+	.#{$prefix}-modal-content {
+		border-radius: 10px;
+		padding: 0;
+		background-color: $ui-popup-bg;
+		border: 1px solid var(--color-border-base);
+		box-shadow: var(--ui-shadow-soft-hover);
+		overflow: hidden;
+		/* header/footer 固定、body 弹性滚动的纵向骨架。
+		 * 注意不能用 max-height:100%——父级 .ice-modal 只有 max-height 而 height:auto，
+		 * 百分比参照不到会退化为 none，必须直接引用同一视口预算 */
+		max-height: calc(100vh - (var(--ice-modal-offset-top) + var(--ice-modal-offset-extra)));
+		display: flex;
+		flex-direction: column;
+
+		.jsf_form {
+			// 弹窗中表单容器的最大高度（与顶部偏移一致）
+			max-height: calc(100vh - (var(--ice-modal-offset-top) + var(--ice-modal-offset-extra)));
+		}
+	}
+
+	.#{$prefix}-modal-header {
+		background-color: inherit;
+		border-bottom: none;
+		color: $color-text-base;
+		padding: 12px;
+		border-radius: 10px 10px 0 0;
+		margin-bottom: 0;
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	.#{$prefix}-modal-title {
+		color: inherit;
+		font-size: 17px;
+		font-weight: bold;
+		width: auto;
+		padding: 2px 8px;
+		border-radius: $ui-border-radius;
+		background-color: transparent;
+		border: none;
+	}
+
+	.#{$prefix}-modal-close {
+		color: $color-text-secondary;
+		border-radius: 4px;
+		box-sizing: border-box;
+		top: 12px;
+		right: 12px;
+		z-index: 10;
+		width: 28px;
+		height: 28px;
+
+		&:hover {
+			color: $color-text-base;
+			background-color: $ui-bg-hover;
+		}
+	}
+
+	.#{$prefix}-modal-close-x {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.#{$prefix}-modal-body {
+		padding: 12px 16px;
+		min-height: 68px;
+		min-width: 168px;
+		position: relative;
+		z-index: 0;
+		/* 弹窗超高的滚动发生在 body：header/footer 保持可见 */
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+
+		.simplebar-content {
+			padding-bottom: 0 !important;
+		}
+	}
+
+	.#{$prefix}-modal-footer {
+		border-top: none;
+		padding: 12px 16px;
+		/* 底部让出全面屏安全距离（桌面端 env()=0，视觉不变） */
+		padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+		margin-top: 0;
+		background-color: $ui-bg-hover;
+		flex-shrink: 0;
+	}
+}
+.#{$prefix}-modal-confirm-body .#{$prefix}-modal-confirm-title {
+	color: $color-text-base;
+}
+.#{$prefix}-modal-confirm-body .#{$prefix}-modal-confirm-content {
+	color: $color-text-base;
+}
+
+.#{$prefix}-modal-wrap.ui-modal-fullscreen {
+	position: fixed;
+	inset: 0;
+	display: block;
+	overflow: hidden;
+
+	.#{$prefix}-modal {
+		position: absolute;
+		top: 0 !important;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		width: 100vw !important;
+		max-width: 100vw !important;
+		/* 全屏态自行占满视口，不参与通用 max-height 预算 */
+		max-height: none;
+		height: 100vh;
+		height: 100dvh;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	.#{$prefix}-modal-content {
+		height: 100vh;
+		height: 100dvh;
+		min-height: 100vh;
+		border-radius: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.#{$prefix}-modal-header,
+	.#{$prefix}-modal-footer {
+		flex-shrink: 0;
+	}
+
+	.#{$prefix}-modal-body {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		padding: 0;
+	}
+}
+
+/* =============================================================
+ * 移动端适配（≤768px）：弹窗贴近屏宽、顶部偏移收紧、
+ * 超高内容内部滚动、footer 按钮等宽铺满 + 底部安全距离
+ * （安全距离已在基础 footer 用 env() 兜底，桌面端视觉不变）
+ * ============================================================= */
+@media (max-width: 768px) {
+	.#{$prefix}-modal {
+		top: calc(var(--spacing) * 4);
+		max-width: calc(100vw - 16px);
+		/* 压低弹窗内表单的最大高度预算（原为桌面偏移 100px/160px） */
+		--ice-modal-offset-top: calc(var(--spacing) * 4);
+		--ice-modal-offset-extra: calc(var(--spacing) * 28);
+
+		.#{$prefix}-modal-header {
+			padding: 10px 12px;
+		}
+
+		.#{$prefix}-modal-body {
+			padding: 12px;
+			max-height: calc(100dvh - 180px);
+			overflow-y: auto;
+		}
+
+		.#{$prefix}-modal-footer {
+			display: flex;
+			/* 按钮过多时换行，避免 flex:1 挤压把首个按钮推出屏幕 */
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: calc(var(--spacing) * 2);
+
+			.#{$prefix}-btn {
+				flex: 1;
+				min-width: calc(var(--spacing) * 24);
+			}
+
+			.#{$prefix}-btn + .#{$prefix}-btn {
+				margin-inline-start: 0;
+			}
+		}
+	}
+
+	/* Modal.confirm 静态弹窗容器是 ice-confirm（非 ice-modal），不吃上面的移动端适配——
+		删除/下架等二次确认在移动端同样需要等宽换行 + 底部安全区（2026-10-09 移动端审查） */
+	.#{$prefix}-confirm {
+		max-width: calc(100vw - 16px);
+		padding-bottom: env(safe-area-inset-bottom);
+
+		.#{$prefix}-confirm-btns {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: calc(var(--spacing) * 2);
+
+			.ant-btn,
+			.#{$prefix}-btn {
+				flex: 1;
+				min-width: calc(var(--spacing) * 24);
+			}
+
+			.ant-btn + .ant-btn,
+			.#{$prefix}-btn + .#{$prefix}-btn {
+				margin-inline-start: 0;
+			}
+		}
+	}
+}
+
+// Modal.confirm/info/warn/error 静态方法脱离应用 ConfigProvider 主题上下文，
+// 主按钮会回落 antd 默认蓝 token（实测「确认下架」等确认弹窗蓝按钮，与全站主题色不符）。
+// 统一覆盖为主按钮跟随主题 CSS 变量（--ice-color-primary 随 ThemeColorPicker 切换），
+// hover 用 color-mix 提亮，兼容明暗主题。
+.#{$prefix}-modal-footer .#{$prefix}-btn-primary,
+.#{$prefix}-modal .#{$prefix}-btn-primary,
+// ant-design-vue Modal.confirm 内部按钮不走自定义 prefixCls（实测类名仍是 ant-btn-primary），
+// 且 confirm 容器类为 ice-confirm/ice-confirm-btns（非 ant-modal/ice-modal）；
+// antd cssinjs 注入规则带 :where 零特异性，普通类链即可压过
+.ice-confirm .ant-btn-primary {
+	background-color: var(--ice-color-primary);
+	border-color: var(--ice-color-primary);
+	color: #fff;
+
+	&:hover,
+	&:focus,
+	&:active {
+		background-color: color-mix(in srgb, var(--ice-color-primary) 82%, #fff);
+		border-color: color-mix(in srgb, var(--ice-color-primary) 82%, #fff);
+		color: #fff;
+	}
+}

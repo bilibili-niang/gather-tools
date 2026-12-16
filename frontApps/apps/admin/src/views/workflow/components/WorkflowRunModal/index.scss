@@ -1,0 +1,69 @@
+.workflow-run-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, #000 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 层叠序由组件 setup 注入的 CSS 变量驱动（useAppStore().getGlobalModalZIndex()），替代魔法数 */
+  z-index: var(--workflow-run-modal-z, 120);
+}
+
+.workflow-run-modal {
+  width: min(860px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ice-color-bg-300);
+  border-radius: var(--ice-border-radius-lg, 8px);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--ice-font-size-md, 14px);
+    color: var(--color-text-base);
+  }
+
+  &__meta {
+    color: var(--color-text-secondary);
+    font-size: var(--ice-font-size-sm, 13px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__error {
+    margin: var(--ice-spacing-sm) var(--ice-spacing-md) 0;
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border: 1px solid color-mix(in srgb, var(--ice-color-error, #e5484d) 40%, transparent);
+    border-radius: var(--ice-border-radius-base, 6px);
+    background: color-mix(in srgb, var(--ice-color-error, #e5484d) 8%, transparent);
+    color: var(--color-text-base);
+    font-size: var(--ice-font-size-sm, 13px);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    padding: var(--ice-spacing-md);
+    min-height: 200px;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--ice-spacing-xl) 0;
+  }
+}

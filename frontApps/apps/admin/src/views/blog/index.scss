@@ -1,0 +1,359 @@
+/** 博客列表页（对齐掘金首页文章流）——变量体系 --ice-* / --color-*；
+ *  --board-blog-accent 是本页局部 accent 别名（share-home 的 --board-accent 同款先例），
+ *  指向主题色 --ice-color-primary，列表/详情两页所有 accent 引用随主题色切换联动 */
+
+.blog-page {
+  --board-blog-accent: var(--ice-color-primary);
+
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--ice-color-bg-200);
+
+  &__main {
+    max-width: 1200px;
+    margin: 0 auto;
+    // LandingHeader 为 fixed 56px，顶部用全局 header 偏移 token 让位（677f24bf 曾补，
+    // 掘金改造重写本文件时被冲掉；缺失会让 sticky tab 初始即吸顶塌陷，首卡被 tab 盖住）
+    padding: var(--page-header-offset) 16px 60px;
+  }
+}
+
+// ========== tab 栏（sticky 吸顶） ==========
+.blog-tabs {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: var(--ice-color-bg-300);
+  border-bottom: 1px solid var(--color-border-split);
+  margin: 0 -16px;
+  padding: 0 16px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    border: none;
+    background: none;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+
+    &:hover {
+      color: var(--board-blog-accent);
+    }
+
+    &--active {
+      color: var(--board-blog-accent);
+      font-weight: 600;
+      border-bottom-color: var(--board-blog-accent);
+    }
+
+    &--tag {
+      background: var(--ice-color-primary-01);
+      border-radius: 14px;
+      border-bottom: none;
+      font-size: 13px;
+      padding: 4px 12px;
+      margin: 0 4px;
+    }
+  }
+}
+
+// ========== 双栏布局 ==========
+.blog-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-top: 16px;
+}
+
+.blog-feed {
+  flex: 1;
+  min-width: 0;
+}
+
+.blog-aside {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 112px;
+}
+
+// ========== 文章卡片（双形态） ==========
+.blog-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blog-card {
+  display: flex;
+  gap: 16px;
+  background: var(--ice-color-bg-300);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: var(--ui-shadow-soft-hover);
+
+    .blog-card__title {
+      color: var(--board-blog-accent);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-text-base);
+    transition: color 0.2s;
+  }
+
+  &__summary {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  &__meta-author {
+    color: var(--color-text-secondary);
+  }
+
+  &__meta-dot {
+    opacity: 0.6;
+  }
+
+  &__meta-cat {
+    color: var(--board-blog-accent);
+  }
+
+  &__meta-tag {
+    background: var(--ice-color-bg-400);
+    padding: 1px 8px;
+    border-radius: 4px;
+  }
+
+  &__cover {
+    width: 120px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--ice-color-bg-400);
+    align-self: center;
+  }
+
+  &__cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// ========== 右侧边栏 ==========
+.blog-aside__card {
+  background: var(--ice-color-bg-300);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.blog-aside__card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-base);
+  margin-bottom: 12px;
+}
+
+.blog-aside__empty {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  padding: 12px 0;
+}
+
+// 热门榜
+.blog-hot {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow-y: auto;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 4px;
+    cursor: pointer;
+    border-radius: 6px;
+
+    &:hover {
+      background: var(--ice-color-bg-400);
+
+      .blog-hot__title {
+        color: var(--board-blog-accent);
+      }
+    }
+  }
+
+  &__rank {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-tertiary);
+    font-style: italic;
+
+    &--top {
+      color: var(--ice-color-warning);
+    }
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--color-text-base);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  &__count {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+}
+
+// 标签云
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog-tags__item {
+  border: none;
+  background: var(--ice-color-bg-400);
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  transition: all 0.2s;
+
+  &:hover {
+    color: var(--board-blog-accent);
+  }
+
+  &--active {
+    background: var(--board-blog-accent);
+    color: #fff;
+
+    .blog-tags__count {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+.blog-tags__count {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+// 加载/结尾态（与文章列表间隔 12px，同列表内卡片 gap，不再与末卡粘连）
+.blog-feed__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 40px 0;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  background: var(--ice-color-bg-300);
+  border-radius: 12px;
+  flex-direction: column;
+}
+
+.blog-feed__state--loading {
+  flex-direction: row;
+  padding: 16px 0;
+}
+
+// 对齐掘金：「到底了」是轻量小字提示，无底块（底块会与末卡糊成一片）
+.blog-feed__state--end {
+  padding: 8px 0;
+  background: none;
+}
+
+// ========== 移动端 768 断点：边栏折叠到文章流下方 ==========
+@media (max-width: 768px) {
+  .blog-layout {
+    flex-direction: column;
+  }
+
+  .blog-aside {
+    position: static;
+    width: 100%;
+    order: 2;
+  }
+
+  .blog-feed {
+    width: 100%;
+    order: 1;
+  }
+
+  .blog-tabs {
+    top: 48px;
+  }
+}

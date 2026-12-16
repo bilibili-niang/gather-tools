@@ -1,0 +1,296 @@
+/**
+ * 标的详情弹窗内容样式（.docs/11-16/标的详情弹窗需求.md §5.2）
+ * 语义色走 --market-*（A股红涨绿跌亮暗同值），文本/边框走全局 token；
+ * data-change / data-impact 属性控色，禁止行内 style 传色（52周游标 left 为数据驱动例外）。
+ */
+.symbol-detail {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  font-size: 13px;
+
+  .symbol-detail__loading,
+  .symbol-detail__failed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 0;
+    color: var(--color-text-secondary);
+  }
+
+  .symbol-detail__snap {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  .symbol-detail__snap-main {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .symbol-detail__price {
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-base);
+  }
+
+  .symbol-detail__snap-change {
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .symbol-detail__snap-change--none {
+    color: var(--color-text-tertiary);
+  }
+
+  .symbol-detail__snap-date {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .symbol-detail__snap-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px 12px;
+  }
+
+  .symbol-detail__kv {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-base);
+
+    i {
+      display: block;
+      font-style: normal;
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    b {
+      font-weight: 600;
+    }
+  }
+
+  .symbol-detail__section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  .symbol-detail__section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .symbol-detail__range-switch {
+    font-weight: 400;
+  }
+
+  .symbol-detail__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--color-border-base);
+    }
+
+    td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--color-border-split);
+      color: var(--color-text-base);
+    }
+  }
+
+  .symbol-detail__col-num {
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .symbol-detail__range-dates {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .symbol-detail__chart-wrap {
+    width: 100%;
+  }
+
+  .symbol-detail__chart {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .symbol-detail__line {
+    stroke: var(--ice-color-primary);
+    stroke-width: 2;
+  }
+
+  .symbol-detail__dot-hi {
+    fill: var(--market-up);
+  }
+
+  .symbol-detail__dot-lo {
+    fill: var(--market-down);
+  }
+
+  .symbol-detail__label-hi {
+    font-size: 11px;
+    fill: var(--market-up);
+  }
+
+  .symbol-detail__label-lo {
+    font-size: 11px;
+    fill: var(--market-down);
+  }
+
+  .symbol-detail__label-x,
+  .symbol-detail__label-y {
+    font-size: 10px;
+    fill: var(--color-text-tertiary);
+  }
+
+  .symbol-detail__pos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+
+  .symbol-detail__pos-end {
+    color: var(--color-text-tertiary);
+  }
+
+  .symbol-detail__pos-track {
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-text-base) 10%, transparent);
+  }
+
+  .symbol-detail__pos-mark {
+    position: absolute;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ice-color-primary);
+    transform: translateX(-50%);
+  }
+
+  .symbol-detail__pos-now {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .symbol-detail__events {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .symbol-detail__event {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--radius-md);
+    background: var(--ice-color-bg-100);
+  }
+
+  .symbol-detail__event-time {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .symbol-detail__event-impact {
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .symbol-detail__event-analysis {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .symbol-detail__empty {
+    padding: 8px 0;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  .symbol-detail__source {
+    padding-top: 10px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  // ---------- 语义色（data 属性控色） ----------
+
+  .symbol-detail__snap-change[data-change='up'],
+  td.symbol-detail__col-num[data-change='up'],
+  .symbol-detail__pos-now[data-change='up'] {
+    color: var(--market-up);
+  }
+
+  .symbol-detail__snap-change[data-change='down'],
+  td.symbol-detail__col-num[data-change='down'],
+  .symbol-detail__pos-now[data-change='down'] {
+    color: var(--market-down);
+  }
+
+  .symbol-detail__snap-change[data-change='flat'],
+  td.symbol-detail__col-num[data-change='flat'],
+  .symbol-detail__pos-now[data-change='flat'] {
+    color: var(--market-flat);
+  }
+
+  .symbol-detail__kv b[data-change='up'] {
+    color: var(--market-up);
+  }
+
+  .symbol-detail__kv b[data-change='down'] {
+    color: var(--market-down);
+  }
+
+  .symbol-detail__event-impact[data-impact='high'] {
+    color: var(--market-up);
+  }
+
+  .symbol-detail__event-impact[data-impact='medium'] {
+    color: var(--market-warn);
+  }
+
+  .symbol-detail__event-impact[data-impact='low'] {
+    color: var(--market-flat);
+  }
+}

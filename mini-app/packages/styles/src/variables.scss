@@ -1,0 +1,52 @@
+@import './mixins.scss';
+
+$color-text-base: rgba(0, 0, 0, 0.85);
+$color-text-strong: rgb(0, 0, 0);
+$color-text-secondary: rgba(0, 0, 0, 0.6);
+$color-text-tertiary: rgba(0, 0, 0, 0.5);
+$color-text-disabled: rgba(0, 0, 0, 0.35);
+// 主题色背景时，字体颜色
+$color-text-primary-bg: var(--ice-color-primary-text, #fff);
+
+$color-error: #eb2f06;
+// $color-success: #27ae60;
+$color-success: #2ecc71;
+$color-warn: #f1c40f;
+$color-info: #1677ff;
+
+$color-price: #ff2b60;
+$color-promotion: #ff2b60;
+
+// 默认背景色
+$color-bg-default: #f5f6fa;
+
+$color-primary: var(--ice-color-primary);
+$color-primary-rgb: var(--ice-color-primary-rgb);
+$color-primary-hover: var(--ice-color-primary-400);
+$color-primary-hover-soft: rgba(var(--ice-color-primary-rgb), 0.1);
+$color-primary-active: var(--ice-color-primary-600);
+
+$color-primary-50: var(--ice-color-primary-50);
+$color-primary-100: var(--ice-color-primary-100);
+$color-primary-200: var(--ice-color-primary-200);
+$color-primary-300: var(--ice-color-primary-300);
+$color-primary-400: var(--ice-color-primary-400);
+$color-primary-500: var(--ice-color-primary-500);
+$color-primary-600: var(--ice-color-primary-600);
+$color-primary-700: var(--ice-color-primary-700);
+$color-primary-800: var(--ice-color-primary-800);
+$color-primary-900: var(--ice-color-primary-900);
+$color-primary-950: var(--ice-color-primary-950);
+
+$color-primary-0: rgba(var(--ice-color-primary-rgb), 0);
+$color-primary-01: rgba(var(--ice-color-primary-rgb), 0.1);
+$color-primary-02: rgba(var(--ice-color-primary-rgb), 0.2);
+$color-primary-03: rgba(var(--ice-color-primary-rgb), 0.3);
+$color-primary-04: rgba(var(--ice-color-primary-rgb), 0.4);
+$color-primary-05: rgba(var(--ice-color-primary-rgb), 0.5);
+$color-primary-06: rgba(var(--ice-color-primary-rgb), 0.6);
+$color-primary-07: rgba(var(--ice-color-primary-rgb), 0.7);
+$color-primary-08: rgba(var(--ice-color-primary-rgb), 0.8);
+$color-primary-09: rgba(var(--ice-color-primary-rgb), 0.9);
+
+$nav-height: var(--nav-height, 48px);

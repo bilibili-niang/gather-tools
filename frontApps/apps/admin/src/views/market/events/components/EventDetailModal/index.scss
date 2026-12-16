@@ -1,0 +1,277 @@
+/**
+ * 事件详情弹窗内容样式（.docs/11-16/事件详情弹窗需求.md §5.2）
+ * 语义色走 --market-*（A股红涨绿跌亮暗同值），文本/边框走全局 token；
+ * data-impact / data-change / data-hit 属性控色，禁止行内 style 传色。
+ */
+.event-detail {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  font-size: 13px;
+
+  .event-detail__loading,
+  .event-detail__failed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 0;
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__head {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  .event-detail__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .event-detail__title-item {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--color-text-base);
+  }
+
+  .event-detail__title-item--empty {
+    font-weight: 400;
+    color: var(--color-text-tertiary);
+  }
+
+  .event-detail__badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .event-detail__impact {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .event-detail__time {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-detail__ver {
+    font-size: 11px;
+    padding: 0 6px;
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  .event-detail__section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__analysis {
+    margin: 0 0 8px;
+    line-height: 1.7;
+    color: var(--color-text-base);
+  }
+
+  .event-detail__targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .event-detail__target-chip {
+    padding: 1px 8px;
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    background: var(--ice-color-bg-200);
+    font-size: 12px;
+    color: var(--color-text-base);
+  }
+
+  .event-detail__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--color-border-base);
+    }
+
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--color-border-split);
+      color: var(--color-text-base);
+    }
+  }
+
+  .event-detail__col-num {
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .event-detail__avg-row td {
+    font-weight: 600;
+    background: var(--ice-color-bg-100);
+  }
+
+  .event-detail__empty {
+    padding: 8px 0;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  .event-detail__hit {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-base);
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__follow-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .event-detail__follow-disclaimer {
+    opacity: 0.75;
+  }
+
+  .event-detail__news {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .event-detail__news-item {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--radius-md);
+    background: var(--ice-color-bg-100);
+  }
+
+  .event-detail__news-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .event-detail__news-source {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__news-multi {
+    padding: 0 5px;
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+  }
+
+  .event-detail__news-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-text-base);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ice-color-primary);
+      text-decoration: underline;
+    }
+  }
+
+  a.event-detail__news-title {
+    color: var(--ice-color-primary);
+  }
+
+  .event-detail__news-summary {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding-top: 12px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .event-detail__meta-muted {
+    color: var(--color-text-tertiary);
+  }
+
+  // ---------- 语义色（与页面时间轴同源，控色走 data 属性） ----------
+
+  .event-detail__impact[data-impact='high'] {
+    color: var(--market-up);
+  }
+
+  .event-detail__impact[data-impact='medium'] {
+    color: var(--market-warn);
+  }
+
+  .event-detail__impact[data-impact='low'] {
+    color: var(--market-flat);
+  }
+
+  td.event-detail__col-num[data-change='up'],
+  .event-detail__avg-row td.event-detail__col-num[data-change='up'] {
+    color: var(--market-up);
+  }
+
+  td.event-detail__col-num[data-change='down'],
+  .event-detail__avg-row td.event-detail__col-num[data-change='down'] {
+    color: var(--market-down);
+  }
+
+  td.event-detail__col-num[data-change='flat'],
+  .event-detail__avg-row td.event-detail__col-num[data-change='flat'] {
+    color: var(--market-flat);
+  }
+
+  .event-detail__hit[data-hit='strong'],
+  .event-detail__hit[data-hit='normal'] {
+    color: var(--market-up);
+    border-color: color-mix(in srgb, var(--market-up) 45%, transparent);
+  }
+
+  .event-detail__hit[data-hit='miss'] {
+    color: var(--market-down);
+    border-color: color-mix(in srgb, var(--market-down) 45%, transparent);
+  }
+}

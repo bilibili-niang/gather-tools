@@ -1,0 +1,44 @@
+// @pkg/ui Checkbox 主题覆盖：只使用设计 token，不硬编码色值。
+// 双类 .#{$prefix}-checkbox-wrapper.ui-checkbox-themed 抬高特异性，
+// 避免 antd cssinjs 后注入的选中态颜色盖掉主题变量。
+
+.#{$prefix}-checkbox-wrapper.ui-checkbox-themed {
+  margin-inline-end: 16px;
+  color: $color-text-secondary;
+
+  &.ui-liquid-glass-surface {
+    border-radius: $ui-border-radius;
+    padding: 2px 8px;
+  }
+
+  .#{$prefix}-checkbox-inner {
+    background-color: var(--ice-color-bg-300);
+    border-color: var(--color-border-base);
+    box-shadow: var(--ui-shadow-soft);
+  }
+
+  &:hover:not(.#{$prefix}-checkbox-wrapper-disabled) .#{$prefix}-checkbox-inner {
+    border-color: $color-primary;
+  }
+
+  .#{$prefix}-checkbox-input:focus-visible + .#{$prefix}-checkbox-inner {
+    box-shadow: 0 0 0 2px var(--ice-color-primary-02);
+  }
+
+  .#{$prefix}-checkbox-checked .#{$prefix}-checkbox-inner,
+  .#{$prefix}-checkbox-indeterminate .#{$prefix}-checkbox-inner {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    box-shadow: none;
+  }
+
+  .#{$prefix}-checkbox-wrapper-disabled {
+    color: $color-text-disabled;
+  }
+
+  .#{$prefix}-checkbox-disabled .#{$prefix}-checkbox-inner {
+    background-color: var(--ice-color-bg-100);
+    border-color: var(--color-border-secondary);
+    box-shadow: none;
+  }
+}

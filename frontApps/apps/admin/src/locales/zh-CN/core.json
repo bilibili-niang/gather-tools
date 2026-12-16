@@ -1,0 +1,67 @@
+{
+  "core": {
+    "filter": {
+      "search": "搜索",
+      "reset": "重置",
+      "more": "更多",
+      "collapse": "收起",
+      "widgetMissing": "未找到控件 \"{type}\"，请检查配置"
+    },
+    "table": {
+      "loading": "加载中...",
+      "loadFailed": "加载失败，请稍后重试",
+      "total": "共 {n} 条",
+      "range": "，当前第 {from} ~ {to} 条",
+      "rangeSingle": "，当前第 {from} 条",
+      "selectedItems": "已选 {count}／{total} 项",
+      "selectedColumns": "已选 {n} 列",
+      "columnSettings": "展示列",
+      "tabLabel": "表格 {n}",
+      "deadAction": "你点击了「{title}」似乎没有发生什么事情",
+      "requestURLWarning": "请设置 requestURL"
+    },
+    "sizeCondition": {
+      "label": "大小条件",
+      "gte": "大于等于",
+      "lte": "小于等于",
+      "eq": "等于",
+      "sizePlaceholder": "文件大小(MB)"
+    },
+    "selectCustom": "请选择或自定义输入",
+    "rangePicker": {
+      "today": "今日", "yesterday": "昨日", "tomorrow": "明日",
+      "thisWeek": "本周", "lastWeek": "上周", "thisMonth": "本月", "lastMonth": "上月",
+      "thisYear": "今年", "lastYear": "去年",
+      "past7": "过去 7 天", "past14": "过去 14 天", "past30": "过去 30 天", "past90": "过去 90 天",
+      "future7": "未来 7 天", "future14": "未来 14 天",
+      "past": "过去", "future": "未来", "static": "静态", "custom": "自定义",
+      "quickSelect": "快捷选择",
+      "selectPrompt": "请选择",
+      "specificDate": "具体日期",
+      "chooseRange": "选择日期范围",
+      "startDate": "开始日期",
+      "endDate": "结束日期",
+      "week": { "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "日" },
+      "enterPositive": "请输入正整数",
+      "enterDays": "请输入天数",
+      "day": "天",
+      "start": "开始",
+      "end": "结束",
+      "pastDays": "过去 {n} 天",
+      "futureDays": "未来 {n} 天",
+      "referenceDate": "参考日期"
+    },
+    "confirm": {
+      "cancel": "取消",
+      "batchLimit": "单次最多{verb} {max} 条，当前已选 {count} 条，请减少选中数量"
+    },
+    "delete": {
+      "okText": "删除",
+      "tip": "删除",
+      "confirmTitle": "是否确认{tip}",
+      "content": "确定要{tip} {name} 吗？",
+      "success": "操作成功"
+    },
+    "networkError": "网络开小差了，请稍后重试"
+  }
+}

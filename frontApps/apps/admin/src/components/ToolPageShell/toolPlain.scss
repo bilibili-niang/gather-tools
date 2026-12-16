@@ -1,0 +1,662 @@
+// 简单工具页通用样式（tool-plain 系列）：面板/输入区/结果区
+// 颜色走 --ice-color-* / --ui-*；动效字面量曲线
+// 2026-11-03 随 ToolPageShell 组件上浮至全局组件层（原 views/tools/tool-plain.scss）
+// 7 个单工具私有 pane 段已迁各工具目录 index.scss；文件内仍留存 11 个单工具 pane 段
+// （temp/jwt/json-diff/chmod/regex/cron/diff/csv/md/emoji/ascii，注释标注归属工具）待后续迁出
+
+.tool-plain__panel {
+  background-color: var(--ui-bg);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg, 14px);
+  padding: 24px;
+}
+
+.tool-plain__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tool-plain__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tool-plain__inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-plain__label {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.tool-plain__divider {
+  height: 1px;
+  background-color: var(--color-border-base);
+  margin: 20px 0;
+  opacity: 0.6;
+}
+
+.tool-plain__result-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  textarea {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+
+  .ice-input {
+    flex: 1;
+  }
+}
+
+.tool-plain__big-number {
+  font-size: 48px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--ice-color-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.tool-plain__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .tool-plain__panel {
+    padding: 16px;
+  }
+
+  .tool-plain__result-row {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .tool-plain__big-number {
+    font-size: 36px;
+  }
+}
+
+// —— 双栏转换面板（TransformPane，JSON/YAML/XML 系工具共用）——
+.transform-pane {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.transform-pane__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.transform-pane__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+}
+
+.transform-pane__error {
+  min-height: 220px;
+  padding: 14px;
+  border: 1px solid var(--ice-color-danger, #ef4444);
+  border-radius: var(--radius-md);
+  background-color: rgba(239, 68, 68, 0.06);
+  color: var(--ice-color-danger, #ef4444);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.transform-pane__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .transform-pane {
+    grid-template-columns: 1fr;
+  }
+}
+
+// —— 单位换算面板（UnitConverterPane，长度/质量/面积/能量共用）——
+.unit-pane__unit {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  align-self: center;
+}
+
+.unit-pane__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.unit-pane__row--wide {
+  grid-column: 1 / -1;
+}
+
+.unit-pane__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ice-color-primary);
+    background-color: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+}
+
+.unit-pane__select {
+  width: 180px;
+}
+
+.unit-pane__row-static {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.unit-pane__row-name {
+  color: var(--color-text-secondary);
+}
+
+.unit-pane__row-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  word-break: break-all;
+  text-align: right;
+}
+
+// —— 温标联动面板（temperature-converter）——
+.temp-pane__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.temp-pane__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.temp-pane__label {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+// —— JWT 解析（jwt-parser）——
+.jwt-pane__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jwt-pane__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jwt-pane__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jwt-pane__copy {
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background: none;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out;
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+    color: var(--ice-color-primary);
+  }
+}
+
+.jwt-pane__signature {
+  font-family: var(--font-family-code, monospace);
+  font-size: 12px;
+  word-break: break-all;
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+
+// —— JSON 差异（json-diff）——
+.json-diff-pane__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.json-diff-pane__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.json-diff-pane__path {
+  font-family: var(--font-family-code, monospace);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.json-diff-pane__values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.json-diff-pane__old,
+.json-diff-pane__new {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  font-family: var(--font-family-code, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.json-diff-pane__old {
+  background-color: color-mix(in srgb, #ef4444 10%, transparent);
+  color: var(--ice-color-danger, #ef4444);
+}
+
+.json-diff-pane__new {
+  background-color: color-mix(in srgb, #22c55e 10%, transparent);
+  color: var(--ice-color-success, #22c55e);
+}
+
+// —— chmod 权限矩阵（chmod-calculator）——
+.chmod-pane__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.chmod-pane__who {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+}
+
+// —— 正则测试（regex-tester）——
+.regex-pane__pattern {
+  flex: 1;
+}
+
+.regex-pane__preview {
+  padding: 14px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: var(--font-family-code, monospace);
+  font-size: 13px;
+}
+
+.regex-pane__hit {
+  background-color: color-mix(in srgb, var(--ice-color-primary) 22%, transparent);
+  color: var(--color-text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+// —— cron（crontab-generator）——
+.cron-pane__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+// —— 文本比较（text-diff）——
+.diff-pane__row {
+  display: flex;
+  font-family: var(--font-family-code, monospace);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.diff-pane__lineno {
+  flex-shrink: 0;
+  width: 44px;
+  text-align: right;
+  padding-right: 10px;
+  color: var(--color-text-tertiary);
+  user-select: none;
+}
+
+.diff-pane__content {
+  flex: 1;
+  padding: 0 10px;
+  border-radius: 3px;
+}
+
+.diff-pane__row--added .diff-pane__content {
+  background-color: color-mix(in srgb, #22c55e 12%, transparent);
+  color: var(--ice-color-success, #22c55e);
+}
+
+.diff-pane__row--removed .diff-pane__content {
+  background-color: color-mix(in srgb, #ef4444 12%, transparent);
+  color: var(--ice-color-danger, #ef4444);
+}
+
+// —— CSV 工具箱（csv-tools）——
+.csv-pane__table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+}
+
+.csv-pane__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 8px 12px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-border-base);
+  }
+
+  th {
+    background-color: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+    color: var(--color-text);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.csv-pane__file {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.csv-pane__chunks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csv-pane__chunk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+}
+
+.csv-pane__chunk-label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+// —— Markdown 预览（markdown-to-html）——
+.md-pane__preview {
+  padding: 20px 24px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  line-height: 1.8;
+
+  h1, h2, h3, h4 {
+    margin: 1em 0 0.5em;
+    line-height: 1.3;
+  }
+
+  p { margin: 0.6em 0; }
+
+  code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+    font-family: var(--font-family-code, monospace);
+    font-size: 0.9em;
+  }
+
+  pre {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  blockquote {
+    margin: 0.8em 0;
+    padding: 4px 14px;
+    border-left: 3px solid var(--ice-color-primary);
+    color: var(--color-text-secondary);
+  }
+
+  table {
+    border-collapse: collapse;
+
+    th, td {
+      padding: 6px 12px;
+      border: 1px solid var(--color-border-base);
+    }
+
+    th {
+      background-color: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+    }
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  a {
+    color: var(--ice-color-primary);
+  }
+}
+
+// —— Emoji 选择器（emoji-picker）——
+.emoji-pane__tag {
+  cursor: pointer;
+}
+
+.emoji-pane__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emoji-pane__big {
+  align-self: flex-start;
+  font-size: 56px;
+  line-height: 1;
+  background: none;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out;
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+  }
+}
+
+.emoji-pane__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.emoji-pane__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.emoji-pane__item {
+  font-size: 24px;
+  padding: 8px 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+  }
+
+  &--active {
+    border-color: var(--ice-color-primary);
+    background-color: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+  }
+}
+
+// —— ASCII 艺术字（ascii-text-drawer）——
+.ascii-pane__art {
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-code, monospace);
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+// —— 二维码预览（qr-code-reader / qrcode-generator / wifi-qrcode-generator 共用）——
+.qr-pane__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.qr-pane__image {
+  max-width: 100%;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  background-color: #fff;
+}
+
+// —— SVG 预览（svg-placeholder-generator / image-compressor / camera-recorder 共用）——
+.svg-pane__preview {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-md);
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// —— 密码强度（password-strength-analyser / bcrypt / otp-generator / iban-validator-and-parser / phone-parser-and-formatter 共用）——
+.pwd-pane__meter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pwd-pane__seg {
+  height: 8px;
+  flex: 1;
+  border-radius: 4px;
+  background-color: var(--color-border-base);
+  transition: background-color 0.2s ease-out;
+}
+
+.pwd-pane__seg--on-0 { background-color: #ef4444; }
+.pwd-pane__seg--on-1 { background-color: #f97316; }
+.pwd-pane__seg--on-2 { background-color: #eab308; }
+.pwd-pane__seg--on-3 { background-color: #22c55e; }
+.pwd-pane__seg--on-4 { background-color: #16a34a; }
+
+.pwd-pane__label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.pwd-pane__fail {
+  color: var(--ice-color-danger, #ef4444);
+}
+
+.pwd-pane__issues {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--ice-color-danger, #ef4444);
+  line-height: 1.8;
+}

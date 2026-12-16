@@ -1,0 +1,130 @@
+.role-tree-card {
+  :deep(.ice-card-body) {
+    padding: 0;
+    height: calc(100vh - 120px);
+  }
+}
+
+.role-tree-layout {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 左侧: 角色树 */
+.role-tree-left {
+  width: 300px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-border-split);
+  overflow: hidden;
+}
+
+.role-tree-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border-bottom: 1px solid var(--color-border-split);
+  flex-shrink: 0;
+}
+
+.role-tree-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-base);
+}
+
+.role-tree-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(var(--spacing) * 2);
+
+  :deep(.ice-tree .ice-tree-treenode) {
+    padding: calc(var(--spacing) * 0.5) 0;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+    &:hover {
+      background: var(--ui-bg-hover);
+    }
+
+    &.ice-tree-treenode-selected > .ice-tree-node-content-wrapper {
+      background: var(--ice-color-primary-50);
+      color: var(--ice-color-primary);
+    }
+  }
+}
+
+/* 右侧: 角色详情 */
+.role-tree-right {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(var(--spacing) * 4);
+}
+
+.role-detail {
+  max-width: 600px;
+}
+
+.role-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(var(--spacing) * 6);
+  padding-bottom: calc(var(--spacing) * 4);
+  border-bottom: 1px solid var(--color-border-split);
+}
+
+.role-detail-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-base);
+}
+
+.role-detail-actions {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+}
+
+.role-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.role-detail-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.role-detail-label {
+  width: 100px;
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--text-sm--line-height);
+}
+
+.role-detail-value {
+  font-size: var(--text-sm);
+  color: var(--color-text-base);
+  line-height: var(--text-sm--line-height);
+}
+
+.role-detail-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: var(--ice-color-bg-200);
+  border-radius: var(--radius-lg);
+}
+
+/* 分配权限弹窗内树容器 */
+.assign-perm-tree-wrap {
+  max-height: 400px;
+  overflow-y: auto;
+}

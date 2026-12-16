@@ -1,0 +1,257 @@
+.home {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--oi-space-8) var(--oi-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--oi-space-8);
+}
+
+.hero {
+  text-align: center;
+  padding: var(--oi-space-8) 0;
+
+  .hero-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .hero-sub {
+    margin-top: var(--oi-space-2);
+    color: var(--oi-text-secondary);
+    font-size: var(--oi-font-size-md);
+  }
+
+  .pick-btn {
+    margin-top: var(--oi-space-6);
+    padding: var(--oi-space-3) var(--oi-space-8);
+    background: var(--oi-accent);
+    color: var(--oi-accent-contrast);
+    border-radius: var(--oi-radius-md);
+    font-size: var(--oi-font-size-lg);
+    // 悬停只用亮度 + 柔和投影，不做位移跳变（旧 translateY 在深色下发飘）
+    transition:
+      filter var(--oi-duration-fast) var(--oi-ease),
+      box-shadow var(--oi-duration-fast) var(--oi-ease);
+
+    &:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 2px 12px var(--oi-accent-weak);
+    }
+
+    &:active {
+      filter: brightness(0.96);
+      box-shadow: none;
+    }
+  }
+}
+
+.mru {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mru-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--oi-space-3);
+  margin-bottom: var(--oi-space-4);
+
+  .mru-title {
+    font-size: var(--oi-font-size-lg);
+    font-weight: 600;
+  }
+
+  .mru-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--oi-space-3);
+    flex-wrap: wrap;
+  }
+}
+
+.family-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--oi-bg-elevated);
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-md);
+  padding: 2px;
+
+  .family-tab {
+    padding: var(--oi-space-1) var(--oi-space-3);
+    border-radius: var(--oi-radius-sm);
+    font-size: var(--oi-font-size-sm);
+    color: var(--oi-text-secondary);
+    transition:
+      background var(--oi-duration-fast) var(--oi-ease),
+      color var(--oi-duration-fast) var(--oi-ease);
+
+    &:hover {
+      color: var(--oi-text);
+    }
+
+    &.active {
+      background: var(--oi-accent-weak);
+      color: var(--oi-accent);
+    }
+  }
+}
+
+.search {
+  width: 180px;
+  height: 30px;
+  padding: 0 var(--oi-space-3);
+  background: var(--oi-bg-elevated);
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-md);
+  outline: none;
+  transition: border-color var(--oi-duration-fast) var(--oi-ease);
+
+  &:focus {
+    border-color: var(--oi-accent);
+  }
+}
+
+.mru-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oi-space-2);
+}
+
+.mru-item {
+  display: flex;
+  align-items: center;
+  gap: var(--oi-space-4);
+  padding: var(--oi-space-3) var(--oi-space-4);
+  background: var(--oi-bg-elevated);
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-md);
+  cursor: pointer;
+  // hover 只做面色抬升一档：不上浮、不变框——动作反馈交给右侧「换位」完成
+  transition: background var(--oi-duration-fast) var(--oi-ease);
+
+  &:hover,
+  &:focus-within {
+    background: var(--oi-bg-hover);
+  }
+
+  &.missing {
+    opacity: 0.5;
+
+    .item-name {
+      text-decoration: line-through;
+    }
+  }
+
+  .item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .item-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      // 常驻图钉：固定状态不藏进 hover，一眼可辨
+      .pin-mark {
+        flex-shrink: 0;
+        width: 11px;
+        height: 11px;
+        fill: var(--oi-accent);
+        opacity: 0.85;
+      }
+    }
+
+    .item-dir {
+      font-size: var(--oi-font-size-xs);
+      color: var(--oi-text-faint);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  // 右侧「换位不叠加」：meta 与动作同格子堆叠，行宽恒定零抖动；
+  // 隐藏侧回收 pointer-events，杜绝透明误点
+  .item-side {
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: center;
+      transition: opacity var(--oi-duration-fast) var(--oi-ease);
+    }
+
+    .item-meta {
+      display: flex;
+      gap: var(--oi-space-3);
+      font-size: var(--oi-font-size-xs);
+      color: var(--oi-text-secondary);
+      white-space: nowrap;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: var(--oi-space-1);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    .item-meta {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .item-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.ghost-btn {
+  padding: var(--oi-space-1) var(--oi-space-2);
+  border-radius: var(--oi-radius-sm);
+  font-size: var(--oi-font-size-xs);
+  color: var(--oi-text-faint);
+  cursor: pointer;
+  transition:
+    background var(--oi-duration-fast) var(--oi-ease),
+    color var(--oi-duration-fast) var(--oi-ease);
+
+  &:hover {
+    background: var(--oi-bg-hover);
+    color: var(--oi-text);
+  }
+
+  &.danger:hover {
+    color: var(--oi-danger);
+  }
+}
+
+.mru-empty {
+  text-align: center;
+  color: var(--oi-text-faint);
+  padding: var(--oi-space-6);
+}

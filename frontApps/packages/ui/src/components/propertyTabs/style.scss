@@ -1,0 +1,89 @@
+.property-tabs {
+  /* 委托外部容器控制滚动，避免嵌套滚动导致滚动条异常 */
+  padding-right: 3px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  .property-tabs-pane {
+    padding-bottom: 340px;
+  }
+  .jsf_form {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  &-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0;
+    margin-right: 5px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    background: var(--ice-color-bg-300);
+    color: var(--ice-color-text-300);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    border: 1px solid var(--color-border-base);
+    box-shadow: var(--ui-shadow-soft);
+    &:hover {
+      background: var(--ice-color-bg-200);
+      box-shadow: var(--ui-shadow-soft-hover);
+    }
+    &.--active {
+      color: var(--ice-color-primary);
+      background: var(--ice-color-bg-400);
+      .property-tabs-title {
+        color: var(--ice-color-primary);
+      }
+    }
+    /* 简化：移除 ::after 伪元素装饰 */
+  }
+  &-icon {
+    font-size: 16px;
+  }
+  &-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: $color-text-base;
+  }
+  &-arc-l,
+  &-arc-r {
+    display: none;
+  }
+  &-content {
+    height: 100%;
+    position: relative;
+    overflow: visible;
+  }
+  &-pane {
+    display: flex;
+    flex: 1;
+    overflow: visible;
+    &:not([style*="display: block"]) {
+      display: none !important;
+    }
+  }
+}
+// 兼容原有样式类名
+.lego-config-tab {
+  @extend .property-tabs-header;
+  &__item {
+    @extend .property-tabs-tab;
+    .lego-icon {
+      @extend .property-tabs-icon;
+    }
+    .--arc-l {
+      @extend .property-tabs-arc-l;
+    }
+    .--arc-r {
+      @extend .property-tabs-arc-r;
+    }
+  }
+}

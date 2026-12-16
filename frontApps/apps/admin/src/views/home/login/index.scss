@@ -1,0 +1,47 @@
+// 应用入口页：居中卡片布局。
+// 宿主容器 .bottom-content 是定高 flex 滚动容器（layouts/MainLayout/style.scss），
+// min-height: 100% 可撑满内容区实现垂直居中。
+.app-entry-page {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 24px 16px;
+}
+
+.app-entry-page__panel {
+  width: 100%;
+  max-width: 560px;
+}
+
+.app-entry-page__title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+.app-entry-page__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+// @pkg/ui Card 为裸 AntCard 透传，内容落在 .ice-card-body 内，flex 布局打在 body 上
+.app-entry-page__card .ice-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-entry-page__card-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-base);
+}
+
+.app-entry-page__card-path {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}

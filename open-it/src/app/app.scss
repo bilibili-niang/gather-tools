@@ -1,0 +1,40 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0; // flex 滚动链：不允许内容撑破
+  display: flex;
+  flex-direction: column;
+}
+
+/* 方向感知滑动切换（标签索引增→新视图从右滑入，反之从左）——Transition 全局类 */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.slide-left-enter-from {
+  transform: translateX(6%);
+  opacity: 0.4;
+}
+.slide-left-leave-to {
+  transform: translateX(-6%);
+  opacity: 0.4;
+}
+
+.slide-right-enter-from {
+  transform: translateX(-6%);
+  opacity: 0.4;
+}
+.slide-right-leave-to {
+  transform: translateX(6%);
+  opacity: 0.4;
+}

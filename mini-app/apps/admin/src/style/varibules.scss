@@ -1,0 +1,10 @@
+page {
+  --themeColor: $color-price;
+  --dangerColor: $color-error;
+}
+.theme-color {
+  color: var(--themeColor);
+}
+.danger-color {
+  color: var(--dangerColor);
+}

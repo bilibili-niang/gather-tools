@@ -1,0 +1,64 @@
+.resume-home-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  /* 投递记录 tab 引导入口 (2026-11-12 扩展⑧) */
+  .deliver-tab-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+  height: 100vh;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-left: 20vw;
+  padding-right: 20vw;
+  overflow-x: hidden;
+
+  .tabs-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+
+    // 使用 Grid 布局
+    .resume-grid-container {
+      display: grid;
+      // 自适应列宽，最小 180px
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 16px 0;
+
+      // 加载中提示行 (2026-11-18 补加载态)
+      .resume-load-loading {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--spacing) * 2);
+        padding: calc(var(--spacing) * 6);
+        color: var(--color-text-secondary);
+        font-size: 13px;
+      }
+
+      // 加载失败重试行 (2026-11-12 边界状态)
+      .resume-load-error {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--spacing) * 2);
+        padding: calc(var(--spacing) * 6);
+        color: var(--color-text-secondary);
+        /* --text-sm 是幽灵变量（全仓无定义，声明会静默失效），取设计令牌 $font-size-sm 同值字面量 */
+        font-size: 13px;
+      }
+    }
+  }
+}

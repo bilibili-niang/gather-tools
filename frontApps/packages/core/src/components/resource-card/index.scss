@@ -1,0 +1,528 @@
+$hoverEasing: cubic-bezier(0.23, 1, 0.32, 1);
+$returnEasing: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+// ========== 容器 ==========
+
+.card-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-width: 240px;
+  max-width: 320px;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--color-text-base);
+  outline: none;
+  margin: 10px;
+
+  &:hover {
+    .card-bg {
+      transition: transform 0.15s ease-out;
+    }
+    .card {
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+      box-shadow:
+        color-mix(in srgb, var(--color-white) 20%, transparent) 0 0 40px 5px,
+        var(--color-white) 0 0 0 1px,
+        rgba(black, 0.66) 0 30px 60px 0,
+        inset var(--ice-color-bg-200) 0 0 0 5px,
+        inset var(--color-white) 0 0 0 6px;
+    }
+    .card-info {
+      // hover 蒙版抽到 ::before 层，靠 opacity 过渡（渐变本身不可 transition）
+      background: none;
+    }
+    .card-info::before {
+      opacity: 1;
+    }
+    .card-info-title {
+      color: var(--color-white);
+    }
+    .card-info-meta {
+      color: var(--color-white);
+      opacity: 1;
+    }
+    .card-info-action {
+      color: var(--color-white);
+    }
+    .card-info-footer {
+      border-top-color: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+// ========== 卡片本体 ==========
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--ice-color-bg-200);
+  box-shadow:
+    rgba(black, 0.66) 0 30px 60px 0,
+    inset var(--ice-color-bg-200) 0 0 0 5px,
+    inset color-mix(in srgb, rgb(var(--color-white-rgb)) 50%, transparent) 0 0 0 6px;
+  // transform 无 transition：倾斜即时跟手；回弹由 .is-returning 临时接管
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+  will-change: transform;
+}
+
+.card.is-returning {
+  transition: transform 0.4s $returnEasing;
+}
+
+// ========== 背景层 ==========
+
+.card-bg {
+  position: absolute;
+  // 四周对称外扩 20px 出血：hover 视差位移（--bgx/--bgy 最大 ±16px）时不露底；
+  // inset 定位的最终尺寸由四边推断，不受全局 border-box 重置影响
+  inset: -20px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+  // transform 无 transition：视差即时跟手；回弹由 .is-returning 临时接管
+  transform: translateX(var(--bgx, 0px)) translateY(var(--bgy, 0px));
+  will-change: transform;
+}
+
+.card.is-returning .card-bg {
+  transition: transform 0.4s $returnEasing;
+}
+
+.card-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 12px,
+    color-mix(in srgb, var(--resource-accent) 8%, transparent) 12px,
+    color-mix(in srgb, var(--resource-accent) 8%, transparent) 24px
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-bg--no-image::after {
+  opacity: 1;
+}
+
+// 海报加载中 shimmer（2026-10-04 PosterCard 懒加载配套）：斜纹淡出、流光扫过
+.card-bg--loading {
+  background: linear-gradient(
+    110deg,
+    var(--ice-color-bg-200) 35%,
+    var(--ice-color-bg-300) 50%,
+    var(--ice-color-bg-200) 65%
+  );
+  background-size: 200% 100%;
+  animation: card-bg-shimmer 1.4s ease-in-out infinite;
+
+  &::after {
+    opacity: 0;
+  }
+}
+
+@keyframes card-bg-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-bg--loading {
+    animation: none;
+  }
+}
+
+// 加载失败：与空态同款插画位（fallback 文案由组件切为「海报加载失败」）
+.card-bg--failed::after {
+  opacity: 1;
+}
+
+// 无海报空态：项目统一小黑插画居中（斜纹保留作淡装饰底）
+.card-bg__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.card-bg__fallback-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+// ========== 信息层 ==========
+
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  gap: var(--ice-spacing-xs);
+  padding: var(--ice-spacing-md);
+  color: var(--color-white);
+  // 基础蒙版：从下到上，25% 处过渡到透明
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.42) 25%,
+    transparent 100%
+  );
+  transform: translateY(0);
+
+  // hover 蒙版层：独立 ::before，靠 opacity 实现平滑过渡（渐变本身不可 transition）
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.35) 25%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.card-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-xs);
+}
+
+.card-info-platform {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+// TG 网盘频道来源徽章（share.source=telegram）：主题色浅底浅字，
+// color-mix 跟随明暗主题（§17.16：暗色下 primary-50/100 是固定浅色阶不可用）
+.card-info-source {
+  flex-shrink: 0;
+  color: var(--ice-color-primary);
+  background-color: color-mix(in srgb, var(--ice-color-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ice-color-primary) 35%, transparent);
+}
+
+.card-info-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-base--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: font-size 0.3s ease;
+}
+
+// 0922 T2.2：评分/大小常显行（card-info-secondary 之外，不依赖 hover 展开；
+// WorkCardItem 与 ResourceCard 共用，段间圆点分隔）
+.card-info-meta-line {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.card-info-meta-line > span + span::before {
+  margin-right: var(--ice-spacing-sm);
+  content: "·";
+  opacity: 0.7;
+}
+
+.card-info-secondary {
+  display: grid;
+  gap: var(--ice-spacing-sm);
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(4px);
+  transition: max-height 0.3s ease, opacity 0.3s ease,
+    margin-top 0.3s ease, transform 0.3s ease;
+}
+
+.card-wrap:hover .card-info-secondary {
+  max-height: 140px;
+  margin-top: var(--ice-spacing-sm);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 触屏设备无 hover（2026-10-09 移动端审查 P0）：浏览次数/「查看全部版本」入口
+   若仅靠 hover 展开，手机上永久不可见——触屏下常显（点按时 :hover 与本规则同态，无冲突） */
+@media (hover: none) {
+  .card-info-secondary {
+    max-height: 140px;
+    margin-top: var(--ice-spacing-sm);
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.card-wrap:hover .card-info-title {
+  font-size: var(--text-sm);
+}
+
+// meta/footer 属于 secondary 展开区，行间留出呼吸感
+.card-info-meta,
+.card-info-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  opacity: 0.92;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.card-info-footer {
+  padding-top: var(--ice-spacing-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.card-info-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: var(--text-xs--line-height);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+// ========== Tags ==========
+
+.card-info-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-xs);
+  min-height: 20px;
+  margin-bottom: var(--ice-spacing-xs);
+}
+
+.resource-card__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 50%;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.resource-card__status {
+  color: var(--color-text-tertiary);
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-tertiary) 10%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--color-text-tertiary) 22%,
+    transparent
+  );
+}
+
+.resource-card__status--valid {
+  color: var(--ice-color-success);
+  background-color: color-mix(
+    in srgb,
+    var(--ice-color-success) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ice-color-success) 28%,
+    transparent
+  );
+}
+
+.resource-card__status--invalid {
+  color: var(--ice-color-danger);
+  background-color: color-mix(
+    in srgb,
+    var(--ice-color-danger) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ice-color-danger) 28%,
+    transparent
+  );
+}
+
+.resource-card__status--error {
+  color: var(--ice-color-warning);
+  background-color: color-mix(
+    in srgb,
+    var(--ice-color-warning) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ice-color-warning) 28%,
+    transparent
+  );
+}
+
+.resource-card__platform {
+  justify-content: flex-end;
+  color: var(--resource-accent);
+  background-color: color-mix(
+    in srgb,
+    var(--resource-accent) 10%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--resource-accent) 24%,
+    transparent
+  );
+}
+
+// 图标形态平台位（2026-12-13）：accent 彩底+描边本是文字 tag 的样式，套在纯图标外
+// 是多余色块（与图标自带白衬托叠成双层）；且固定 20px 高会裁切 22px 图标。
+// 与首页作品卡图标组同规格：仅图标 + 半透明白衬托，零 padding 由 flex gap 控间距。
+.resource-card__platform--icon {
+  height: auto;
+  padding: 0;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+// 平台彩色 icon（C 端统一）：与首页作品卡 hover 图标组同规格（18px + 白色半透明衬托），
+// 解决版本卡文字 tag 在深色海报蒙版上低对比度看不清的问题。
+.resource-card__platform-icon {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-white) 16%, transparent);
+  box-sizing: content-box;
+}
+
+// ========== 平台主题色 ==========
+
+.resource-card--platform-aliyun,
+.resource-card--platform-onedrive,
+.resource-card--platform-google {
+  --resource-accent: var(--ice-color-primary);
+}
+
+.resource-card--platform-quark,
+.resource-card--platform-pan115 {
+  --resource-accent: var(--ice-color-warning);
+}
+
+.resource-card--platform-baidu,
+.resource-card--platform-lanzou {
+  --resource-accent: var(--ice-color-danger);
+}
+
+.resource-card--platform-pan123 {
+  --resource-accent: var(--ice-color-success);
+}
+
+.resource-card--platform-other {
+  --resource-accent: var(--color-text-tertiary);
+}
+
+.resource-card--invalid {
+  --resource-accent: var(--ice-color-danger);
+}
+
+.resource-card--error {
+  --resource-accent: var(--ice-color-warning);
+}
+
+// ========== 响应式 ==========
+
+@media (max-width: 640px) {
+  .card-wrap {
+    aspect-ratio: 3 / 4;
+    min-width: 0;
+    max-width: none;
+    margin: var(--ice-spacing-xs);
+  }
+
+  .card-info {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.3) 25%,
+      transparent 100%
+    );
+  }
+
+  .card-bg {
+    opacity: 1;
+  }
+}
+
+// ========== 无障碍：减少动画 ==========
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-bg,
+  .card-info {
+    transition: none !important;
+  }
+
+  .card-wrap:hover .card {
+    transform: none;
+  }
+}
+
+// FR-3b 已读标记：整体降权但保持可点（不透明度方案，明暗主题通用）
+.resource-card--seen {
+  opacity: 0.55;
+}

@@ -1,0 +1,53 @@
+{
+  "quiz": {
+    "ui": {
+      "theme": "主题",
+      "status": "状态",
+      "allThemes": "全部主题",
+      "allStatuses": "全部状态",
+      "detail": "详情",
+      "detailTitle": "答题记录",
+      "detailTitleWithTheme": "答题记录 · {theme}",
+      "loading": "加载中…",
+      "noData": "暂无数据",
+      "anonymous": "匿名",
+      "notAnalyzed": "未完成分析",
+      "durationValue": "耗时 {seconds}s",
+      "answerValue": "答：{key} · {text}",
+      "notAnswered": "未作答",
+      "appTitle": "AI 个性分析",
+      "appDesc": "选择一个测试主题，AI 生成 10 道选择题；全部作答后提交即得专属分析报告。",
+      "home": "首页",
+      "nicknamePlaceholder": "昵称（可选，会出现在报告称呼里）",
+      "submitAnalysis": "提交答案，生成分析报告",
+      "remainingQuestions": "还剩 {count} 题未作答"
+    },
+    "col": {
+      "time": "时间",
+      "nickname": "昵称",
+      "questionCount": "题数",
+      "duration": "耗时",
+      "operation": "操作"
+    },
+    "status": {
+      "questioning": "答题中",
+      "answered": "待分析",
+      "analyzed": "已分析",
+      "failed": "分析失败"
+    },
+    "theme": {
+      "persona": {
+        "name": "性格分析",
+        "description": "10 道情境选择题，剖析你的性格底色与行为模式"
+      },
+      "character": {
+        "name": "人物人格分析",
+        "description": "「你会怎么做」情境题，测出你最像哪一类人格原型"
+      },
+      "love": {
+        "name": "恋爱人格",
+        "description": "10 道恋爱情境题，解析你在亲密关系中的相处风格"
+      }
+    }
+  }
+}

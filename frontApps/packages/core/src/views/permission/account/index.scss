@@ -1,0 +1,25 @@
+.role-tag-list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing, 4px);
+}
+
+.role-cell-empty {
+  color: var(--ice-color-text-disabled, #999);
+}
+
+.role-more-tag {
+  font-size: var(--text-xs);
+  cursor: default;
+}
+
+.channel-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.channel-cell-login {
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,59 @@
+{
+  "workflow": {
+    "form": {
+      "fWorkflow": "目标工作流",
+      "wfHint": "到点以 cron 来源触发；同一工作流上一轮未结束会自动跳过本次（防重复执行）",
+      "fJobName": "任务名称", "fJobType": "任务类型",
+      "srcLabel": "任务来源", "srcManual": "手动添加", "srcWorkflow": "从工作流添加",
+      "fJobDesc": "任务描述",
+      "schedType": "调度类型", "fInterval": "间隔值", "fUnit": "单位",
+      "cronExpr": "Cron 表达式（分 时 日 月 周）",
+      "cronHint": "5 个字段，不支持秒级调度；支持 * 、a-b 范围、a,b,c 列表、*/n 步进",
+      "execTime": "执行时间",
+      "onceHint": "到所选时间执行一次，执行后自动停止调度",
+      "delayMin": "随机延迟下限（分钟）", "delayMax": "随机延迟上限（分钟）",
+      "taskCfg": "任务配置（{mode}）", "modeWorkflow": "工作流触发",
+      "enableNow": "创建后立即启用", "save": "保存"
+    },
+    "detail": {
+      "secBase": "基本信息", "secStats": "执行统计", "noStats": "暂无统计", "secCfg": "任务配置",
+      "openLogs": "查看执行日志"
+    },
+    "node": {
+      "cfgTitle": "配置 · {name}", "fNodeName": "节点名称",
+      "varsTitle": "可引用变量",
+      "varLoop": "循环当前项", "varIdx": "下标",
+      "save": "保存"
+    },
+    "run": { "titleLine": "{name} · 运行 #{id}" },
+    "editor": {
+      "back": "← 返回", "run": "运行…", "save": "保存", "delNode": "删除节点",
+      "runId": "运行 #{id} · {status}", "collapse": "收起",
+    "run": {
+      "noInput": "该工作流无入参，直接运行。",
+      "runBtn": "运行",
+      "llmStream": "LLM 输出中（{id}）",
+      "elapsed": "耗时 {v}",
+      "cancelRun": "取消运行",
+      "historyTitle": "运行历史 · {name}"
+    },
+    "cronList": {
+      "delConfirm": "确定要删除任务「{name}」吗？删除后将停止调度。",
+      "newJob": "+ 新建任务"
+    },
+    "flowNode": { "portTrue": "真", "portFalse": "假" },
+    "list": {
+      "delConfirm": "确定删除工作流「{name}」吗？运行历史会保留（快照可读），定义本身不可恢复。",
+      "newFlow": "新建工作流",
+      "neverRun": "从未运行"
+    },
+    "runs": {
+      "delTip1": "将真删除选中的 {n} 条运行记录及其全部步骤日志（不可恢复）。",
+      "delTip2": "运行中的记录会自动跳过，可先取消运行再删。",
+      "batchDel": "批量删除",
+      "viewDetail": "查看详情"
+    },
+    "templates": { "newTpl": "新建模板" }
+    }
+  }
+}

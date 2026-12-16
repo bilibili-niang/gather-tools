@@ -1,0 +1,9 @@
+// 装修模式顶栏（返回按钮右侧区域）：设备工具条 + 发布按钮
+// 注意：本组件原先依赖 `flex items-center gap-3 w-full` 等 Tailwind 工具类，
+// 但本项目没有 Tailwind（AGENTS.md §17.14），类全部为空操作导致发布按钮换行错乱。
+.decoration-render-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}

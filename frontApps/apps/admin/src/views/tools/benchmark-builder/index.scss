@@ -1,0 +1,7 @@
+// 性能测试工具（benchmark-builder）页面私有样式
+// 2026-11-03 自 tool-plain.scss 迁出；跨工具共享面板类在 @/components/ToolPageShell/toolPlain.scss
+
+.bench-pane__values {
+  flex: 1;
+  min-width: 220px;
+}

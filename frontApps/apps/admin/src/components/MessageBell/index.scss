@@ -1,0 +1,455 @@
+// 消息盒子铃铛（0925）：手写下拉面板，颜色全走 --ice-color-*（明暗主题自动生效）
+.message-bell {
+  position: relative;
+}
+
+.message-bell__trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--ice-color-primary);
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+}
+
+.message-bell__icon {
+  width: 19px;
+  height: 19px;
+}
+
+// 未读角标：danger 底白字，99+ 封顶
+.message-bell__badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  padding: 0 5px;
+  color: #fff;
+  font-size: 11px;
+  // --font-weight-* 全仓无定义（AGENTS §17.14），必须带字面量 fallback，否则整条声明静默失效
+  font-weight: var(--font-weight-bold);
+  line-height: 18px;
+  text-align: center;
+  background: var(--ice-color-danger);
+  border-radius: 9px;
+}
+
+.message-bell__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1100;
+  display: grid;
+  // 0930 用户反馈「太小」：380 → 460px，配 15/14px 字阶
+  width: min(460px, calc(100vw - 32px));
+  overflow: hidden;
+  // --ui-popup-bg = 弹层专用不透明 token（浅 #fff / 深 #444）；--ui-bg 深色下是
+  // 半透明玻璃值（rgba(255,255,255,0.07)），曾致面板透底黑字（0925 用户实测）
+  background: var(--ui-popup-bg, #fff);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md, var(--radius-sm));
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.message-bell__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  padding: var(--ice-spacing-md);
+  border-bottom: 1px solid var(--color-border-base);
+}
+
+.message-bell__panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-text-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+}
+
+.message-bell__panel-count {
+  color: var(--ice-color-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+}
+
+.message-bell__panel-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--ice-spacing-sm);
+}
+
+.message-bell__action {
+  padding: 4px 10px;
+  color: var(--ice-color-primary);
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+}
+
+.message-bell__panel-list {
+  display: grid;
+  max-height: min(560px, calc(100vh - 180px));
+  overflow-y: auto;
+}
+
+// 0930 展开明细：行外多包一层 wrap 承载边框（展开块与行同属一条消息）
+.message-bell__item-wrap {
+  border-bottom: 1px solid var(--color-border-base);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.message-bell__item {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  align-items: stretch;
+  width: 100%;
+  padding: var(--ice-spacing-md);
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--ice-color-primary) 5%, transparent);
+  }
+}
+
+// 未读项轻主题底，与已读区分
+.message-bell__item--unread {
+  background: color-mix(in srgb, var(--ice-color-primary) 5%, transparent);
+}
+
+.message-bell__item-stripe {
+  flex-shrink: 0;
+  width: 3px;
+  border-radius: 2px;
+}
+
+// 级别竖条：语义色（明暗自动）
+.message-bell__item--info .message-bell__item-stripe {
+  background: var(--ice-color-primary);
+}
+
+.message-bell__item--success .message-bell__item-stripe {
+  background: var(--ice-color-success);
+}
+
+.message-bell__item--warning .message-bell__item-stripe {
+  background: var(--ice-color-warning);
+}
+
+.message-bell__item--error .message-bell__item-stripe {
+  background: var(--ice-color-danger);
+}
+
+.message-bell__item-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.message-bell__item-title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--color-text-base);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.45;
+}
+
+.message-bell__item-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--ice-color-primary);
+  border-radius: 50%;
+}
+
+.message-bell__item-content {
+  color: var(--color-text-secondary);
+  opacity: 0.9;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.message-bell__item-meta {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+// 「展开明细」提示（有 jobId 的任务消息才显示）
+.message-bell__item-toggle {
+  margin-left: auto;
+  color: var(--ice-color-primary);
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+// —— 任务执行明细展开块：app_log 逐条行，结构化分层 + 限高滚动 ——
+.message-bell__log {
+  margin: var(--ice-spacing-xs) var(--ice-spacing-sm) var(--ice-spacing-sm) calc(var(--ice-spacing-md) + 3px);
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  background: color-mix(in srgb, var(--color-text-base) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-base) 8%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.message-bell__log-lines {
+  max-height: 240px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+// 行 = 时间列 + 内容列（内容列内部分层：头行 / 元信息行 / 附加行）
+.message-bell__log-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--ice-spacing-sm);
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.message-bell__log-time {
+  padding-top: 1px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.message-bell__log-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.message-bell__log-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.message-bell__log-text {
+  min-width: 0;
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+.message-bell__log-line--error .message-bell__log-text,
+.message-bell__log-line--fatal .message-bell__log-text {
+  color: var(--ice-color-danger);
+}
+
+.message-bell__log-line--warn .message-bell__log-text {
+  color: var(--ice-color-warning);
+}
+
+.message-bell__log-loading {
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+}
+
+.message-bell__log-empty {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  opacity: 0.8;
+  text-align: center;
+  padding: var(--ice-spacing-sm) 0;
+}
+
+.message-bell__panel-loading {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+}
+
+.message-bell__panel-empty {
+  padding: var(--ice-spacing-xl) var(--ice-spacing-md);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.message-bell__panel-footer {
+  display: grid;
+  place-items: center;
+  padding: var(--ice-spacing-sm);
+  border-top: 1px solid var(--color-border-base);
+}
+
+.message-bell__panel-end {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+// —— 移动端适配（≤768，断点对齐 MainLayout / LandingHeader，2026-09-29）——
+@media (max-width: 768px) {
+  // 触控目标放大：34 → 40px（MainLayout 顶栏高 56 内安全；移动端无 hover，补 :active 按压态）
+  .message-bell__trigger {
+    width: 40px;
+    height: 40px;
+
+    &:active {
+      color: var(--ice-color-primary);
+      background: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+    }
+  }
+
+  .message-bell__icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  // 面板小屏收边距：改为视口级定位（两处宿主顶栏都带 backdrop-filter，fixed 会退化
+  // 相对顶栏定位——top 64 = 顶栏 56 + 8 间距，恰好承接桌面版 calc(100% + 8px) 语义；
+  // 原绝对定位右锚在移动端铃铛靠左时会向左溢出屏幕 237px，2026-09-29 实测）
+  .message-bell__panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  // 窄屏 header 允许换行：标题一行、操作按钮落到第二行，避免挤压
+  .message-bell__panel-header {
+    flex-wrap: wrap;
+    row-gap: var(--ice-spacing-xs);
+  }
+
+  // 操作按钮加大触控区（原 padding 2px 6px 手机上难点中）
+  .message-bell__action {
+    padding: 6px 10px;
+    font-size: 14px;
+
+    &:active:not(:disabled) {
+      background: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+    }
+  }
+
+  // 列表限高跟手动态视口（dvh 兜底 vh；防横屏/小窗下面板超出屏幕）
+  .message-bell__panel-list {
+    max-height: min(420px, calc(100vh - 260px));
+    max-height: min(420px, calc(100dvh - 260px));
+  }
+
+  // 消息项竖向触控舒适度 + 按压反馈
+  .message-bell__item {
+    padding: var(--ice-spacing-md) var(--ice-spacing-md);
+
+    &:active {
+      background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+    }
+  }
+}
+
+// —— 明细行结构化元素（0930 用户反馈优化：裸 id/jobId → 标题 + 步骤徽章 + 结果 chips）——
+.message-bell__log-step {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  color: var(--ice-color-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.message-bell__log-step--finish {
+  color: var(--ice-color-success);
+  background: color-mix(in srgb, var(--ice-color-success) 10%, transparent);
+}
+
+.message-bell__log-no {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.message-bell__log-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-base);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 元信息行：chips 横排可换行，但单个 chip 内部禁止断行（修复「已建树」被拆行的错乱）
+.message-bell__log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.message-bell__log-chip {
+  padding: 0 6px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--color-text-base) 6%, transparent);
+  border-radius: 6px;
+}
+
+.message-bell__log-chip--ok {
+  color: var(--ice-color-success);
+  background: color-mix(in srgb, var(--ice-color-success) 10%, transparent);
+}
+
+.message-bell__log-extra {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+// 工作流运行步骤状态色（2026-10-22 行内样式收敛）
+.message-bell__log-text--error {
+  color: var(--ice-color-error, #e5484d);
+}
+
+.message-bell__log-text--skipped {
+  color: var(--ice-color-text-tertiary, var(--ice-color-neutral-6, #909090));
+}

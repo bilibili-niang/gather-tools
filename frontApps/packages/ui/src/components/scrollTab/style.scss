@@ -1,0 +1,32 @@
+.ice-scroll-tab {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border-base);
+  border-radius: 12px;
+  background: var(--ice-color-bg-300);
+  box-shadow: var(--ui-shadow-soft);
+  &.ice-scroll-tab--vertical {
+    height: 100%;
+    .ice-scroll-tab__scroll {
+      height: 100%;
+      overflow: hidden auto;
+    }
+    .ice-scroll-tab__content {
+      flex-direction: column;
+    }
+  }
+}
+
+.ice-scroll-tab__scroll {
+  scroll-behavior: smooth;
+  overflow: auto hidden;
+}
+
+.ice-scroll-tab__content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+.ice-scroll-tab__item {
+  flex-shrink: 0;
+}

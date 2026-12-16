@@ -1,0 +1,87 @@
+/* 角色权限分配弹窗（P2-1）——rootClassName: ice-perm-modal */
+/* 变量来源：skills/css-variable-reference（ice/color/radius/text/font 全局令牌） */
+
+.ice-perm-modal {
+  .ice-perm-modal-body {
+    /* Tabs 内容区与树的呼吸空间 */
+    padding-bottom: calc(var(--spacing) * 2);
+
+    .ice-perm-modal-tip {
+      margin-top: calc(var(--spacing) * 3);
+      color: var(--color-text-secondary);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+    }
+  }
+
+  /* 叶子标题行（tree title 内的 div.perm-leaf） */
+  .perm-leaf {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+
+    .perm-leaf-name {
+      color: var(--color-text-base);
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+
+    .perm-leaf-code {
+      color: var(--color-text-tertiary);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .perm-leaf-remark {
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  /* 树：让长码行不把弹窗撑宽 */
+  .ice-perm-tree {
+    max-height: 56vh;
+    overflow: auto;
+  }
+
+  /* 主题联动：压过 antd 默认蓝（checkbox / tab 指示条），跟随 --ice-color-primary */
+  .ice-checkbox-checked {
+    .ice-checkbox-inner {
+      background-color: var(--ice-color-primary);
+      border-color: var(--ice-color-primary);
+    }
+  }
+
+  .ice-tabs {
+    .ice-tabs-ink-bar {
+      background-color: var(--ice-color-primary);
+    }
+
+    .ice-tabs-tab {
+      color: var(--color-text-secondary);
+
+      .ice-tabs-tab-btn {
+        color: inherit;
+      }
+    }
+
+    .ice-tabs-tab-active {
+      .ice-tabs-tab-btn {
+        color: var(--ice-color-primary);
+      }
+    }
+  }
+
+  /* 树节点 hover 底色（antd 默认浅色在暗色下偏亮，统一走令牌） */
+  .ice-tree-treenode:hover {
+    background-color: var(--ui-bg-hover);
+  }
+}

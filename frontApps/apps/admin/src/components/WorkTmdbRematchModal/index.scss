@@ -1,0 +1,315 @@
+// 作品卡右键「重新匹配 TMDB」弹窗（2026-07 交互重构；2026-12-09 布局改版）
+// 所有颜色/间距/圆角/字号走主题变量，禁止硬编码；类名写全，禁 &__ 缩写。
+// 2026-12-09：去组件层高度限制与内滚——滚动只发生在 .ice-modal-body（弹窗唯一滚动区），
+// footer 用 sticky 粘底常驻；结果区内滚由 RematchResultGrid 网格 + 渐进披露替代。
+.work-rematch {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  width: 100%;
+}
+
+.work-rematch__head {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 9);
+  padding-bottom: calc(var(--spacing) * 2);
+  border-bottom: 1px solid var(--color-border-split);
+}
+
+.work-rematch__work-title {
+  color: var(--color-text-base);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-lg--line-height);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-rematch__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.work-rematch__step {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.work-rematch__step-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  color: var(--color-text-base);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.work-rematch__step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  border-radius: 50%;
+  background: var(--ice-color-primary);
+  color: var(--ice-color-primary-text);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.work-rematch__search {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+
+  .ice-input-affix-wrapper,
+  .ice-input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.work-rematch__ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.work-rematch__ai-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-rematch__evidence {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) / 2);
+  padding: calc(var(--spacing) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--ice-color-bg-200);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+.work-rematch__paths {
+  word-break: break-all;
+}
+
+.work-rematch__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__source-tag {
+  cursor: pointer;
+  transition: background-color var(--interaction-transition-fast)
+    var(--interaction-easing);
+}
+
+.work-rematch__source-tag:hover {
+  background: var(--ice-color-primary-01);
+}
+
+// 无结果的来源仍可点（切过去看空态/错误），但视觉上退到次要层级
+.work-rematch__source-tag--empty {
+  color: var(--color-text-tertiary);
+}
+
+// 激活态用双类抬高特异性，压过 Tag 的 liquid-glass 中性背景；
+// 仍全部走主题变量，深浅主题自适应。
+.ice-tag.work-rematch__source-tag--active,
+.ice-tag.work-rematch__source-tag--active:hover {
+  color: var(--ice-color-primary);
+  background-color: var(--ice-color-primary-01);
+  border-color: var(--ice-color-primary);
+}
+
+.work-rematch__presets {
+  // 三个预设一行排列（auto-fit 窄屏自动换行），不再纵向堆叠
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(calc(var(--spacing) * 62), 1fr)
+  );
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__preset {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing));
+  padding: calc(var(--spacing) * 1.5);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  margin-inline-end: 0;
+  color: var(--color-text-base);
+  transition:
+    border-color var(--interaction-transition-fast) var(--interaction-easing),
+    background-color var(--interaction-transition-fast)
+      var(--interaction-easing);
+}
+
+.work-rematch__preset:hover {
+  border-color: var(--ice-color-primary);
+  background: var(--ice-color-primary-01);
+}
+
+.work-rematch__preset-title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.work-rematch__preset-hint {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+.work-rematch__custom {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+}
+
+.work-rematch__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__group-title {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.work-rematch__fields {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(calc(var(--spacing) * 38), 1fr)
+  );
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__field {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  margin-inline-end: 0;
+}
+
+.work-rematch__advanced {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+  width: 100%;
+  padding: calc(var(--spacing) * 2);
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--ice-color-danger, var(--ice-color-primary)) 32%,
+      transparent
+    );
+  border-radius: var(--radius-md);
+  background: color-mix(
+    in srgb,
+    var(--ice-color-danger, var(--ice-color-primary)) 4%,
+    var(--ice-color-bg-200)
+  );
+}
+
+.work-rematch__advanced-hint {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+.work-rematch__scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.work-rematch__scope-list {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 2);
+}
+
+.work-rematch__footer {
+  // 粘在弹窗唯一滚动区（.ice-modal-body）底部：结果再多，操作按钮也常驻可见
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  padding-top: calc(var(--spacing) * 2);
+  border-top: 1px solid var(--color-border-split);
+  background: var(--ui-popup-bg);
+}
+
+.work-rematch__hint {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.work-rematch__actions {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+  margin-inline-start: auto;
+}
+
+@media (max-width: 540px) {
+  .work-rematch__search {
+    flex-wrap: wrap;
+  }
+
+  .work-rematch__preset-hint {
+    font-size: var(--text-xs);
+  }
+
+  .work-rematch__footer {
+    align-items: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-rematch__source-tag,
+  .work-rematch__preset {
+    transition: none;
+  }
+}

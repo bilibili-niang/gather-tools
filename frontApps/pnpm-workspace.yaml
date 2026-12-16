@@ -1,0 +1,21 @@
+packages:
+  - packages/*
+  - apps/*
+  - docs
+
+# pnpm 10 起这些配置从 package.json 的 pnpm.* 迁到本文件才生效
+# 迁移自原 package.json（2026-11-18），内容逐字等价
+overrides:
+  vue-router: 4.6.4
+  vue: 3.5.39
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - '@swc/core'
+  - '@parcel/watcher'
+  - core-js
+  - vue-demi
+  - sass-embedded
+
+ignoredBuiltDependencies: []

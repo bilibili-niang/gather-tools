@@ -1,0 +1,328 @@
+.resume-right {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  background: var(--ice-color-bg-100);
+  border-left: 1px solid var(--color-border-base);
+
+  /* SchemaForm 尺寸覆写 (2026-11-17): jsf_form 默认 width:332px + height:100% 是按装修
+   编辑器固定宽栏定的——简历右栏是 20% 弹性列, 332px 既会被宽面板吊在中间、又会在窄面板
+   裁掉后缀, height:100% 还会把表单撑满整列留出大块空区。改为撑满列宽、高度贴内容;
+   overflow:visible 收掉表单内层滚动 (overflow:hidden auto), 滚动统一交给 .resume-right,
+   杜绝内层再出第二条滚动条 */
+  .jsf_form,
+  .jsf_form-content {
+    width: 100%;
+    height: auto;
+  }
+
+  .jsf_form {
+    overflow: visible;
+  }
+
+  .panel-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 1);
+    text-align: center;
+    padding: calc(var(--spacing) * 3);
+    .panel-empty-title {
+      color: var(--color-text-base);
+      font-weight: 600;
+    }
+    .panel-empty-hint {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--color-text-base);
+    .field-group { display: flex; flex-direction: column; gap: 8px; }
+    .field-section { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 8px; 
+      padding: 12px;
+      background: var(--ice-color-bg-150);
+      border-radius: 8px;
+      border: 1px solid var(--color-border-base);
+    }
+    .field-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-base);
+      margin-bottom: 4px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border-base);
+    }
+    /* 带操作按钮的标题行 (2026-11-12 扩展② AI 润色): 标题左按钮右, 底线对齐 */
+    .field-section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border-base);
+
+      .field-section-title {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .ai-polish-btn {
+        flex-shrink: 0;
+        padding: 2px 10px;
+        font-size: 12px;
+        color: var(--ice-color-primary-600);
+        background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background: color-mix(in srgb, var(--ice-color-primary) 16%, transparent);
+          border-color: var(--ice-color-primary);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+    }
+    .field-block { display: flex; flex-direction: column; gap: 6px; }
+    /* 模板选择卡片 (2026-11-12 扩展③): 3 列缩略卡, 选中描边 */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+
+      .template-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 6px;
+        border: 1px solid var(--color-border-base);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: var(--ice-color-bg-100);
+
+        &:hover {
+          border-color: var(--ice-color-primary-300);
+        }
+
+        &.active {
+          border-color: var(--ice-color-primary);
+          background: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+
+          .template-name {
+            color: var(--ice-color-primary-600);
+            font-weight: 600;
+          }
+        }
+
+        .template-thumb {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          width: 100%;
+          height: 44px;
+          padding: 6px 8px;
+          border-radius: 4px;
+          background: #fff;
+          border: 1px solid var(--color-border-base);
+          box-sizing: border-box;
+
+          .thumb-line {
+            display: block;
+            height: 3px;
+            border-radius: 2px;
+            background: #d8d8de;
+
+            &.thumb-title {
+              width: 55%;
+              height: 5px;
+              background: #9a9aa5;
+            }
+          }
+
+          /* classic 缩略: 衬线感 = 标题加深 + 底部双线 */
+          &--classic .thumb-title {
+            background: #333;
+          }
+
+          &--classic .thumb-line:last-child {
+            border-bottom: 1px solid #333;
+          }
+
+          /* minimal 缩略: 无线 = 更浅更细的线 */
+          &--minimal .thumb-line {
+            background: #e4e4ea;
+          }
+
+          &--minimal .thumb-title {
+            background: #b8b8c2;
+          }
+        }
+
+        .template-name {
+          font-size: 12px;
+          color: var(--color-text-secondary);
+        }
+      }
+    }
+    /* 双列行内的自适应字段 (原行内 flex:1, 2026-11-12 行内样式治理) */
+    .field-block-grow { flex: 1; min-width: 0; }
+    /* 开关控件固定宽度 (原行内 width:48px) */
+    .field-switch { width: 48px; }
+    .field-label { font-size: 12px; color: var(--color-text-secondary); }
+
+    /* 日期字段 (2026-11-17 编写打磨①): 日历选择 + 「至今」勾选同行 */
+    .date-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .date-field__picker { flex: 1; min-width: 0; }
+
+      .date-field__present {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        user-select: none;
+
+        input { accent-color: var(--ice-color-primary); cursor: pointer; }
+      }
+    }
+
+    /* Markdown 样式配置 - 响应式网格布局 */
+    .markdown-style-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 8px;
+      
+      /* 小屏幕时每行1个 */
+      @media (max-width: 300px) {
+        grid-template-columns: 1fr;
+      }
+      
+      /* 中等屏幕时每行2个 */
+      @media (min-width: 301px) and (max-width: 400px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      /* 大屏幕时每行3个或更多 */
+      @media (min-width: 401px) {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+      
+      .field-block {
+        min-width: 0;
+      }
+    }
+    .panel-actions { display: flex; gap: 8px; }
+    
+    /* 布局切换按钮 */
+    .layout-toggle {
+      display: flex;
+      gap: 8px;
+
+      .layout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border-base);
+        background: var(--ice-color-bg-100);
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: var(--ice-color-primary-400);
+          color: var(--ice-color-primary-600);
+        }
+
+        &.active {
+          border-color: var(--ice-color-primary-500);
+          background: var(--ice-color-primary-100);
+          color: var(--ice-color-primary-600);
+        }
+      }
+    }
+
+    /* 渲染模式切换 */
+    .render-mode-toggle {
+      display: flex;
+      gap: 8px;
+
+      .mode-btn {
+        flex: 1;
+        padding: 8px 16px;
+        border: 1px solid var(--color-border-base);
+        border-radius: 6px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 13px;
+        background: var(--ice-color-bg-100);
+        color: var(--color-text-secondary);
+
+        &:hover {
+          border-color: var(--ice-color-primary-400);
+          color: var(--ice-color-primary-600);
+        }
+
+        &.active {
+          background: var(--ice-color-primary-500);
+          border-color: var(--ice-color-primary-500);
+          color: white;
+        }
+      }
+    }
+
+    .mode-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      background: var(--ice-color-primary-100);
+      color: var(--ice-color-primary-600);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .markdown-hint {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--ice-color-bg-150);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+  }
+}

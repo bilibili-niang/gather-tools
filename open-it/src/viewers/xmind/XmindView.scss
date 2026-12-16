@@ -1,0 +1,42 @@
+// XMind 查看器样式（TSX 全局类名，xmind- 前缀收口）
+.xmind-view {
+  height: 100%;
+  overflow: auto;
+  padding: var(--oi-space-4, 16px);
+}
+
+.xmind-head {
+  margin-bottom: var(--oi-space-3, 12px);
+}
+
+.xmind-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--oi-accent);
+}
+
+.xmind-hint,
+.xmind-error {
+  color: var(--oi-fg-muted, #888);
+  font-size: 13px;
+}
+
+.xmind-error {
+  color: #e5484d;
+}
+
+.xmind-node {
+  padding: 4px 12px;
+  border-left: 2px solid var(--oi-border);
+  color: var(--oi-text);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.root {
+    border-left-color: var(--oi-accent);
+    font-weight: 600;
+    font-size: 14px;
+  }
+}

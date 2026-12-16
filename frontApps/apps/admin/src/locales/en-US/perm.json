@@ -1,0 +1,68 @@
+{
+  "perm": {
+    "common": { "all": "All", "yes": "Yes", "no": "No" },
+    "crud": { "createOk": "Created", "editOk": "Saved", "toggleOk": "Status updated" },
+    "field": {
+      "userName": "Username", "userNamePh": "Enter username (2-10 chars)", "userNamePh2": "Enter username",
+      "phone": "Phone", "phonePh": "Enter 11-digit phone number",
+      "email": "Email", "emailPh": "Enter email (optional)",
+      "roleId": "Role ID", "roleIdPh": "Default 1 (regular user)",
+      "role": "Roles", "rolePh": "Select roles (multiple; none = no role)",
+      "password": "Initial password", "passwordPh": "Enter initial password",
+      "account": "Account", "accountPh": "Enter account",
+      "accountPassword": "Password", "accountPasswordPh": "Enter password",
+      "type": "Type", "status": "Status", "createdAt": "Created at", "actions": "Actions",
+      "code": "Permission code", "codePh": "e.g. user:create", "codeFormatPh": "e.g. user:create (domain:action, lowercase)",
+      "module": "Module", "modulePh": "e.g. user",
+      "displayName": "Display name", "displayNamePh": "e.g. Create user", "displayNamePhCreate": "Enter display name, e.g. Admin",
+      "source": "Source", "remark": "Remark", "remarkPh": "Optional (api type: METHOD /path)",
+      "roleName": "Role name", "roleNamePh": "Enter role name, e.g. admin",
+      "description": "Description", "descriptionPh": "Enter role description",
+      "isDefault": "Default role"
+    },
+    "type": {
+      "page": "Page", "section": "Section", "sectionLong": "Section", "button": "Button", "api": "API",
+      "pageOpt": "Page", "sectionOpt": "Section", "buttonOpt": "Button", "apiOpt": "API",
+      "group": "Group"
+    },
+    "status": { "on": "Enabled", "off": "Disabled", "enable": "Enable", "disable": "Disable" },
+    "action": { "edit": "Edit", "delete": "Delete", "save": "Save" },
+    "account": {
+      "crudTitle": "Account",
+      "roleDisabled": " (disabled)",
+      "roleSaveFailedBase": "Failed to save roles",
+      "roleSaveFailedFull": "Failed to save roles (profile saved)",
+      "roleSavedSuffix": " (profile saved)",
+      "resetTitle": "Reset password of \"{name}\"",
+      "resetContent": "Reset this account's password to the initial password \"{password}\"? The old password will expire immediately.",
+      "resetOk": "Confirm reset", "newPasswordPh": "Enter new password",
+      "resetSuccess": "Password reset", "resetFail": "Failed to reset password",
+      "unbindTitle": "Unbind GitHub",
+      "unbindContent": "After unbinding, \"{name}\" can only sign in with username/password. If the account was created via GitHub (gh_ prefix), make sure its password works first.",
+      "unbindOk": "Confirm unbind", "unbindSuccess": "Unbound", "unbindFail": "Failed to unbind",
+      "add": "Add Account", "admin": "Admin", "normal": "Regular",
+      "channel": "Sign-in method", "passwordLogin": "Password",
+      "resetPwd": "Reset password", "unbind": "Unbind"
+    },
+    "list": {
+      "manualAdd": "Add manually", "syncManifest": "Sync manifest",
+      "manual": "Manual", "auto": "Auto",
+      "fillRequired": "Fill in permission code and display name",
+      "manualAddTitle": "Add Permission", "add": "Add"
+    },
+    "role": {
+      "add": "Add Role", "crudTitle": "Role", "editTitle": "Edit Role",
+      "assign": "Permissions", "assignTitle": "Permissions · {name}",
+      "funcTab": "Function ({n})", "apiTab": "API ({n})",
+      "groupCount": "{label} ({n})",
+      "tip": "Only leaf permission points are saved; checking buttons/sections auto-grants same-module page permissions (prevents dangling grants).",
+      "apiBound": "API bound"
+    },
+    "basic": {
+      "crudTitle": "Accounts",
+      "disableConfirm": "Confirm disable", "disableContent": "Disable account \"{name}\"?",
+      "disableOk": "Disabled", "disableFail": "Failed to disable",
+      "enableOk": "Enabled", "enableFail": "Failed to enable"
+    }
+  }
+}

@@ -1,0 +1,395 @@
+/**
+ * DebugPanel 样式（2026-10-23 规范整改：全量变量化，明暗主题跟随）
+ * 语义映射：品牌渐变 → --ice-color-primary 系；错误/成功/警告 → 语义色；
+ * 面板底/文字/描边 → --ui-* 与 --color-text-*；日志查看器保留终端固定深底（#1e1e1e 豁免同 #000 原则）。
+ */
+.debug-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  padding: 10px;
+  margin: -10px;
+}
+
+.debug-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ice-color-primary) 0%, color-mix(in srgb, var(--ice-color-primary) 65%, #000) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--ice-color-primary) 40%, transparent);
+  transition: all 0.3s ease;
+  position: relative;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--ice-color-primary) 50%, transparent);
+  }
+
+  &.has-error {
+    background: linear-gradient(135deg, var(--ice-color-danger) 0%, color-mix(in srgb, var(--ice-color-danger) 65%, #000) 100%);
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--ice-color-danger) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 4px 25px color-mix(in srgb, var(--ice-color-danger) 70%, transparent);
+  }
+}
+
+.debug-icon {
+  font-size: 24px;
+}
+
+.debug-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ice-color-danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.debug-menu {
+  position: absolute;
+  bottom: 58px;
+  right: 10px;
+  width: 200px;
+  background: var(--ui-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px color-mix(in srgb, #000 15%, transparent);
+  overflow: hidden;
+  animation: slideUp 0.2s ease;
+
+  // 添加连接区域，防止鼠标移动时失去hover
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: transparent;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.debug-menu-header {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--ice-color-primary) 0%, color-mix(in srgb, var(--ice-color-primary) 65%, #000) 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.debug-stats {
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.stat-error {
+  background: color-mix(in srgb, var(--ice-color-danger) 90%, transparent);
+  padding: 2px 6px;
+  border-radius: var(--radius-lg);
+}
+
+.debug-menu-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-size: 14px;
+  color: var(--color-text-base);
+
+  &:hover {
+    background: var(--ui-bg-hover);
+  }
+
+  &.debug-menu-item-danger {
+    color: var(--ice-color-danger);
+
+    &:hover {
+      background: color-mix(in srgb, var(--ice-color-danger) 8%, var(--ui-bg));
+    }
+  }
+}
+
+.menu-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.menu-count {
+  margin-left: auto;
+  background: var(--ui-bg-lighten-4);
+  padding: 2px 8px;
+  border-radius: var(--radius-lg);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.menu-success {
+  margin-left: auto;
+  color: var(--ice-color-success);
+  font-weight: bold;
+}
+
+.debug-menu-divider {
+  height: 1px;
+  background: var(--ui-border-color);
+  margin: 4px 0;
+}
+
+// Log Viewer
+.log-viewer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, #000 50%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.log-viewer {
+  width: 90%;
+  max-width: 900px;
+  height: 80%;
+  max-height: 700px;
+  background: var(--ui-bg);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 50px color-mix(in srgb, #000 25%, transparent);
+}
+
+.log-viewer-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--ice-color-primary) 0%, color-mix(in srgb, var(--ice-color-primary) 65%, #000) 100%);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.log-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.log-count {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.viewer-btn {
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, #fff 30%, transparent);
+  background: color-mix(in srgb, #fff 15%, transparent);
+  color: #fff;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: color-mix(in srgb, #fff 25%, transparent);
+  }
+
+  &.viewer-btn-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+}
+
+.log-viewer-filters {
+  padding: 12px 20px;
+  background: var(--ui-bg-lighten-2);
+  border-bottom: 1px solid var(--ui-border-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.filter-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-lg);
+  font-size: 11px;
+  font-weight: 600;
+
+  &.filter-log {
+    background: color-mix(in srgb, var(--ice-color-primary) 12%, var(--ui-bg));
+    color: var(--ice-color-primary);
+  }
+
+  &.filter-info {
+    background: color-mix(in srgb, var(--ice-color-success) 12%, var(--ui-bg));
+    color: var(--ice-color-success);
+  }
+
+  &.filter-warn {
+    background: color-mix(in srgb, var(--ice-color-warning) 15%, var(--ui-bg));
+    color: color-mix(in srgb, var(--ice-color-warning) 70%, #000);
+  }
+
+  &.filter-error {
+    background: color-mix(in srgb, var(--ice-color-danger) 12%, var(--ui-bg));
+    color: var(--ice-color-danger);
+  }
+
+  &.filter-debug {
+    background: var(--ui-bg-lighten-4);
+    color: var(--color-text-secondary);
+  }
+}
+
+// 日志内容区：终端语义固定深底（豁免同 #000 原则，不随主题翻转）
+.log-viewer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #1e1e1e;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.log-empty {
+  color: var(--color-text-tertiary);
+  text-align: center;
+  padding: 40px;
+  font-size: 14px;
+}
+
+.log-item {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-all;
+
+  &:hover {
+    background: color-mix(in srgb, #fff 5%, transparent);
+  }
+}
+
+.log-time {
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.log-type {
+  padding: 2px 6px;
+  border-radius: var(--radius-md);
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+
+  &.log-type-log {
+    background: var(--ice-color-primary);
+    color: #fff;
+  }
+
+  &.log-type-info {
+    background: var(--ice-color-success);
+    color: #fff;
+  }
+
+  &.log-type-warn {
+    background: var(--ice-color-warning);
+    color: #fff;
+  }
+
+  &.log-type-error {
+    background: var(--ice-color-danger);
+    color: #fff;
+  }
+
+  &.log-type-debug {
+    background: var(--color-text-tertiary);
+    color: #fff;
+  }
+}
+
+.log-message {
+  color: #e0e0e0;
+  flex: 1;
+}
+
+// Scrollbar styles
+.log-viewer-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.log-viewer-content::-webkit-scrollbar-track {
+  background: color-mix(in srgb, #fff 15%, #000);
+}
+
+.log-viewer-content::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, #fff 33%, #000);
+  border-radius: var(--radius-md);
+
+  &:hover {
+    background: color-mix(in srgb, #fff 40%, #000);
+  }
+}

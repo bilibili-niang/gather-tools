@@ -1,0 +1,1 @@
+export { BlogArticleController } from './BlogArticleController'

@@ -1,0 +1,95 @@
+/**
+ * 真人活跃看板样式（.docs/12-03/真人活跃看板方案.md）
+ * 变量体系：--ice-color-* / --color-text-* / --color-border-*（theme.scss 真源），禁止硬编码色值。
+ */
+.active-user-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-md);
+}
+
+.active-user-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+}
+
+.active-user-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ice-spacing-md);
+}
+
+.active-user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--ice-spacing-md);
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+.active-user-card-label {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.active-user-card-value {
+  color: var(--color-text-base);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.active-user-card-hint {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.active-user-chart-panel {
+  padding: var(--ice-spacing-md);
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+// echarts init 需要确定高度，不给会 0 高不渲染（market/gold/index.scss 同款坑位）
+.active-user-chart {
+  width: 100%;
+  height: 320px;
+}
+
+.active-user-nodata {
+  padding: var(--ice-spacing-sm, 8px) var(--ice-spacing-md);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+.active-user-note {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.active-user-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  color: var(--color-text-secondary);
+  background: var(--ice-color-bg-300);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+@media (max-width: 900px) {
+  .active-user-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,104 @@
+// 订阅设置页（需求 §6）
+.ice-market-settings {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+}
+
+.ice-market-settings__section {
+  padding: var(--ice-spacing-md);
+  border: 1px solid var(--color-border-split);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-bg-200);
+}
+
+.ice-market-settings__title {
+  margin-bottom: var(--ice-spacing-md);
+  font-weight: 600;
+  color: var(--color-text-base);
+}
+
+.ice-market-settings__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  margin-bottom: var(--ice-spacing-sm);
+  flex-wrap: wrap;
+}
+
+.ice-market-settings__label {
+  flex: 0 0 96px;
+  color: var(--color-text-secondary);
+  text-align: right;
+
+  @media (max-width: 768px) {
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+.ice-market-settings__hint {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.ice-market-settings__mail {
+  flex: 1 1 320px;
+}
+
+.ice-market-settings__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm) var(--ice-spacing-lg);
+  margin-bottom: var(--ice-spacing-md);
+}
+
+.ice-market-settings__source {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+}
+
+.ice-market-settings__source-name {
+  color: var(--color-text-base);
+}
+
+.ice-market-settings__primary {
+  width: 200px;
+}
+
+.ice-market-settings__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// LLM 用量卡片（T2-12）：当日调用数/token/估算费用一行展示
+.ice-market-settings__usage-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+
+  b {
+    color: var(--color-text-base);
+    font-weight: 600;
+  }
+}
+
+// LLM 用量卡片（T2-12）：当日调用数/token/估算费用一行展示
+.ice-market-settings__usage-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+
+  b {
+    color: var(--color-text-base);
+    font-weight: 600;
+  }
+}

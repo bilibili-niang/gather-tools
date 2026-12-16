@@ -1,0 +1,156 @@
+.resume-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ice-color-bg-200);
+  height: 100%;
+  min-height: 0;
+  /* 底部仅留少量空间：sticky 缩放条不可进入容器 padding 区，间隙 = padding-bottom + bottom */
+  padding: calc(var(--spacing) * 6) 0 calc(var(--spacing) * 3);
+  /* 仅中间栏滚动：横向窄屏/放大时画布超出部分裁切，纵向走本栏滚动条 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-left: 1px solid var(--color-border-base);
+  border-right: 1px solid var(--color-border-base);
+}
+
+.a4-canvas-wrapper {
+  position: relative;
+  width: 794px;
+  flex-shrink: 0;
+  margin: 0 auto;
+  /* 画布缩放: 由 center 组件 watch 写入 --resume-zoom (2026-11-12 行内样式治理) */
+  zoom: var(--resume-zoom, 1);
+}
+
+/* 画布缩放条：sticky 悬浮在舞台右下角，随内容滚动常驻可见 */
+.canvas-zoom-slider {
+  position: sticky;
+  bottom: calc(var(--spacing) * 1.5);
+  align-self: flex-end;
+  margin-right: calc(var(--spacing) * 5);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+  background: var(--ui-popup-bg);
+  border: 1px solid var(--color-border-base);
+  border-radius: 999px;
+  box-shadow: var(--ui-shadow-soft-hover);
+  user-select: none;
+  -webkit-user-select: none;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    border-color: var(--ice-color-primary-400);
+  }
+
+  .canvas-zoom-slider__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-base);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background: var(--ice-color-bg-300);
+      border-color: var(--ice-color-primary-400);
+      color: var(--ice-color-primary-600);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+  }
+
+  .canvas-zoom-slider__label {
+    min-width: 36px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-base);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .canvas-zoom-slider__input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 4px;
+    background: var(--ice-color-bg-400);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: var(--ice-color-bg-500);
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ui-bg);
+      border: 2px solid var(--ice-color-primary);
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-text-base) 15%, transparent);
+      cursor: grab;
+      transition: all 0.15s ease;
+
+      &:hover {
+        transform: scale(1.15);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+      }
+
+      &:active {
+        cursor: grabbing;
+        transform: scale(1.05);
+      }
+    }
+
+    &::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ui-bg);
+      border: 2px solid var(--ice-color-primary);
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-text-base) 15%, transparent);
+      cursor: grab;
+      transition: all 0.15s ease;
+
+      &:hover {
+        transform: scale(1.15);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+      }
+
+      &:active {
+        cursor: grabbing;
+        transform: scale(1.05);
+      }
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+      background: var(--ice-color-bg-400);
+      border-radius: 999px;
+      border: none;
+    }
+  }
+}
+
+.a4-page { user-select: none; }

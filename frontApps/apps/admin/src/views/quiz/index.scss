@@ -1,0 +1,183 @@
+// AI 个性分析工具页（ai-persona-quiz）专属样式
+// 通用面板/分隔线/错误样式复用 @/components/ToolPageShell/toolPlain.scss；主题卡/答题选项为本页专属布局
+// （勿复用 unit-pane__*：那是单位换算「名称+数值」行，纵向卡片语义不同，2026-10-27 挤压返工教训）
+// 颜色一律走 CSS 变量，暗色模式自动适配（style-writing 规范：禁缩写类名/禁行内样式）
+
+// —— 主题选择卡（pick 阶段：标题在上、描述在下，768 以下 auto-fit 自动降为单列）——
+.quiz-pick__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.quiz-pick__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+    background-color: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+}
+
+.quiz-pick__card-name {
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.quiz-pick__card-desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+// —— 答题选项（整卷模式：每题纵向单列，字母徽标 + 文本左对齐整行可点）——
+.quiz-answer__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-answer__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ui-bg);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+
+  &:hover {
+    border-color: var(--ice-color-primary);
+    background-color: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+}
+
+// 整卷模式下已选中的题
+.quiz-answer__option--active {
+  border-color: var(--ice-color-primary);
+  background-color: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+
+  .quiz-answer__option-key {
+    background-color: var(--ice-color-primary);
+    color: #fff;
+  }
+}
+
+// 整卷容器：题目块间距
+.quiz-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quiz-paper__item {
+  min-width: 0;
+}
+
+.quiz-answer__option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--ice-color-primary) 12%, transparent);
+  color: var(--ice-color-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.ai-quiz-hint {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.ai-quiz-question,
+.quiz-result__question {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.quiz-result__title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ice-color-primary);
+}
+
+.quiz-result__theme {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.quiz-result__dim {
+  margin-bottom: 16px;
+}
+
+.quiz-result__dim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.quiz-result__dim-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.quiz-result__dim-score {
+  color: var(--ice-color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-result__comment {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.quiz-result__summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+// 移动端（断点 768，与站点后台适配口径一致）
+@media (max-width: 768px) {
+  .ai-quiz-question,
+  .quiz-result__question {
+    font-size: 15px;
+  }
+
+  .quiz-result__title {
+    font-size: 20px;
+  }
+}

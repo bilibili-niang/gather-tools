@@ -1,0 +1,379 @@
+// 内容清单（0922 T1.3）——替代「包含作品」works 聚合卡的文件树条目平铺视图
+// 变量纪律：颜色/间距/圆角全部走 --ice-* 与页面级 --share-detail-*；字号统一用固定 token var(--text-*)（settings.scss 已定义）
+
+.share-detail__content-list {
+  position: relative;
+  display: grid;
+  // min-width:0 打断移动端 min-content 逐级上传（长文件名把面板撑到 500px+ 横向溢出，0924 实测）
+  min-width: 0;
+  align-content: start;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-xl);
+  background-color: var(--share-detail-paper, var(--ice-color-bg-300));
+  background-image: var(--share-detail-texture, none);
+  background-blend-mode: soft-light;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.share-detail__content-raw-toggle {
+  padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.share-detail__content-raw-toggle:hover {
+  border-color: var(--share-detail-accent, var(--ice-color-primary));
+  background-color: color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 8%, transparent);
+  color: var(--share-detail-accent, var(--ice-color-primary));
+}
+
+// 小节标题行 / 摘要行 / 原始树滚动区 / 截断与空态——组件自有 DOM 的样式。
+// 此前误放在 views/share/detail/index.scss，作品页没加载 detail 样式导致这些块裸奔
+// （原始树滚动区连 max-height/overflow 都没有，2026-10-08 迁入组件自带）；
+// 页面级 --share-detail-* 变量带兜底值：detail 页宿主有语义别名，work 页宿主没有
+.share-detail__section-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  color: var(--share-detail-ink, var(--color-text-base));
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.share-detail__tree-summary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.share-detail__tree-summary span::after {
+  margin-left: var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  content: "·";
+}
+
+.share-detail__tree-summary span:last-child::after {
+  content: none;
+}
+
+.share-detail__tree-scroll {
+  position: relative;
+  z-index: 1;
+  max-height: min(60vh, calc(var(--spacing) * 120));
+  overflow: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-detail-paper-alt, var(--ice-color-bg-200));
+}
+
+.share-detail__tree-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+// 截断提示属于状态语义，保留 warning
+.share-detail__tree-notice,
+.share-detail__tree-empty {
+  position: relative;
+  z-index: 1;
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border-left: 3px dotted var(--share-detail-warning, var(--ice-color-warning));
+  background: color-mix(in srgb, var(--share-detail-warning, var(--ice-color-warning)) 12%, transparent);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.share-detail__content-nodes,
+.share-detail__content-children {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--ice-spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-detail__content-children {
+  margin-left: var(--ice-spacing-lg);
+  padding-left: var(--ice-spacing-md);
+  border-left: 1px dashed var(--color-border-base);
+}
+
+.share-detail__content-node {
+  display: grid;
+  gap: var(--ice-spacing-xs);
+}
+
+.share-detail__content-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  width: 100%;
+  // overflow 非 visible 使 flex/grid item 的自动最小尺寸归零：
+  // 否则 nowrap 文件名把行撑出父级（390px 视口实测 411px > 239px 父级）
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--share-detail-ink, var(--color-text-base));
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.share-detail__content-row--dir {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.share-detail__content-row--dir:hover {
+  background-color: color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 6%, transparent);
+}
+
+.share-detail__content-chevron {
+  flex: 0 0 auto;
+  width: 1em;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.share-detail__content-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-detail__content-badge {
+  flex: 0 0 auto;
+  padding: 0 var(--ice-spacing-xs);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 14%, transparent);
+  color: var(--share-detail-accent, var(--ice-color-primary));
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.share-detail__content-version {
+  flex: 0 0 auto;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.share-detail__content-meta {
+  flex: 0 0 auto;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+// 在线播放钮：圆形描边 + CSS 三角（与 @pkg/core FileTree 播放钮同款语言）
+.share-detail__content-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: calc(var(--spacing) * 5.5);
+  height: calc(var(--spacing) * 5.5);
+  border: 1px solid var(--color-border-base);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.share-detail__content-play:hover {
+  border-color: var(--share-detail-accent, var(--ice-color-primary));
+  background-color: color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 10%, transparent);
+}
+
+.share-detail__content-play:focus-visible {
+  outline: 2px solid var(--share-detail-accent, var(--ice-color-primary));
+  outline-offset: 1px;
+}
+
+.share-detail__content-play-triangle {
+  display: block;
+  // 三角形视觉重心偏左，+1px 光学居中
+  margin-left: 1px;
+  border-style: solid;
+  border-width: calc(var(--spacing) * 1.25) 0 calc(var(--spacing) * 1.25) calc(var(--spacing) * 2);
+  border-color: transparent transparent transparent var(--color-text-tertiary);
+  transition: border-left-color 0.2s;
+}
+
+.share-detail__content-play:hover .share-detail__content-play-triangle {
+  border-left-color: var(--share-detail-accent, var(--ice-color-primary));
+}
+
+.share-detail__content-work {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  margin-left: var(--ice-spacing-lg);
+  padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+  border-left: 2px solid color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 40%, transparent);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--share-detail-accent, var(--ice-color-primary)) 5%, transparent);
+}
+
+.share-detail__content-work-poster {
+  flex: 0 0 44px;
+  width: 44px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--share-detail-paper-alt, var(--ice-color-bg-200));
+}
+
+.share-detail__content-work-poster--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-base);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.share-detail__content-work-body {
+  display: grid;
+  gap: var(--ice-spacing-xs);
+  min-width: 0;
+}
+
+.share-detail__content-work-title {
+  color: var(--share-detail-ink, var(--color-text-base));
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.share-detail__content-work-meta {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.share-detail__content-work-overview {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+@media (max-width: 768px) {
+  .share-detail__content-list {
+    padding: var(--ice-spacing-lg);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .share-detail__content-node {
+    min-width: 0;
+  }
+
+  .share-detail__content-work {
+    min-width: 0;
+  }
+
+  .share-detail__content-work-overview {
+    max-width: 100%;
+  }
+
+  .share-detail__content-row {
+    flex-wrap: wrap;
+    // 行高压到触控友好（桌面保持 xs 的紧凑密度）
+    padding-top: var(--ice-spacing-sm);
+    padding-bottom: var(--ice-spacing-sm);
+  }
+
+  .share-detail__content-work {
+    margin-left: var(--ice-spacing-sm);
+  }
+
+  // 缩进减半：390px 视口每层 lg+md≈24px 缩进，三层后文件名几乎没有可读宽度
+  .share-detail__content-children {
+    margin-left: var(--ice-spacing-sm);
+    padding-left: var(--ice-spacing-sm);
+  }
+
+  // 文件行名称放开到 2 行：网盘名多为点分长串，单行 ellipsis 常把集数/画质截掉
+  // （目录行名短，保持单行）
+  .share-detail__content-row--file .share-detail__content-name {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  // 播放钮 22px 低于移动端触控下限，放大到 32px
+  .share-detail__content-play {
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
+  }
+
+  // 原始树视图滚动区在移动端降为视口高度 6 成（桌面沿用 min(60vh, 480px)）
+  .share-detail__tree-scroll {
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 540px) {
+  .share-detail__tree-scroll {
+    max-height: 48vh;
+  }
+}
+
+/* 播放历史当前集高亮（2026-10-19）：主色左描边 + 浅主色底，行内追加「正在看」徽章由 ::after 承担 */
+.share-detail__content-row--current {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  box-shadow: inset 3px 0 0 var(--ice-color-primary);
+
+  &::after {
+    content: "正在看";
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 0 var(--ice-spacing-xs);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--ice-color-primary) 14%, transparent);
+    color: var(--ice-color-primary);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  // 有播放钮时徽章排在播放钮左侧（播放钮是行内最后一个元素，用 order 调位）
+  .share-detail__content-play {
+    order: 1;
+  }
+}

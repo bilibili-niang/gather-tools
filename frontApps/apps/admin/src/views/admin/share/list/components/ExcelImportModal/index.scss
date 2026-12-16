@@ -1,0 +1,159 @@
+/**
+ * ExcelImportModal 样式（--ice-color-* / --color-* 实存变量体系，BEM 全称，禁缩写）
+ * 2026-11-03：原自造变量（--ice-color-border/bg-container/text/error 等全仓无定义，
+ * 以 antd 浅色值兜底导致暗色模式白底黑字）已替换为实存变量并删除 fallback。
+ */
+
+.admin-excel-import {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+  min-height: 200px;
+
+  &__input {
+    display: none;
+  }
+
+  &__dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 32px 16px;
+    border: 1px dashed var(--color-border-base);
+    border-radius: 8px;
+    background: var(--ice-color-bg-300);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+
+    &:hover {
+      border-color: var(--ice-color-primary);
+    }
+
+    &--dragging {
+      border-color: var(--ice-color-primary);
+      background: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+    }
+  }
+
+  &__dropzone-title {
+    font-size: 14px;
+    color: var(--color-text-base);
+  }
+
+  &__dropzone-hint {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border-base);
+    border-radius: 6px;
+  }
+
+  &__file-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--color-text-base);
+  }
+
+  &__loading {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  &__error {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ice-color-danger) 8%, transparent);
+    color: var(--ice-color-danger);
+    font-size: 13px;
+  }
+
+  &__report {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-md);
+  }
+
+  &__summary {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  &__count {
+    font-size: 14px;
+    color: var(--color-text-base);
+
+    b {
+      font-size: 20px;
+      color: var(--ice-color-primary);
+    }
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  &__skipped {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  &__warn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ice-color-warning) 10%, transparent);
+    color: var(--ice-color-warning);
+    font-size: 12px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--color-border-split);
+      text-align: left;
+      color: var(--color-text-base);
+    }
+
+    th {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+  }
+
+  &__cell-title {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__status {
+    &--ok {
+      color: var(--ice-color-success);
+    }
+
+    &--off {
+      color: var(--color-text-disabled);
+    }
+  }
+}

@@ -1,0 +1,45 @@
+/* ---- Cascader 级联选择 ---- */
+.st-filter .st-filter-item .st-filter-field {
+  .#{$prefix}-cascader {
+    background: none;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-base);
+
+    .#{$prefix}-cascader-prefix {
+      font-size: 13px;
+      padding-left: calc(var(--spacing) * 0.5);
+      color: var(--color-text-tertiary);
+      margin-right: calc(var(--spacing) * 2);
+    }
+  }
+
+  &.#{$prefix}-cascader-affix-wrapper-focused,
+  &.#{$prefix}-cascader-number-affix-wrapper-focused {
+    border-bottom-color: var(--ice-color-primary) !important;
+  }
+
+  .#{$prefix}-cascader-number {
+    height: 100% !important;
+    margin: 0;
+    border: none !important;
+
+    .#{$prefix}-cascader-number-input {
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 400 !important;
+    }
+
+    .#{$prefix}-cascader-number-prefix {
+      font-size: 13px;
+      padding-left: calc(var(--spacing) * 0.5);
+      color: var(--color-text-tertiary);
+      margin-right: calc(var(--spacing) * 2);
+    }
+
+    .#{$prefix}-cascader-number-handler-wrap {
+      border-radius: inherit;
+      background: inherit;
+    }
+  }
+}

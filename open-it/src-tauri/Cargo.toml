@@ -1,0 +1,37 @@
+[package]
+name = "openit-tauri"
+version = "0.2.0"
+edition = "2021"
+description = "Open It · 任何文件的 3 秒查看器（Tauri 壳）"
+
+[workspace]
+members = ["crates/openit-core"]
+resolver = "2"
+
+[lib]
+name = "openit_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+# specta rc 系列三件套严格对齐：tauri-specta rc.26 与 specta-typescript 0.0.13 均钉死 specta =rc.26
+tauri-specta = { version = "2.0.0-rc.26", features = ["derive", "javascript"] }
+specta-typescript = "0.0.13"
+specta = { version = "=2.0.0-rc.26", features = ["derive"] }
+openit-core = { path = "crates/openit-core" }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+
+[target."cfg(windows)".dependencies]
+webview2-com = "0.39.1"
+windows-core = "0.62.2"

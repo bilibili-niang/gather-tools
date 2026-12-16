@@ -1,0 +1,25 @@
+// share 管理四页共用的多选批量操作条（BatchSelection 组件）
+.admin-share-batch-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  padding: 2px var(--ice-spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--ice-color-primary-01);
+  // 移动端批量条总宽超屏，不换行会被 st-body overflow:hidden 裁掉尾部按钮
+  //（资源列表 2026-10-09 移动端审查 P0 实测：390px 视口下右侧按钮不可达）
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    > .ice-btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  &__count {
+    color: var(--ice-color-primary);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}

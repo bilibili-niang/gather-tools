@@ -1,0 +1,103 @@
+// 侵权投诉弹窗（C 端）——沿用详情页板报风的纸面变量
+.share-report-modal {
+  --report-paper: var(--ice-color-bg-300);
+  --report-ink: var(--color-text-base);
+  --report-ink-secondary: var(--color-text-tertiary);
+  --report-danger: var(--ice-color-danger);
+  --report-line: rgba(0, 0, 0, 0.08);
+
+  color: var(--report-ink);
+  padding: 4px 4px 0;
+}
+
+html[theme="dark"] .share-report-modal {
+  --report-line: rgba(255, 255, 255, 0.1);
+}
+
+.share-report__target {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px dashed var(--report-line);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--report-ink-secondary);
+
+  strong {
+    color: var(--report-ink);
+    margin-left: 2px;
+  }
+}
+
+.share-report__field {
+  margin-bottom: 16px;
+}
+
+.share-report__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--report-ink-secondary);
+}
+
+.share-report__required {
+  color: var(--report-danger);
+}
+
+.share-report__count {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--report-ink-secondary);
+
+  &--lacking {
+    color: var(--report-danger);
+  }
+}
+
+.share-report__tip {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--report-ink-secondary);
+}
+
+.share-report__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+// 提交成功确认态
+.share-report__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.share-report__done-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: rgba(28, 143, 133, 0.12);
+  color: var(--ice-color-success, #178f85);
+  font-size: 22px;
+}
+
+.share-report__done-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.share-report__done-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--report-ink-secondary);
+}

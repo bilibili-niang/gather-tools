@@ -1,0 +1,26 @@
+/**
+ * MetaResultList 样式（2026-12-12 样式统一）
+ * 卡片视觉真源迁至 MetaResultCard（detailed 态）；本文件只保留列表编排与三态。
+ * 移除原 max-height:300px 内层滚动——与手动匹配弹窗 body 的滚动链叠加会出双滚动条。
+ */
+
+.meta-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+
+  .ice-btn {
+    align-self: flex-start;
+  }
+}
+
+.meta-result-list__hint {
+  padding: calc(var(--spacing) * 6) 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.meta-result-list__hint--error {
+  color: var(--ice-color-danger);
+}

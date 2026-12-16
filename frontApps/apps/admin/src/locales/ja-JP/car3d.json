@@ -1,0 +1,277 @@
+{
+  "car3d": {
+    "ui": {
+      "brand": "3D カーショーケース",
+      "loading": {
+        "tip": "ドラッグで回転、スクロールでズーム",
+        "modeling": "モデルを読み込み中...",
+        "done": "モデルの読み込みが完了しました",
+        "failed": "モデルの読み込みに失敗しました",
+        "failLog": "モデルの読み込みに失敗しました:",
+        "failTip": "モデルの読み込みに失敗しました：Draco デコーダー（gstatic CDN）またはモデルファイルのダウンロードに失敗したため、暫定的にプレースホルダーを表示しています",
+        "initializing": "初期化中..."
+      },
+      "nav": {
+        "back": "戻る"
+      },
+      "shortcut": {
+        "autoRotate": "自動回転 (R)",
+        "fullscreen": "全画面 (F)"
+      },
+      "car": {
+        "priceFrom": "{price}万元から"
+      },
+      "color": {
+        "title": "ボディカラー",
+        "selected": "現在の選択",
+        "type": {
+          "metallic": "メタリック",
+          "matte": "マット",
+          "pearl": "パール",
+          "carbon": "カーボンファイバー"
+        }
+      },
+      "control": {
+        "tab": {
+          "door": "ドア",
+          "light": "ライト",
+          "engine": "エンジン",
+          "airflow": "エアフロー",
+          "color": "カラー"
+        },
+        "door": {
+          "title": "ドア制御",
+          "state": {
+            "closed": "閉じる",
+            "open": "開く",
+            "opening": "アニメーション中",
+            "closing": "アニメーション中"
+          },
+          "openAll": "すべて開く",
+          "closeAll": "すべて閉じる"
+        },
+        "light": {
+          "title": "ライト制御"
+        },
+        "engine": {
+          "title": "エンジン制御",
+          "status": "ステータス",
+          "state": {
+            "off": "オフ",
+            "starting": "始動中...",
+            "running": "運転中",
+            "stopping": "停止中..."
+          },
+          "rpm": "回転数",
+          "start": "エンジン始動",
+          "stop": "エンジン停止"
+        },
+        "airflow": {
+          "title": "エアフローシミュレーション",
+          "speed": "風速",
+          "density": "パーティクル密度",
+          "densityLow": "低",
+          "densityMedium": "中",
+          "densityHigh": "高"
+        },
+        "color": {
+          "title": "カラーカスタマイズ",
+          "hint": "右側のパネルでカラーを選択してください"
+        }
+      },
+      "environment": {
+        "showroom": "ショールーム",
+        "cityDay": "街（昼）",
+        "cityDusk": "街（夕暮れ）",
+        "night": "夜景",
+        "track": "サーキット",
+        "rain": "雨",
+        "snow": "雪"
+      },
+      "view": {
+        "default": "標準",
+        "driver": "運転席",
+        "engine": "エンジンルーム",
+        "undercarriage": "シャシ",
+        "exploded": "分解図",
+        "driving": "走行"
+      },
+      "spec": {
+        "title": "諸元",
+        "dimensions": "寸法",
+        "lengthWidthHeight": "全長 × 全幅 × 全高",
+        "wheelbase": "ホイールベース",
+        "curbWeight": "車両重量",
+        "performance": "性能",
+        "engine": "パワートレイン",
+        "power": "最高出力",
+        "torque": "最大トルク",
+        "topSpeed": "最高速度",
+        "dragCoefficient": "空気抵抗係数",
+        "battery": "バッテリー",
+        "batteryCapacity": "容量",
+        "range": "航続距離",
+        "chargeTime": "急速充電",
+        "interior": "インテリア",
+        "seats": "シート",
+        "audio": "オーディオ",
+        "screen": "ディスプレイ",
+        "assistant": "スマートアシスタント"
+      },
+      "hotspot": {
+        "category": {
+          "exterior": "エクステリア",
+          "power": "パワー",
+          "safety": "セーフティ",
+          "tech": "スマート技術"
+        }
+      }
+    },
+    "data": {
+      "color": {
+        "carbon-black": "カーボンブラック",
+        "electric-blue": "エレクトリックブルー",
+        "forest-green": "フォレストグリーン",
+        "glacier-white": "グレイシャーホワイト",
+        "midnight-black": "ミッドナイトブラック",
+        "obsidian-black": "オブシディアンブラック",
+        "ocean-blue": "オーシャンブルー",
+        "pearl-white": "パールホワイト",
+        "racing-red": "レーシングレッド",
+        "racing-yellow": "サーキットイエロー",
+        "tech-silver": "テックシルバー",
+        "titanium-gray": "チタニウムグレー",
+        "volcano-red": "ボルケーノレッド"
+      },
+      "door": {
+        "sedan-luxury-2026": {
+          "front-left": "左フロントドア",
+          "front-right": "右フロントドア",
+          "hood": "ボンネット",
+          "rear-left": "左リアドア",
+          "rear-right": "右リアドア",
+          "trunk": "トランク"
+        },
+        "sport-gt-2026": {
+          "front-left": "左ドア",
+          "front-right": "右ドア",
+          "frunk": "フロントトランク"
+        },
+        "suv-premium-2026": {
+          "front-left": "左フロントドア",
+          "front-right": "右フロントドア",
+          "rear-left": "左リアドア",
+          "rear-right": "右リアドア",
+          "trunk": "トランク"
+        }
+      },
+      "feature": {
+        "sedan-luxury-2026": {
+          "0": "L3自動運転",
+          "1": "エアサスペンション",
+          "2": "ソフトクローズドア",
+          "3": "パノラマガラスルーフ",
+          "4": "デジタルヘッドライト"
+        },
+        "sport-gt-2026": {
+          "0": "サーキットモード",
+          "1": "カーボンファイバーボディ",
+          "2": "アクティブリアウィング",
+          "3": "セラミックブレーキ",
+          "4": "軽量ホイール"
+        },
+        "suv-premium-2026": {
+          "0": "オールテレインモード",
+          "1": "エアサスペンション",
+          "2": "ソフトクローズドア",
+          "3": "パノラマガラスルーフ",
+          "4": "オフロードパッケージ"
+        }
+      },
+      "hotspot": {
+        "hs-1": {
+          "description": "Micro-LED技術により100万ピクセルの投影に対応し、路面情報のリアルタイム注記が可能です。",
+          "title": "スマートマトリクスヘッドライト"
+        },
+        "hs-2": {
+          "description": "車速と温度に応じて開閉角度を自動調整し、空力性能を最適化します。",
+          "title": "アクティブエアインテークグリル"
+        },
+        "hs-3": {
+          "description": "近接センサーで自動展開し、抗力係数を0.01Cd低減します。",
+          "title": "フラッシュドアハンドル"
+        },
+        "hs-4": {
+          "description": "ルーフ搭載の128ラインLiDARは300mの探知距離を持ち、センチメートル級の環境認識を実現します。",
+          "title": "LiDAR"
+        },
+        "hs-5": {
+          "description": "高速時に自動展開してダウンフォースを増加させ、ハンドリングの安定性を高めます。",
+          "title": "アクティブディフューザー"
+        },
+        "hs-6": {
+          "description": "路面状況に応じて照射範囲と明るさを自動調整します。",
+          "title": "アダプティブヘッドライト"
+        },
+        "hs-7": {
+          "description": "放熱と空力性能を最適化します。",
+          "title": "アクティブエアインテークグリル"
+        },
+        "hs-8": {
+          "description": "車速に応じて角度を自動調整し、最適なダウンフォースを提供します。",
+          "title": "アクティブリアウィング"
+        }
+      },
+      "light": {
+        "sedan-luxury-2026": {
+          "ambient": "アンビエントライト",
+          "daytime": "デイタイムランニングライト",
+          "headlight": "ヘッドライト",
+          "taillight": "テールライト",
+          "turn-left": "左ウィンカー",
+          "turn-right": "右ウィンカー",
+          "welcome": "ウェルカムライト"
+        },
+        "sport-gt-2026": {
+          "daytime": "デイタイムランニングライト",
+          "headlight": "ヘッドライト",
+          "taillight": "テールライト"
+        },
+        "suv-premium-2026": {
+          "daytime": "デイタイムランニングライト",
+          "fog-light": "フォグライト",
+          "headlight": "ヘッドライト",
+          "taillight": "テールライト"
+        }
+      },
+      "slogan": {
+        "sedan-luxury-2026": "風に乗り、未来を定義する",
+        "sport-gt-2026": "スピードと情熱、一触即発",
+        "suv-premium-2026": "限界なき探求、悠然としたドライブ"
+      },
+      "spec": {
+        "sedan-luxury-2026": {
+          "assistant": "AI音声アシスタント、連続対話に対応",
+          "audio": "23スピーカー Dolby Atmos",
+          "engine": "デュアルモーター四駆",
+          "screen": "17.3インチ4Kセンターディスプレイ + 12.3インチ計器盤",
+          "seats": "ナッパレザー、16方向電動調整、ヒーター/ベンチレーション/マッサージ"
+        },
+        "sport-gt-2026": {
+          "assistant": "サーキットモード専用アシスタント",
+          "audio": "16スピーカー スポーツオーディオ",
+          "engine": "トリプルモーター四駆",
+          "screen": "12.3インチセンターディスプレイ + 8インチ計器盤",
+          "seats": "カーボンファイバーレーシングシート、6点式シートベルト"
+        },
+        "suv-premium-2026": {
+          "assistant": "AI音声アシスタント、複数ターンの対話に対応",
+          "audio": "25スピーカー Burmester",
+          "engine": "デュアルモーター四駆",
+          "screen": "15.6インチセンターディスプレイ + 12.3インチ計器盤 + HUD",
+          "seats": "ナッパレザー、18方向電動調整、ヒーター/ベンチレーション/マッサージ/レッグレスト"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+// 账号设置页面样式
+// 全部使用项目内已有的 CSS 变量，无 fallback 兜底
+// 遵循规则：无行内样式、无硬编码颜色、无缩写、变量名均已核对存在
+// 注意：子元素 BEM 块名是 account-profile（与 DOM 对齐），根容器另有 account-profile-page 限宽
+
+.account-profile-page {
+	max-width: 720px;
+	color: var(--color-text-base);
+}
+
+.account-profile {
+	&__loading {
+		display: flex;
+		justify-content: center;
+		padding: 80px 0;
+	}
+
+	&__tabs {
+		:deep(.ui-liquid-glass-surface) {
+			background: var(--ui-bg);
+		}
+	}
+
+	&__section {
+		padding: 24px 0;
+	}
+
+	// 头像区域
+	&__avatar-row {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 24px;
+	}
+
+	&__avatar-label {
+		font-size: 14px;
+		color: var(--color-text-secondary);
+		min-width: 70px;
+	}
+
+	&__avatar-value {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	&__avatar-img { width: 64px !important; height: 64px !important; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-border-base); display: block; }
+
+	&__avatar-upload {
+		width: 120px;
+
+		.image-uploader {
+			width: 100%;
+			height: 64px;
+
+			&__preview {
+				height: 100%;
+			}
+
+			&__tip {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				height: 100%;
+				font-size: 12px;
+				background: var(--ui-bg-lighten-2);
+				border-radius: 6px;
+				border: 1px dashed var(--color-border-base);
+				cursor: pointer;
+			}
+		}
+	}
+
+	// 表单行
+	&__row {
+		display: flex;
+		align-items: center;
+		margin-bottom: 16px;
+	}
+
+	&__label {
+		font-size: 14px;
+		color: var(--color-text-secondary);
+		min-width: 70px;
+	}
+
+	&__input {
+		width: 320px;
+	}
+
+	&__value--readonly {
+		font-size: 14px;
+		color: var(--color-text-tertiary);
+	}
+
+	// 操作按钮区
+	&__actions {
+		padding-top: 24px;
+		border-top: 1px solid var(--color-border-base);
+	}
+}
+
+.account-profile__bind-sync {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.account-profile__bind-sync-tip {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}

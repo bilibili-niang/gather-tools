@@ -1,0 +1,277 @@
+{
+  "car3d": {
+    "ui": {
+      "brand": "3D Car Showcase",
+      "loading": {
+        "tip": "Drag to rotate, scroll to zoom",
+        "modeling": "Loading model...",
+        "done": "Model loaded",
+        "failed": "Failed to load model",
+        "failLog": "Failed to load model:",
+        "failTip": "Model failed to load: Draco decoder (gstatic CDN) or model file download failed; a placeholder is shown temporarily",
+        "initializing": "Initializing..."
+      },
+      "nav": {
+        "back": "Back"
+      },
+      "shortcut": {
+        "autoRotate": "Auto-rotate (R)",
+        "fullscreen": "Fullscreen (F)"
+      },
+      "car": {
+        "priceFrom": "From ¥{priceK}k"
+      },
+      "color": {
+        "title": "Body Colors",
+        "selected": "Current selection",
+        "type": {
+          "metallic": "Metallic",
+          "matte": "Matte",
+          "pearl": "Pearl",
+          "carbon": "Carbon Fiber"
+        }
+      },
+      "control": {
+        "tab": {
+          "door": "Doors",
+          "light": "Lights",
+          "engine": "Engine",
+          "airflow": "Airflow",
+          "color": "Colors"
+        },
+        "door": {
+          "title": "Door Controls",
+          "state": {
+            "closed": "Closed",
+            "open": "Open",
+            "opening": "Animating",
+            "closing": "Animating"
+          },
+          "openAll": "Open All",
+          "closeAll": "Close All"
+        },
+        "light": {
+          "title": "Light Controls"
+        },
+        "engine": {
+          "title": "Engine Controls",
+          "status": "Status",
+          "state": {
+            "off": "Off",
+            "starting": "Starting...",
+            "running": "Running",
+            "stopping": "Shutting down..."
+          },
+          "rpm": "RPM",
+          "start": "Start Engine",
+          "stop": "Stop Engine"
+        },
+        "airflow": {
+          "title": "Airflow Simulation",
+          "speed": "Wind Speed",
+          "density": "Particle Density",
+          "densityLow": "Low",
+          "densityMedium": "Medium",
+          "densityHigh": "High"
+        },
+        "color": {
+          "title": "Color Customization",
+          "hint": "Select a color in the panel on the right"
+        }
+      },
+      "environment": {
+        "showroom": "Showroom",
+        "cityDay": "City (Day)",
+        "cityDusk": "City (Dusk)",
+        "night": "Night",
+        "track": "Track",
+        "rain": "Rain",
+        "snow": "Snow"
+      },
+      "view": {
+        "default": "Default",
+        "driver": "Driver",
+        "engine": "Engine Bay",
+        "undercarriage": "Undercarriage",
+        "exploded": "Exploded View",
+        "driving": "Driving"
+      },
+      "spec": {
+        "title": "Specifications",
+        "dimensions": "Dimensions",
+        "lengthWidthHeight": "L × W × H",
+        "wheelbase": "Wheelbase",
+        "curbWeight": "Curb Weight",
+        "performance": "Performance",
+        "engine": "Powertrain",
+        "power": "Max Power",
+        "torque": "Max Torque",
+        "topSpeed": "Top Speed",
+        "dragCoefficient": "Drag Coefficient",
+        "battery": "Battery",
+        "batteryCapacity": "Capacity",
+        "range": "Range",
+        "chargeTime": "Fast Charge",
+        "interior": "Interior",
+        "seats": "Seats",
+        "audio": "Audio",
+        "screen": "Display",
+        "assistant": "Smart Assistant"
+      },
+      "hotspot": {
+        "category": {
+          "exterior": "Exterior",
+          "power": "Power",
+          "safety": "Safety",
+          "tech": "Smart Tech"
+        }
+      }
+    },
+    "data": {
+      "color": {
+        "carbon-black": "Carbon Black",
+        "electric-blue": "Electric Blue",
+        "forest-green": "Forest Green",
+        "glacier-white": "Glacier White",
+        "midnight-black": "Midnight Black",
+        "obsidian-black": "Obsidian Black",
+        "ocean-blue": "Ocean Blue",
+        "pearl-white": "Pearl White",
+        "racing-red": "Racing Red",
+        "racing-yellow": "Track Yellow",
+        "tech-silver": "Tech Silver",
+        "titanium-gray": "Titanium Gray",
+        "volcano-red": "Volcano Red"
+      },
+      "door": {
+        "sedan-luxury-2026": {
+          "front-left": "Front left door",
+          "front-right": "Front right door",
+          "hood": "Hood",
+          "rear-left": "Rear left door",
+          "rear-right": "Rear right door",
+          "trunk": "Trunk"
+        },
+        "sport-gt-2026": {
+          "front-left": "Left door",
+          "front-right": "Right door",
+          "frunk": "Frunk"
+        },
+        "suv-premium-2026": {
+          "front-left": "Front left door",
+          "front-right": "Front right door",
+          "rear-left": "Rear left door",
+          "rear-right": "Rear right door",
+          "trunk": "Trunk"
+        }
+      },
+      "feature": {
+        "sedan-luxury-2026": {
+          "0": "L3 autonomous driving",
+          "1": "Air suspension",
+          "2": "Soft-close doors",
+          "3": "Panoramic glass roof",
+          "4": "Digital headlights"
+        },
+        "sport-gt-2026": {
+          "0": "Track mode",
+          "1": "Carbon-fiber body",
+          "2": "Active rear spoiler",
+          "3": "Ceramic brakes",
+          "4": "Lightweight wheels"
+        },
+        "suv-premium-2026": {
+          "0": "All-terrain mode",
+          "1": "Air suspension",
+          "2": "Soft-close doors",
+          "3": "Panoramic glass roof",
+          "4": "Off-road package"
+        }
+      },
+      "hotspot": {
+        "hs-1": {
+          "description": "Micro-LED technology with million-pixel projection for real-time road annotation.",
+          "title": "Smart matrix headlights"
+        },
+        "hs-2": {
+          "description": "Automatically adjusts opening based on speed and temperature for improved aerodynamics.",
+          "title": "Active air intake grille"
+        },
+        "hs-3": {
+          "description": "Proximity-activated deployment reduces drag coefficient by 0.01 Cd.",
+          "title": "Flush door handles"
+        },
+        "hs-4": {
+          "description": "Roof-mounted 128-line LiDAR with 300 m range for centimeter-level environmental sensing.",
+          "title": "LiDAR"
+        },
+        "hs-5": {
+          "description": "Deploys automatically at high speed to increase downforce and improve handling stability.",
+          "title": "Active diffuser"
+        },
+        "hs-6": {
+          "description": "Automatically adjusts beam range and brightness to road conditions.",
+          "title": "Adaptive headlights"
+        },
+        "hs-7": {
+          "description": "Optimizes cooling and aerodynamics.",
+          "title": "Active air intake grille"
+        },
+        "hs-8": {
+          "description": "Adjusts angle automatically with speed to deliver optimal downforce.",
+          "title": "Active rear wing"
+        }
+      },
+      "light": {
+        "sedan-luxury-2026": {
+          "ambient": "Ambient lighting",
+          "daytime": "Daytime running lights",
+          "headlight": "Headlights",
+          "taillight": "Taillights",
+          "turn-left": "Left turn signal",
+          "turn-right": "Right turn signal",
+          "welcome": "Welcome lighting"
+        },
+        "sport-gt-2026": {
+          "daytime": "Daytime running lights",
+          "headlight": "Headlights",
+          "taillight": "Taillights"
+        },
+        "suv-premium-2026": {
+          "daytime": "Daytime running lights",
+          "fog-light": "Fog lights",
+          "headlight": "Headlights",
+          "taillight": "Taillights"
+        }
+      },
+      "slogan": {
+        "sedan-luxury-2026": "Ride the wind, define the future",
+        "sport-gt-2026": "Speed and passion, unleashed at a touch",
+        "suv-premium-2026": "Explore without limits, drive with ease"
+      },
+      "spec": {
+        "sedan-luxury-2026": {
+          "assistant": "AI voice assistant with continuous dialogue",
+          "audio": "23-speaker Dolby Atmos",
+          "engine": "Dual-motor all-wheel drive",
+          "screen": "17.3-inch 4K central display + 12.3-inch instrument cluster",
+          "seats": "Nappa leather, 16-way power adjustment, heating/ventilation/massage"
+        },
+        "sport-gt-2026": {
+          "assistant": "Track-mode dedicated assistant",
+          "audio": "16-speaker sports audio",
+          "engine": "Tri-motor all-wheel drive",
+          "screen": "12.3-inch central display + 8-inch instrument cluster",
+          "seats": "Carbon-fiber racing seats, 6-point harness"
+        },
+        "suv-premium-2026": {
+          "assistant": "AI voice assistant with multi-turn dialogue",
+          "audio": "25-speaker Burmester",
+          "engine": "Dual-motor all-wheel drive",
+          "screen": "15.6-inch central display + 12.3-inch instrument cluster + HUD",
+          "seats": "Nappa leather, 18-way power adjustment, heating/ventilation/massage/leg rest"
+        }
+      }
+    }
+  }
+}

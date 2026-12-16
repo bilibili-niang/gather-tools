@@ -1,0 +1,51 @@
+{
+  "noImplicitAny": true,
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "target": "es6",
+    "baseUrl": "./",
+    "paths": {
+      "*": [
+        "node_modules/*"
+      ],
+      "@/*": [
+        "src/*"
+      ],
+      "@behind/common": [
+        "../../packages/shared/dist/index.d.ts"
+      ],
+      "@behind/utils": [
+        "../../packages/utils/dist/index.d.ts"
+      ]
+    },
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src/type",
+      "./node_modules/koa-swagger-decorator/dist/types"
+    ],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": true,
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "forceConsistentCasingInFileNames": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "lib": [
+      "es6",
+      "dom"
+    ]
+  },
+  "ts-node": {
+    "transpileOnly": true,
+    "files": true
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

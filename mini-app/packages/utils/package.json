@@ -1,0 +1,13 @@
+{
+  "name": "@pkg/utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./constants": "./constants/index.ts"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,877 @@
+{
+  "generatedAt": "2026-12-13T19:01:39.964Z",
+  "pages": [
+    {
+      "path": "/admin",
+      "code": "admin:admin",
+      "title": "资源运营"
+    },
+    {
+      "path": "/admin/activeUser",
+      "code": "admin:activeuser",
+      "title": "真人活跃看板"
+    },
+    {
+      "path": "/admin/share/items",
+      "code": "admin:items",
+      "title": "条目管理"
+    },
+    {
+      "path": "/admin/share/list",
+      "code": "admin:list",
+      "title": "分享管理"
+    },
+    {
+      "path": "/admin/share/pan-crawl",
+      "code": "admin:pan-crawl",
+      "title": "网盘资源爬取"
+    },
+    {
+      "path": "/admin/share/report",
+      "code": "admin:report",
+      "title": "侵权投诉"
+    },
+    {
+      "path": "/admin/share/review",
+      "code": "admin:review",
+      "title": "资源审查"
+    },
+    {
+      "path": "/admin/share/tag",
+      "code": "admin:tag",
+      "title": "标签管理"
+    },
+    {
+      "path": "/admin/share/works",
+      "code": "admin:works",
+      "title": "作品管理"
+    },
+    {
+      "path": "/admin/shareHealth",
+      "code": "admin:sharehealth",
+      "title": "资源健康度"
+    },
+    {
+      "path": "/ai-quiz",
+      "code": "ai-quiz:ai-quiz",
+      "title": "AI 答题记录"
+    },
+    {
+      "path": "/blog",
+      "code": "blog:blog",
+      "title": "文章"
+    },
+    {
+      "path": "/blog/detail",
+      "code": "blog:detail",
+      "title": "文章详情"
+    },
+    {
+      "path": "/blog/edit",
+      "code": "blog:edit",
+      "title": "写文章"
+    },
+    {
+      "path": "/blog/manage",
+      "code": "blog:manage",
+      "title": "文章管理"
+    },
+    {
+      "path": "/car3d",
+      "code": "car3d:car3d",
+      "title": "3D汽车展示"
+    },
+    {
+      "path": "/decoration",
+      "code": "decoration:decoration",
+      "title": "页面装修"
+    },
+    {
+      "path": "/decoration/list",
+      "code": "decoration:list",
+      "title": "导航管理"
+    },
+    {
+      "path": "/decoration/navigation",
+      "code": "decoration:navigation",
+      "title": "装修列表"
+    },
+    {
+      "path": "/decoration/new",
+      "code": "decoration:new",
+      "title": "新建装修页面"
+    },
+    {
+      "path": "/decoration/systempage/decorate",
+      "code": "decoration:decorate",
+      "title": "系统页面装修"
+    },
+    {
+      "path": "/decoration/systempage/list",
+      "code": "decoration:list",
+      "title": "系统页面管理"
+    },
+    {
+      "path": "/error/403",
+      "code": "error:403",
+      "title": "无权访问"
+    },
+    {
+      "path": "/history",
+      "code": "history:history",
+      "title": "播放历史"
+    },
+    {
+      "path": "/holiday",
+      "code": "holiday:holiday",
+      "title": "节假日计算"
+    },
+    {
+      "path": "/home/login",
+      "code": "home:login",
+      "title": "应用入口"
+    },
+    {
+      "path": "/landing",
+      "code": "landing:landing",
+      "title": "首页"
+    },
+    {
+      "path": "/market",
+      "code": "market:market",
+      "title": "市场情报"
+    },
+    {
+      "path": "/market/events",
+      "code": "market:events",
+      "title": "事件时间轴"
+    },
+    {
+      "path": "/market/gold",
+      "code": "market:gold",
+      "title": "黄金行情"
+    },
+    {
+      "path": "/market/news",
+      "code": "market:news",
+      "title": "市场新闻"
+    },
+    {
+      "path": "/market/outlook",
+      "code": "market:outlook",
+      "title": "研判记录"
+    },
+    {
+      "path": "/market/quotes",
+      "code": "market:quotes",
+      "title": "行情图表"
+    },
+    {
+      "path": "/market/settings",
+      "code": "market:settings",
+      "title": "订阅设置"
+    },
+    {
+      "path": "/market/symbols",
+      "code": "market:symbols",
+      "title": "标的池"
+    },
+    {
+      "path": "/market/watch",
+      "code": "market:watch",
+      "title": "市场自选"
+    },
+    {
+      "path": "/permission",
+      "code": "permission:permission",
+      "title": "权限管理"
+    },
+    {
+      "path": "/permission/account",
+      "code": "permission:account",
+      "title": "账号管理"
+    },
+    {
+      "path": "/permission/list",
+      "code": "permission:list",
+      "title": "权限点管理"
+    },
+    {
+      "path": "/permission/role",
+      "code": "permission:role",
+      "title": "角色管理"
+    },
+    {
+      "path": "/quiz",
+      "code": "quiz:quiz",
+      "title": "AI 个性分析"
+    },
+    {
+      "path": "/setting",
+      "code": "setting:setting",
+      "title": "系统设置"
+    },
+    {
+      "path": "/setting/account",
+      "code": "setting:account",
+      "title": "账号配置"
+    },
+    {
+      "path": "/setting/llm-provider",
+      "code": "setting:llm-provider",
+      "title": "AI 供应商"
+    },
+    {
+      "path": "/setting/profile",
+      "code": "setting:profile",
+      "title": "账号设置"
+    },
+    {
+      "path": "/setting/quark-play",
+      "code": "setting:quark-play",
+      "title": "夸克播放配置"
+    },
+    {
+      "path": "/setting/search-gates",
+      "code": "setting:search-gates",
+      "title": "搜索闸门配置"
+    },
+    {
+      "path": "/setting/search-provider",
+      "code": "setting:search-provider",
+      "title": "搜索接口配置"
+    },
+    {
+      "path": "/share",
+      "code": "share:share",
+      "title": "资源分享"
+    },
+    {
+      "path": "/share/detail",
+      "code": "share:detail",
+      "title": "分享详情"
+    },
+    {
+      "path": "/share/home",
+      "code": "share:home",
+      "title": "资源分享"
+    },
+    {
+      "path": "/share/rank",
+      "code": "share:rank",
+      "title": "榜单"
+    },
+    {
+      "path": "/share/search",
+      "code": "share:search",
+      "title": "搜索"
+    },
+    {
+      "path": "/share/work",
+      "code": "share:work",
+      "title": "作品详情"
+    },
+    {
+      "path": "/tools",
+      "code": "tools:tools",
+      "title": "工具箱"
+    },
+    {
+      "path": "/tools/amount-to-words",
+      "code": "tools:amount-to-words",
+      "title": "金额大写转换"
+    },
+    {
+      "path": "/tools/area-converter",
+      "code": "tools:area-converter",
+      "title": "面积转换器"
+    },
+    {
+      "path": "/tools/ascii-text-drawer",
+      "code": "tools:ascii-text-drawer",
+      "title": "字符画生成器"
+    },
+    {
+      "path": "/tools/base-converter",
+      "code": "tools:base-converter",
+      "title": "进制转换器"
+    },
+    {
+      "path": "/tools/base64-file-converter",
+      "code": "tools:base64-file-converter",
+      "title": "Base64 文件编码"
+    },
+    {
+      "path": "/tools/base64-string-converter",
+      "code": "tools:base64-string-converter",
+      "title": "Base64 编码/解码"
+    },
+    {
+      "path": "/tools/basic-auth-generator",
+      "code": "tools:basic-auth-generator",
+      "title": "登录认证信息生成"
+    },
+    {
+      "path": "/tools/bcrypt",
+      "code": "tools:bcrypt",
+      "title": "bcrypt 哈希"
+    },
+    {
+      "path": "/tools/benchmark-builder",
+      "code": "tools:benchmark-builder",
+      "title": "性能测试工具"
+    },
+    {
+      "path": "/tools/bip39-generator",
+      "code": "tools:bip39-generator",
+      "title": "助记词密码生成器"
+    },
+    {
+      "path": "/tools/camera-recorder",
+      "code": "tools:camera-recorder",
+      "title": "摄像头录制"
+    },
+    {
+      "path": "/tools/case-converter",
+      "code": "tools:case-converter",
+      "title": "大小写转换器"
+    },
+    {
+      "path": "/tools/chmod-calculator",
+      "code": "tools:chmod-calculator",
+      "title": "文件权限计算器"
+    },
+    {
+      "path": "/tools/chronometer",
+      "code": "tools:chronometer",
+      "title": "计时器"
+    },
+    {
+      "path": "/tools/color-converter",
+      "code": "tools:color-converter",
+      "title": "颜色转换器"
+    },
+    {
+      "path": "/tools/crontab-generator",
+      "code": "tools:crontab-generator",
+      "title": "定时任务表达式生成"
+    },
+    {
+      "path": "/tools/csv-tools",
+      "code": "tools:csv-tools",
+      "title": "CSV 工具箱"
+    },
+    {
+      "path": "/tools/currency-converter",
+      "code": "tools:currency-converter",
+      "title": "汇率转换器"
+    },
+    {
+      "path": "/tools/data-masker",
+      "code": "tools:data-masker",
+      "title": "数据脱敏"
+    },
+    {
+      "path": "/tools/date-converter",
+      "code": "tools:date-converter",
+      "title": "日期时间转换器"
+    },
+    {
+      "path": "/tools/device-information",
+      "code": "tools:device-information",
+      "title": "设备信息"
+    },
+    {
+      "path": "/tools/docker-run-to-docker-compose-converter",
+      "code": "tools:docker-run-to-docker-compose-converter",
+      "title": "Docker 命令转配置文件"
+    },
+    {
+      "path": "/tools/email-normalizer",
+      "code": "tools:email-normalizer",
+      "title": "邮箱整理"
+    },
+    {
+      "path": "/tools/emoji-picker",
+      "code": "tools:emoji-picker",
+      "title": "表情符号选择器"
+    },
+    {
+      "path": "/tools/encryption",
+      "code": "tools:encryption",
+      "title": "加密/解密文本"
+    },
+    {
+      "path": "/tools/energy-converter",
+      "code": "tools:energy-converter",
+      "title": "能量转换器"
+    },
+    {
+      "path": "/tools/eta-calculator",
+      "code": "tools:eta-calculator",
+      "title": "预计到达时间计算器"
+    },
+    {
+      "path": "/tools/excel-memo",
+      "code": "tools:excel-memo",
+      "title": "Excel 备忘录"
+    },
+    {
+      "path": "/tools/git-memo",
+      "code": "tools:git-memo",
+      "title": "Git 备忘录"
+    },
+    {
+      "path": "/tools/hash-text",
+      "code": "tools:hash-text",
+      "title": "文本哈希计算"
+    },
+    {
+      "path": "/tools/hmac-generator",
+      "code": "tools:hmac-generator",
+      "title": "HMAC 校验码生成器"
+    },
+    {
+      "path": "/tools/html-entities",
+      "code": "tools:html-entities",
+      "title": "HTML 特殊字符转换"
+    },
+    {
+      "path": "/tools/html-wysiwyg-editor",
+      "code": "tools:html-wysiwyg-editor",
+      "title": "网页可视化编辑器"
+    },
+    {
+      "path": "/tools/http-status-codes",
+      "code": "tools:http-status-codes",
+      "title": "网页状态码查询"
+    },
+    {
+      "path": "/tools/iban-validator-and-parser",
+      "code": "tools:iban-validator-and-parser",
+      "title": "国际银行账号校验"
+    },
+    {
+      "path": "/tools/image-compressor",
+      "code": "tools:image-compressor",
+      "title": "图片压缩"
+    },
+    {
+      "path": "/tools/ipv4-address-converter",
+      "code": "tools:ipv4-address-converter",
+      "title": "IP 地址格式转换"
+    },
+    {
+      "path": "/tools/ipv4-range-expander",
+      "code": "tools:ipv4-range-expander",
+      "title": "IP 地址范围展开"
+    },
+    {
+      "path": "/tools/ipv4-subnet-calculator",
+      "code": "tools:ipv4-subnet-calculator",
+      "title": "IP 子网计算器"
+    },
+    {
+      "path": "/tools/ipv6-ula-generator",
+      "code": "tools:ipv6-ula-generator",
+      "title": "IPv6 私有地址生成器"
+    },
+    {
+      "path": "/tools/json-diff",
+      "code": "tools:json-diff",
+      "title": "JSON 差异比较"
+    },
+    {
+      "path": "/tools/json-minify",
+      "code": "tools:json-minify",
+      "title": "JSON 压缩"
+    },
+    {
+      "path": "/tools/json-prettify",
+      "code": "tools:json-prettify",
+      "title": "JSON 格式化"
+    },
+    {
+      "path": "/tools/json-to-csv",
+      "code": "tools:json-to-csv",
+      "title": "JSON 转 CSV"
+    },
+    {
+      "path": "/tools/json-to-toml",
+      "code": "tools:json-to-toml",
+      "title": "JSON 转 TOML"
+    },
+    {
+      "path": "/tools/json-to-xml",
+      "code": "tools:json-to-xml",
+      "title": "JSON 转 XML"
+    },
+    {
+      "path": "/tools/json-to-yaml-converter",
+      "code": "tools:json-to-yaml-converter",
+      "title": "JSON 转 YAML"
+    },
+    {
+      "path": "/tools/jwt-parser",
+      "code": "tools:jwt-parser",
+      "title": "登录令牌解析"
+    },
+    {
+      "path": "/tools/keycode-info",
+      "code": "tools:keycode-info",
+      "title": "键盘按键代码查询"
+    },
+    {
+      "path": "/tools/length-converter",
+      "code": "tools:length-converter",
+      "title": "长度转换器"
+    },
+    {
+      "path": "/tools/life-calculator",
+      "code": "tools:life-calculator",
+      "title": "人生计算器"
+    },
+    {
+      "path": "/tools/linux-memo",
+      "code": "tools:linux-memo",
+      "title": "Linux 备忘录"
+    },
+    {
+      "path": "/tools/list-converter",
+      "code": "tools:list-converter",
+      "title": "列表格式转换"
+    },
+    {
+      "path": "/tools/local-ip-address",
+      "code": "tools:local-ip-address",
+      "title": "本地 IP 地址"
+    },
+    {
+      "path": "/tools/local-mac-address",
+      "code": "tools:local-mac-address",
+      "title": "本地 MAC 地址"
+    },
+    {
+      "path": "/tools/lorem-ipsum-generator",
+      "code": "tools:lorem-ipsum-generator",
+      "title": "占位文字生成器"
+    },
+    {
+      "path": "/tools/mac-address-generator",
+      "code": "tools:mac-address-generator",
+      "title": "MAC 地址生成"
+    },
+    {
+      "path": "/tools/mac-address-lookup",
+      "code": "tools:mac-address-lookup",
+      "title": "MAC 地址查询"
+    },
+    {
+      "path": "/tools/markdown-table-to-csv",
+      "code": "tools:markdown-table-to-csv",
+      "title": "Markdown 表格转 CSV"
+    },
+    {
+      "path": "/tools/markdown-to-html",
+      "code": "tools:markdown-to-html",
+      "title": "Markdown 转 HTML"
+    },
+    {
+      "path": "/tools/martian-text-generator",
+      "code": "tools:martian-text-generator",
+      "title": "火星文生成器"
+    },
+    {
+      "path": "/tools/mass-converter",
+      "code": "tools:mass-converter",
+      "title": "质量转换器"
+    },
+    {
+      "path": "/tools/math-evaluator",
+      "code": "tools:math-evaluator",
+      "title": "数学计算器"
+    },
+    {
+      "path": "/tools/mime-types",
+      "code": "tools:mime-types",
+      "title": "文件类型查询"
+    },
+    {
+      "path": "/tools/mortgage-calculator",
+      "code": "tools:mortgage-calculator",
+      "title": "房贷计算器"
+    },
+    {
+      "path": "/tools/numeronym-generator",
+      "code": "tools:numeronym-generator",
+      "title": "单词缩写生成器"
+    },
+    {
+      "path": "/tools/og-meta-generator",
+      "code": "tools:og-meta-generator",
+      "title": "网页分享卡片生成器"
+    },
+    {
+      "path": "/tools/otp-generator",
+      "code": "tools:otp-generator",
+      "title": "动态密码生成器"
+    },
+    {
+      "path": "/tools/password-strength-analyser",
+      "code": "tools:password-strength-analyser",
+      "title": "密码强度分析仪"
+    },
+    {
+      "path": "/tools/pdf-signature-checker",
+      "code": "tools:pdf-signature-checker",
+      "title": "PDF 电子签名检查"
+    },
+    {
+      "path": "/tools/percentage-calculator",
+      "code": "tools:percentage-calculator",
+      "title": "百分比计算器"
+    },
+    {
+      "path": "/tools/phone-parser-and-formatter",
+      "code": "tools:phone-parser-and-formatter",
+      "title": "电话号码解析"
+    },
+    {
+      "path": "/tools/ppt-memo",
+      "code": "tools:ppt-memo",
+      "title": "PPT 备忘录"
+    },
+    {
+      "path": "/tools/qr-code-reader",
+      "code": "tools:qr-code-reader",
+      "title": "二维码解析"
+    },
+    {
+      "path": "/tools/qrcode-generator",
+      "code": "tools:qrcode-generator",
+      "title": "二维码生成器"
+    },
+    {
+      "path": "/tools/random-port-generator",
+      "code": "tools:random-port-generator",
+      "title": "随机端口生成器"
+    },
+    {
+      "path": "/tools/regex-memo",
+      "code": "tools:regex-memo",
+      "title": "正则表达式速查表"
+    },
+    {
+      "path": "/tools/regex-tester",
+      "code": "tools:regex-tester",
+      "title": "正则表达式测试"
+    },
+    {
+      "path": "/tools/roman-numeral-converter",
+      "code": "tools:roman-numeral-converter",
+      "title": "罗马数字转换器"
+    },
+    {
+      "path": "/tools/rsa-key-pair-generator",
+      "code": "tools:rsa-key-pair-generator",
+      "title": "RSA 加密密钥生成"
+    },
+    {
+      "path": "/tools/safelink-decoder",
+      "code": "tools:safelink-decoder",
+      "title": "安全链接解码器"
+    },
+    {
+      "path": "/tools/simplified-traditional-converter",
+      "code": "tools:simplified-traditional-converter",
+      "title": "简繁转换"
+    },
+    {
+      "path": "/tools/slugify-string",
+      "code": "tools:slugify-string",
+      "title": "字符串转网址格式"
+    },
+    {
+      "path": "/tools/sql-prettify",
+      "code": "tools:sql-prettify",
+      "title": "SQL 格式化"
+    },
+    {
+      "path": "/tools/string-obfuscator",
+      "code": "tools:string-obfuscator",
+      "title": "文字混淆工具"
+    },
+    {
+      "path": "/tools/svg-placeholder-generator",
+      "code": "tools:svg-placeholder-generator",
+      "title": "图片占位符生成器"
+    },
+    {
+      "path": "/tools/temperature-converter",
+      "code": "tools:temperature-converter",
+      "title": "温度转换器"
+    },
+    {
+      "path": "/tools/text-diff",
+      "code": "tools:text-diff",
+      "title": "文本比较"
+    },
+    {
+      "path": "/tools/text-statistics",
+      "code": "tools:text-statistics",
+      "title": "文本统计"
+    },
+    {
+      "path": "/tools/text-to-binary",
+      "code": "tools:text-to-binary",
+      "title": "文本转二进制"
+    },
+    {
+      "path": "/tools/text-to-nato-alphabet",
+      "code": "tools:text-to-nato-alphabet",
+      "title": "字母代号转换"
+    },
+    {
+      "path": "/tools/text-to-unicode",
+      "code": "tools:text-to-unicode",
+      "title": "文本转 Unicode 编码"
+    },
+    {
+      "path": "/tools/time-calculator",
+      "code": "tools:time-calculator",
+      "title": "时间计算器"
+    },
+    {
+      "path": "/tools/token-generator",
+      "code": "tools:token-generator",
+      "title": "令牌生成器"
+    },
+    {
+      "path": "/tools/toml-to-json",
+      "code": "tools:toml-to-json",
+      "title": "TOML 转 JSON"
+    },
+    {
+      "path": "/tools/toml-to-yaml",
+      "code": "tools:toml-to-yaml",
+      "title": "TOML 转 YAML"
+    },
+    {
+      "path": "/tools/ulid-generator",
+      "code": "tools:ulid-generator",
+      "title": "排序唯一标识生成器"
+    },
+    {
+      "path": "/tools/url-encoder",
+      "code": "tools:url-encoder",
+      "title": "网址编码/解码"
+    },
+    {
+      "path": "/tools/url-parser",
+      "code": "tools:url-parser",
+      "title": "网址解析"
+    },
+    {
+      "path": "/tools/user-agent-parser",
+      "code": "tools:user-agent-parser",
+      "title": "浏览器版本信息查询"
+    },
+    {
+      "path": "/tools/uuid-generator",
+      "code": "tools:uuid-generator",
+      "title": "唯一标识生成器"
+    },
+    {
+      "path": "/tools/wifi-qrcode-generator",
+      "code": "tools:wifi-qrcode-generator",
+      "title": "WiFi 二维码"
+    },
+    {
+      "path": "/tools/windows-memo",
+      "code": "tools:windows-memo",
+      "title": "Windows 备忘录"
+    },
+    {
+      "path": "/tools/word-memo",
+      "code": "tools:word-memo",
+      "title": "Word 备忘录"
+    },
+    {
+      "path": "/tools/xml-formatter",
+      "code": "tools:xml-formatter",
+      "title": "XML 格式化"
+    },
+    {
+      "path": "/tools/xml-to-json",
+      "code": "tools:xml-to-json",
+      "title": "XML 转 JSON"
+    },
+    {
+      "path": "/tools/yaml-prettify",
+      "code": "tools:yaml-prettify",
+      "title": "YAML 格式化"
+    },
+    {
+      "path": "/tools/yaml-to-json-converter",
+      "code": "tools:yaml-to-json-converter",
+      "title": "YAML 转 JSON"
+    },
+    {
+      "path": "/tools/yaml-to-toml",
+      "code": "tools:yaml-to-toml",
+      "title": "YAML 到 TOML"
+    },
+    {
+      "path": "/weather",
+      "code": "weather:weather",
+      "title": "实时天气预报"
+    },
+    {
+      "path": "/weather/detail",
+      "code": "weather:detail",
+      "title": "城市天气详情"
+    },
+    {
+      "path": "/welcome",
+      "code": "welcome:welcome",
+      "title": "欢迎页"
+    },
+    {
+      "path": "/workflow",
+      "code": "workflow:workflow",
+      "title": "工作流编排"
+    },
+    {
+      "path": "/workflow/cron",
+      "code": "workflow:cron",
+      "title": "定时任务"
+    },
+    {
+      "path": "/workflow/edit",
+      "code": "workflow:edit",
+      "title": "画布编辑"
+    },
+    {
+      "path": "/workflow/list",
+      "code": "workflow:list",
+      "title": "我的工作流"
+    },
+    {
+      "path": "/workflow/run-detail",
+      "code": "workflow:run-detail",
+      "title": "运行详情"
+    },
+    {
+      "path": "/workflow/runs",
+      "code": "workflow:runs",
+      "title": "工作流运行历史"
+    },
+    {
+      "path": "/workflow/templates",
+      "code": "workflow:templates",
+      "title": "邮件模板库"
+    }
+  ],
+  "sections": [],
+  "actions": []
+}

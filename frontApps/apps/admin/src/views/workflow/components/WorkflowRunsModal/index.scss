@@ -1,0 +1,117 @@
+.workflow-runs-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, #000 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 层叠序由组件 setup 注入的 CSS 变量驱动（useAppStore().getGlobalModalZIndex()），替代魔法数 */
+  z-index: var(--workflow-runs-modal-z, 110);
+}
+
+.workflow-runs-modal {
+  width: min(760px, 92vw);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ice-color-bg-300);
+  border-radius: var(--ice-border-radius-lg, 8px);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+    border-bottom: 1px solid var(--color-border-split);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--ice-font-size-md, 14px);
+    color: var(--color-text-base);
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: var(--ice-font-size-md, 14px);
+
+    &:hover {
+      color: var(--color-text-base);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    padding: var(--ice-spacing-sm) var(--ice-spacing-md) var(--ice-spacing-md);
+    min-height: 160px;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--ice-spacing-xl) 0;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-xs);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    width: 100%;
+    padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+    border: 1px solid var(--color-border-split);
+    border-radius: var(--ice-border-radius-base, 6px);
+    background: var(--ice-color-bg-400, var(--ice-color-bg-300));
+    cursor: pointer;
+    text-align: left;
+    color: var(--color-text-base);
+    font-size: var(--ice-font-size-sm, 13px);
+
+    &:hover {
+      border-color: var(--ice-color-primary);
+    }
+
+    &--failed {
+      border-color: color-mix(in srgb, var(--ice-color-error, #e5484d) 40%, transparent);
+    }
+  }
+
+  &__rid {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    min-width: 42px;
+  }
+
+  &__dur {
+    min-width: 56px;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__time {
+    color: var(--color-text-secondary);
+  }
+
+  &__err {
+    margin-left: auto;
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ice-color-error, #e5484d);
+    font-size: var(--ice-font-size-xs, 12px);
+  }
+}

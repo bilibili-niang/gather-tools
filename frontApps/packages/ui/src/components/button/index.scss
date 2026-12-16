@@ -1,0 +1,212 @@
+/*
+ * Button 组件样式
+ * 遵循 style-writing + css-variable-reference skill 规范
+ * 所有颜色/边框/圆角使用 CSS 变量,主题色/深浅模式自动跟随
+ * 注:阴影色 rgba(15,23,42,X) 为 antd 经典 slate-900 阴影色,暂保留为字面量
+ */
+.#{$prefix}-btn {
+  --ui-btn-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --ui-btn-shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.1);
+  --ui-btn-border: var(--color-border-base);
+  --ui-btn-border-hover: var(--color-border-secondary);
+  --ui-btn-primary-shadow: 0 8px 18px color-mix(in srgb, var(--ice-color-primary-800) 22%, var(--ui-overlay-soft));
+  --ui-btn-danger-bg: linear-gradient(135deg,
+          var(--ice-color-danger),
+          color-mix(in oklab, var(--ice-color-danger) 85%, var(--color-black) 15%));
+  --ui-btn-danger-shadow: 0 8px 18px color-mix(in srgb, var(--ice-color-danger) 10%, rgba(15, 23, 42, 0.08));
+  --ui-btn-danger-bg-disabled: linear-gradient(135deg,
+          color-mix(in oklab, var(--ice-color-danger) 72%, var(--color-white) 28%),
+          color-mix(in oklab, var(--ice-color-danger) 60%, var(--color-black) 8%));
+
+  box-shadow: var(--ui-btn-shadow);
+  border: 1px solid var(--ui-btn-border);
+  border-radius: var(--radius-md);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+  color 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+
+  &:not(:disabled):hover {
+    box-shadow: var(--ui-btn-shadow-hover);
+    border-color: var(--ui-btn-border-hover);
+  }
+
+  &.#{$prefix}-btn-loading {
+    cursor: unset;
+  }
+
+  // icon 继承按钮文字颜色
+  svg {
+    fill: currentColor;
+  }
+}
+
+// 默认按钮
+.#{$prefix}-btn-default {
+  // 显式接管背景：antd token 恒为纯白，暗色主题下会出现白底白字
+  // --ui-bg 亮色即 #ffffff（视觉不变），暗色为半透明白，随主题自动切换
+  background: var(--ui-bg);
+  color: var(--color-text-base);
+  box-shadow: var(--ui-btn-shadow);
+
+  span {
+    color: var(--color-text-base);
+  }
+
+  &:not(:disabled):hover {
+    color: var(--color-text-base);
+  }
+
+  &:not(:disabled):active {
+    color: var(--color-text-base);
+  }
+
+  &:disabled {
+    color: var(--color-text-base);
+    opacity: 0.4;
+  }
+}
+
+// 主题色按钮
+.#{$prefix}-btn-primary {
+  background: linear-gradient(135deg, var(--ice-color-primary-500), var(--ice-color-primary-700));
+  border-color: color-mix(in srgb, var(--ice-color-primary-700) 82%, white 18%);
+  box-shadow: var(--ui-btn-primary-shadow);
+  color: var(--color-white);
+
+  span {
+    color: var(--color-white);
+  }
+
+  &:not(:disabled):hover {
+    background: linear-gradient(135deg, var(--ice-color-primary-600), var(--ice-color-primary-700));
+    border-color: color-mix(in srgb, var(--ice-color-primary-700) 88%, white 12%);
+    color: var(--color-white);
+  }
+
+  &:not(:disabled):active {
+    filter: brightness(0.9);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    color: var(--color-white);
+    filter: none;
+  }
+}
+
+// 危险按钮
+.#{$prefix}-btn-dangerous {
+  background: var(--ice-color-danger);
+  border-color: var(--ice-color-danger-active);
+  box-shadow: var(--ui-btn-danger-shadow);
+  color: var(--color-white);
+
+  span {
+    color: var(--color-white);
+  }
+  &:not(:disabled):hover {
+    background: var(--ice-color-danger-active);
+    border-color: var(--ice-color-danger-active);
+    color: var(--color-white);
+    filter: none;
+  }
+
+  &:not(:disabled):active {
+    filter: brightness(0.9);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    color: var(--color-white);
+    border-color: var(--ice-color-danger-hover);
+    background: var(--ice-color-danger-hover);
+    filter: none;
+  }
+}
+
+.#{$prefix}-btn-dangerous.#{$prefix}-btn-text,
+.#{$prefix}-btn-dangerous.#{$prefix}-btn-link {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ice-color-danger);
+
+  &:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ice-color-danger) 12%, transparent);
+    border-color: transparent;
+    color: var(--ice-color-danger-active);
+    filter: none;
+  }
+
+  &:not(:disabled):active {
+    background: color-mix(in srgb, var(--ice-color-danger) 18%, transparent);
+    color: var(--ice-color-danger-active);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+    opacity: 0.55;
+  }
+}
+
+// 虚线按钮
+.#{$prefix}-btn-dashed {
+  border: 1px dashed var(--color-border-base);
+  background: transparent;
+  color: var(--color-text-base);
+
+  &:not(:disabled):hover {
+    border-color: var(--ice-color-primary-600);
+    color: var(--ice-color-primary-600);
+  }
+
+  &:not(:disabled):active {
+    border-color: var(--ice-color-primary-700);
+    color: var(--ice-color-primary-700);
+  }
+
+  &:disabled {
+    border: 1px dashed var(--color-border-base);
+    background: none;
+    color: var(--color-text-base);
+    opacity: 0.55;
+  }
+}
+
+// 文本按钮
+.#{$prefix}-btn-text {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-text-base);
+
+  &:not(:disabled):hover {
+    background: var(--ui-bg-hover);
+    color: var(--ice-color-primary-600);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+    opacity: 0.55;
+  }
+}
+
+// 链接按钮
+.#{$prefix}-btn-link {
+  color: var(--ice-color-primary);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  &:not(:disabled):hover {
+    color: var(--ice-color-primary-600);
+  }
+
+  &:not(:disabled):active {
+    color: var(--ice-color-primary-700);
+  }
+
+  &:disabled {
+    color: var(--ice-color-primary);
+    opacity: 0.4;
+  }
+}

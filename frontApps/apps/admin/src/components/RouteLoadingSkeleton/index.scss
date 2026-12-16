@@ -1,0 +1,81 @@
+// 路由导航骨架 —— 与 share/detail 页骨架同构（视觉连续，覆盖 chunk 加载白屏段）
+// 颜色/圆角/间距全走 ICE UI 既有变量，不新增色值（style-writing 规范）
+
+.route-skeleton {
+  min-height: 100vh;
+  display: grid;
+  gap: clamp(var(--ice-spacing-lg), 3vw, var(--ice-spacing-xl));
+  align-content: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--page-header-offset) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12)) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12));
+  background-color: var(--ice-color-bg-200);
+}
+
+.route-skeleton__bar {
+  height: 1.125rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  animation: route-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.route-skeleton__bar--back {
+  width: 9rem;
+  height: 0.875rem;
+}
+
+.route-skeleton__bar--title {
+  width: min(60%, 28rem);
+  height: 1.5rem;
+}
+
+.route-skeleton__bar--meta {
+  width: min(50%, 24rem);
+  height: 0.875rem;
+  animation-delay: 0.15s;
+}
+
+.route-skeleton__card {
+  min-height: 8rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  animation: route-skeleton-pulse 1.2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.route-skeleton__top {
+  display: grid;
+  grid-template-columns: clamp(220px, 22vw, 280px) minmax(0, 1fr);
+  gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+  align-items: start;
+}
+
+.route-skeleton__card--media {
+  min-height: 24rem;
+}
+
+.route-skeleton__card--info {
+  min-height: 20rem;
+  animation-delay: 0.4s;
+}
+
+.route-skeleton__card--archive {
+  min-height: 9rem;
+  animation-delay: 0.45s;
+}
+
+.route-skeleton__card--tree {
+  min-height: 22rem;
+  animation-delay: 0.5s;
+}
+
+@keyframes route-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

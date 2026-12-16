@@ -1,0 +1,422 @@
+/**
+ * 事件影响时间轴页样式（自绘时间轴：左时间列 + 竖轴圆点 + 右卡片流）
+ */
+.event-timeline {
+  padding: 16px;
+  max-width: 960px;
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  // 筛选控件只统一定宽；外观一律走 @pkg/ui 组件默认——DatePicker 边框在根元素、
+  // Select 边框在 .ice-select-selector，在此层画框会给 Select 套出双框+挤压布局（2026-11-11 实测）
+  &__control {
+    width: 130px;
+  }
+
+  &__total {
+    font-size: 12px;
+    opacity: 0.55;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: 48px 0;
+  }
+
+  &__axis {
+    position: relative;
+    padding-left: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 16px;
+
+    // 竖轴连线（相邻 item 之间）
+    &::after {
+      content: '';
+      position: absolute;
+      left: 58px;
+      top: 18px;
+      bottom: 0;
+      width: 2px;
+      background: color-mix(in srgb, var(--color-text-base) 8%, transparent);
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+  }
+
+  &__time {
+    width: 46px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.65;
+    padding-top: 4px;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text-base) 7%, transparent);
+  }
+
+  &__card {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--color-text-base) 10%, transparent);
+    border-left: 3px solid var(--market-flat);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--ice-color-bg-200);
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__impact {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__targets {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__analysis {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  &__events {
+    margin-bottom: 6px;
+  }
+
+  &__event {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.75;
+  }
+
+  &__snap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding-top: 6px;
+    border-top: 1px dashed color-mix(in srgb, var(--color-text-base) 10%, transparent);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    b {
+      font-weight: 600;
+      margin-left: 4px;
+    }
+  }
+
+  // B1 后验追踪行（2026-11-11）：跟 snap 同视觉层级，三档小标签 + 归因口径注释
+  &__follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed color-mix(in srgb, var(--color-text-base) 10%, transparent);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__follow-label {
+    color: var(--color-text-secondary);
+  }
+
+  &__follow-item {
+    font-weight: 600;
+  }
+
+  &__follow-note {
+    margin-left: auto;
+    font-size: 11px;
+    opacity: 0.45;
+  }
+
+  &__pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 8px;
+  }
+
+  &__pager-info {
+    font-size: 12px;
+    opacity: 0.55;
+  }
+
+  // ---------- 多粒度（2026-11-10） ----------
+
+  &__summary {
+    padding-top: 4px;
+  }
+
+  &__bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 6px 0;
+    background: color-mix(in srgb, var(--color-text-base) 7%, transparent);
+  }
+
+  &__bar-seg {
+    height: 100%;
+  }
+
+  &__bucket-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  &__bucket-label {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  &__bucket-range {
+    font-size: 12px;
+    opacity: 0.55;
+  }
+
+  &__bucket-total {
+    font-size: 12px;
+    opacity: 0.55;
+    margin-left: auto;
+  }
+
+  &__bucket-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    margin: 4px 0 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__drill {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed color-mix(in srgb, var(--color-text-base) 12%, transparent);
+  }
+
+  &__drill-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__detail {
+    border: 1px solid color-mix(in srgb, var(--color-text-base) 7%, transparent);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: var(--ice-color-bg-200);
+  }
+
+  &__detail-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  &__detail-time {
+    font-size: 12px;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // ---------- 影响等级 / 涨跌方向语义色（.docs/11-12 P5） ----------
+  // DOM 经 data-impact / data-tone / data-change 属性驱动，禁止行内 style 传色；
+  // 色值源 common.scss :root 的 --market-*（A股口径亮暗同值）
+
+  [data-impact='high'] {
+    color: var(--market-up);
+  }
+
+  [data-impact='medium'] {
+    color: var(--market-warn);
+  }
+
+  [data-impact='low'] {
+    color: var(--market-flat);
+  }
+
+  [data-tone='up'],
+  [data-change='up'] {
+    color: var(--market-up);
+  }
+
+  [data-tone='down'],
+  [data-change='down'] {
+    color: var(--market-down);
+  }
+
+  [data-change='flat'] {
+    color: var(--market-flat);
+  }
+
+  // 色块类（比例条分段 / 时间轴圆点）：默认平盘灰，data-impact 覆盖
+  &__bar-seg {
+    &[data-impact='high'] {
+      background: var(--market-up);
+    }
+
+    &[data-impact='medium'] {
+      background: var(--market-warn);
+    }
+
+    &[data-impact='low'] {
+      background: var(--market-flat);
+    }
+  }
+
+  &__dot {
+    background: var(--market-flat);
+
+    &[data-impact='high'] {
+      background: var(--market-up);
+    }
+
+    &[data-impact='medium'] {
+      background: var(--market-warn);
+    }
+
+    &[data-impact='low'] {
+      background: var(--market-flat);
+    }
+  }
+
+}
+
+// 标的区分色板：12 色相 hsl，避开红 0°±35 与绿 120°±40 语义区（与涨跌红绿不混淆），
+// 中等亮度 42% 明暗主题通用；index.tsx 的 symbolColorClass 按 hash(symbol) % 12 映射
+$symbol-hues: 30, 50, 70, 90, 190, 210, 230, 250, 270, 290, 310, 330;
+@for $i from 1 through 12 {
+  .event-timeline__snap-symbol--#{$i - 1} {
+    color: hsl(nth($symbol-hues, $i), 62%, 42%);
+    font-weight: 600;
+  }
+}
+
+// ---------- hover 信息卡（2026-11-16 事件详情弹窗需求 §5.1） ----------
+// 卡片本体可点进详情；信息卡经 Popover overlayClassName= event-peek__overlay 挂载
+
+.event-timeline__detail {
+  cursor: pointer;
+}
+
+.event-peek {
+  width: 300px;
+  font-size: 12px;
+}
+
+.event-peek__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.event-peek__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-base);
+}
+
+.event-peek__title--empty {
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+}
+
+.event-peek__more {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.event-peek__badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.event-peek__impact {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.event-peek__impact[data-impact='high'] {
+  color: var(--market-up);
+}
+
+.event-peek__impact[data-impact='medium'] {
+  color: var(--market-warn);
+}
+
+.event-peek__impact[data-impact='low'] {
+  color: var(--market-flat);
+}
+
+.event-peek__time {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-peek__targets {
+  margin-bottom: 6px;
+  color: var(--color-text-secondary);
+}
+
+.event-peek__analysis {
+  line-height: 1.6;
+  color: var(--color-text-base);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.event-peek__hint {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed color-mix(in srgb, var(--color-text-base) 12%, transparent);
+  font-size: 11px;
+  color: var(--ice-color-primary);
+  cursor: pointer;
+}

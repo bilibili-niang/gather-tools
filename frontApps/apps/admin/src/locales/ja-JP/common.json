@@ -1,0 +1,100 @@
+{
+  "common": {
+    "langName": "日本語",
+    "search": "検索",
+    "reset": "リセット",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "more": "もっと見る",
+    "collapse": "折りたたむ",
+    "open": "開く",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "loading": "読み込み中…",
+    "noData": "データなし",
+    "back": "戻る",
+    "openNavMenu": "ナビゲーションを開く",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "expandSidebar": "サイドバーを展開",
+    "redirecting": "ページ装修へ移動中...",
+    "cronPreset": {
+      "everyMinute": "毎分",
+      "every5Min": "5分ごと",
+      "every30Min": "30分ごと",
+      "hourly": "毎時",
+      "daily9": "毎日 9:00",
+      "daily3am": "毎日 午前3:00",
+      "weekday9": "平日 9:00"
+    },
+    "cronStatus": {
+      "idle": "アイドル",
+      "running": "実行中",
+      "paused": "一時停止",
+      "error": "異常"
+    },
+    "cronLogStatus": {
+      "running": "実行中",
+      "success": "成功",
+      "failed": "失敗",
+      "timeout": "タイムアウト"
+    },
+    "crawlStatus": {
+      "pending": "待機中",
+      "running": "実行中",
+      "success": "完了",
+      "failed": "失敗",
+      "canceled": "中断"
+    },
+    "gotIt": "了解",
+    "userDefault": "ユーザー",
+    "msg": {
+      "start": "開始",
+      "finish": "完了",
+      "resource": "リソース {id}",
+      "itemNo": "{no} 件目",
+      "treeBuilt": "✓ ツリー作成済み",
+      "treeUnchanged": "ツリーなし/変更なし",
+      "fileCount": "{n} ファイル",
+      "noSteps": "この実行にはステップ記録がありません",
+      "noLogDetail": "参照できる実行明細はありません（ログの保存期限切れまたは古いタスク）",
+      "collapseDetail": "明細を隠す ▴",
+      "expandDetail": "明細を表示 ▾",
+      "title": "通知",
+      "unread": "未読 {n} 件",
+      "markAllRead": "すべて既読にする",
+      "clearRead": "既読を削除",
+      "empty": "メッセージはありません。タスクの開始と完了の通知がここに表示されます。",
+      "loadMore": "さらに読み込む",
+      "noMore": "これ以上ありません"
+    },
+    "themeToggle": {
+      "toastDark": "ダークモードに切り替えました",
+      "toastLight": "ライトモードに切り替えました",
+      "switchToLight": "ライトモードに切り替える",
+      "switchToDark": "ダークモードに切り替える",
+      "colorTitle": "テーマカラー",
+      "switchColor": "テーマカラーを変更"
+    }
+  },
+  "lang": {
+    "switch": "言語切替"
+  },
+  "seo": {
+    "siteName": "攒点工具",
+    "landingTitle": "攒点工具 | リソース共有コミュニティ",
+    "landingDescription": "阿里云盤・夸克・百度網盤・115・123盤・蓝奏雲など主要クラウドドライブの優良リソースを探して共有。攒点工具は少しずつ育つ実用ツール集です。",
+    "landingKeywords": "攒点工具,ツール集,リソース共有,クラウドドライブ,阿里云盤,夸克,百度網盤,115,123盤,蓝奏雲,コミュニティ",
+    "welcomeTitle": "攒点工具 | ようこそ",
+    "welcomeDescription": "攒点工具へようこそ——少しずつ育つ実用ツール集です。",
+    "welcomeKeywords": "攒点工具,ツール集,ようこそ,リソース共有,クラウドドライブ",
+    "sharePublicTitle": "共有リソース | 攒点工具",
+    "sharePublicDescription": "クラウドドライブのリソース詳細、抽出コード、リンク状態を確認して、ワンクリックで開けます。",
+    "shareDetailTitle": "{title} | 攒点工具",
+    "shareDetailDescription": "{title}——クラウドドライブのリソース詳細、抽出コード、リンク状態。",
+    "shareWorkTitle": "{title} | 攒点工具",
+    "shareWorkDescription": "{title}——関連リソースと作品詳細。",
+    "blogDetailTitle": "{title} | 攒点工具",
+    "blogDetailDescription": "{title}——攒点工具コミュニティの記事。"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "setting": {
+    "providerForm": {
+      "fName": "名称", "fApiType": "API種別",
+      "builtinHint": "組み込みプロバイダのため type は変更不可",
+      "fEnabled": "有効", "fDefault": "デフォルトに設定",
+      "fPriority": "優先度（数字が小さいほど優先）",
+      "serpTitle": "SerpAPI 設定",
+      "fEndpoint": "エンドポイント", "fEngine": "検索エンジン", "fLang": "言語", "fCountry": "国",
+      "fPerPage": "ページあたり件数",
+      "bochaTitle": "博查API 設定",
+      "fSearchType": "検索タイプ", "fFreshness": "期間", "fCount": "返件数",
+      "ddgTitle": "DuckDuckGo（組み込み・無料・キー不要）",
+      "ddgHint": "DuckDuckGo HTML は公開アクセス可（apiKey不要）だが制限が厳しい（IP毎分約20-30回で CAPTCHA）。開発デバッグ向け",
+      "tgTitle": "TG ドライブチャンネル検索（組み込み）",
+      "tgHint": "購読中の TG ドライブチャンネル履歴を検索（t.me/s、CF リバースプロキシ経由）。プロキシ先は cron_config telegramChannelMirror を参照、ここでの設定不要",
+      "fRegion": "地域", "fMaxResults": "最大件数",
+      "fChannels": "チャンネル（カンマ区切り、@なし）",
+      "fChannelLimit": "チャンネルごとの上限",
+      "fTimeout": "タイムアウト（ms）"
+    },
+    "provider": {
+      "pageTitle": "検索API設定",
+      "pageDesc": "パナルールで使う検索APIを管理（SerpAPI / 博查API）。",
+      "addBtn": "検索APIを追加",
+      "tagBuiltin": "組み込み", "tagDefault": "デフォルト", "tagDisabled": "無効",
+      "setDefault": "デフォルトに", "testBtn": "テスト", "editBtn": "編集",
+      "builtinDelTip": "組み込みプロバイダは削除不可（設定編集または無効化）",
+      "lblEngine": "エンジン:", "lblLang": "言語:", "lblCountry": "国:",
+      "lblSearchType": "検索タイプ:", "aiSearch": "AI検索", "webSearch": "Web検索",
+      "lblFreshness": "期間:", "lblCount": "件数:",
+      "lblRegion": "地域:", "lblMaxResults": "最大件数:", "lblTimeout": "タイムアウト:",
+    "profile": {
+      "avatar": "アバター", "account": "アカウント", "nickname": "ニックネーム", "phone": "電話番号", "email": "メール",
+      "curPwd": "現在のパスワード", "newPwd": "新しいパスワード", "confirmPwd": "新パスワード（確認）",
+      "saveBtn": "保存", "confirmChange": "変更を確認",
+      "unbind": "解除", "bindGithub": "GitHub を連携",
+      "notBound": "未連携", "syncLabel": "プロフィール同期",
+      "syncTip": "連携後、GitHub のアバターとメールで上書き（ニックネームとパスワードは不変）"
+    },
+    "quark": {
+      "desc": "Quark ドライブのログイン cookie を設定し、詳細ページのファイルツリー動画のオンライン再生を有効化。",
+      "loading": "読み込み中…",
+      "configured": "設定済み", "notConfigured": "未設定",
+      "updatedAt": "更新 {time}",
+      "hintBeforePlay": "設定後に動画行の再生ボタンが表示されます",
+      "howto": "取得方法：pan.quark.cn にログイン → F12 → Network → drive で始まるリクエストを選択 → リクエストヘッダーの Cookie を全文コピーして下に貼付。",
+      "saveCookie": "cookie を保存",
+      "cookieHint": "cookie は Quark のログインセッションと同等。サーバー呼び出し用に本 DB にのみ保存。Quark 側のログアウトで無効になるため、再コピーして保存してください。"
+    },
+    "gates": {
+      "released": "解放済み",
+      "desc": "C 端公開検索の許可ポリシー。デフォルトは過去と同じ（厳格）、解放後すぐ反映。",
+      "loading": "読み込み中…", "configured": "設定済み", "updatedAt": "更新 {time}",
+      "defaultGate": "デフォルトポリシー",
+      "notSaved": "未保存——過去のポリシーで動作中",
+      "whitelistTitle": "リソースソースホワイトリスト（sourceType）",
+      "whitelistDesc": "公開検索に入るソースを制御。manual（テスト行）は常に除外。",
+      "saveCfg": "設定を保存",
+      "hint": "ソフト削除リソース（deletedAt）は常に不可視で対象外。ホーム集約は 5 分キャッシュ、保存後最長 5 分で反映。"
+    },
+    "root": "設定へ遷移中..."
+    }
+  }
+}

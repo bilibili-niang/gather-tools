@@ -1,0 +1,439 @@
+/**
+ * TmdbManualMatchModal 样式
+ *
+ * 手动匹配 TMDB 弹窗组件（2026-09-12 改版：模式切换 + 全平台来源 Tag + 自定义表单；
+ * 搜索结果列表样式已迁至 components/MetaResultList/index.scss）
+ * 2026-10-03 改版：新增「当前匹配」区块（作品边分型列表），移除资源标题行
+ * 2026-11-03：定高/弹性骨架链（wrapper → ice-modal → content → body）自 index.tsx
+ *   模块级 JS 直注迁回本文件（2026-10-13 曾为对抗 HMR 半更新直注，已按样式规范收敛）
+ */
+
+/* 弹窗高度/滚动骨架完全交给基础层（packages/ui modal）：
+   `.ice-modal-content` 取视口高度预算，`.ice-modal-body` 是唯一滚动区；
+   本组件只做自然流排版，不再叠加组件层定高 / 内滚，避免嵌套 flex 把内容
+   顶出弹窗、把底部操作条挤到可视区之外。底部操作条 sticky 粘底常驻。 */
+.tmdb-manual-match-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+  width: 100%;
+}
+
+/* 两栏主体：左=资源文件树（匹配依据），右=当前匹配+搜索操作区。
+   视觉左右用 row-reverse 翻转，DOM 保持操作区在前——窄视口堆叠时操作区仍居首。
+   两栏按内容自然高度并排，整栏随 .ice-modal-body 统一滚动。 */
+.tmdb-manual-match-modal__body {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: var(--ice-spacing-md);
+}
+
+.tmdb-manual-match-modal__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+}
+
+/* 右栏：资源文件树 */
+.tmdb-manual-match-modal__tree {
+  width: 28vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+  padding: var(--ice-spacing-sm);
+  background: var(--ice-color-bg-200);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.tmdb-manual-match-modal__tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+}
+
+.tmdb-manual-match-modal__tree-title {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.tmdb-manual-match-modal__tree-actions {
+  display: flex;
+  gap: 2px;
+}
+
+/* 树按内容自然高度展开，不做独立内滚——整栏随 .ice-modal-body 统一滚动；
+   侧栏窄容器内压缩树的行内边距，避免深层级横向溢出 */
+.tmdb-manual-match-modal__tree-scroll {
+  .file-tree__row {
+    gap: var(--ice-spacing-xs);
+    padding: 2px 4px;
+  }
+}
+
+.tmdb-manual-match-modal__tree-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 0 var(--ice-spacing-md);
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+.tmdb-manual-match-modal__tree-truncated {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 识别证据路径：inline 并入 meta 行（原独占一行 + chip 描边浪费纵向空间）；
+   取 meta 行剩余宽度，title 悬停看全部路径；弱化颜色与 meta 区分层级 */
+.tmdb-manual-match-modal__edge-paths {
+  flex: 1;
+  min-width: 40px;
+  margin-inline-start: var(--ice-spacing-sm);
+  padding-inline-start: var(--ice-spacing-sm);
+  border-left: 1px solid var(--color-border-split);
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 窄视口（弹窗宽度吃紧时）上下堆叠：高度交还内容流，恢复固定滚动上限 */
+@media (max-width: 1200px) {
+  .tmdb-manual-match-modal__body {
+    flex-direction: column;
+    flex: none;
+  }
+
+  .tmdb-manual-match-modal__tree {
+    width: auto;
+  }
+
+  .tmdb-manual-match-modal__tree-scroll {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .tmdb-manual-match-modal__main > .meta-result-list {
+    max-height: 300px;
+    flex: none;
+  }
+}
+
+/* 当前匹配区块：资源挂载的全部作品边 */
+.tmdb-manual-match-modal__current {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-sm);
+  padding: var(--ice-spacing-md);
+  background: var(--ice-color-bg-200);
+  border-radius: var(--radius-md);
+}
+
+.tmdb-manual-match-modal__current-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.tmdb-manual-match-modal__current-title {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.tmdb-manual-match-modal__current-count {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* head 右侧多选操作组：全选 + 批量移除（多选→移除） */
+.tmdb-manual-match-modal__current-batch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+}
+
+.tmdb-manual-match-modal__current-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ice-spacing-sm);
+  min-height: 48px;
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+/* 作品边网格：横向排列、一行放不下自动换行（不再每条独占一行）。
+   auto-fill + minmax 让列数随弹窗宽度自适应，窄屏自然退回单列；
+   gap 走项目间距变量，随主题/密度口径统一。 */
+.tmdb-manual-match-modal__edge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--ice-spacing-sm);
+  align-content: start;
+}
+
+/* 卡片：勾选框 + 海报 + 信息 + 操作。
+   作为网格单元各自独立描边；主绑定仍以左侧主色竖条 + 淡主底强调。 */
+.tmdb-manual-match-modal__edge {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+  min-width: 0;
+  padding: var(--ice-spacing-xs) var(--ice-spacing-sm);
+  background: var(--ice-color-bg-100);
+  border: 1px solid var(--color-border-base);
+  border-left: 3px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tmdb-manual-match-modal__edge-check {
+  flex-shrink: 0;
+}
+
+.tmdb-manual-match-modal__edge:hover {
+  background: var(--ice-color-bg-200);
+}
+
+.tmdb-manual-match-modal__edge--primary {
+  border-left-color: var(--ice-color-primary);
+  background: var(--ice-color-primary-01);
+}
+
+.tmdb-manual-match-modal__edge--primary:hover {
+  background: var(--ice-color-primary-02);
+}
+
+.tmdb-manual-match-modal__edge-poster {
+  width: 32px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ice-color-bg-300);
+}
+
+.tmdb-manual-match-modal__edge-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tmdb-manual-match-modal__edge-poster-empty {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+}
+
+.tmdb-manual-match-modal__edge-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-xs);
+}
+
+/* 第一行：标题 + 状态徽章（每行最多一个，徽章只表状态不做装饰） */
+.tmdb-manual-match-modal__edge-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+  min-width: 0;
+}
+
+.tmdb-manual-match-modal__edge-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tmdb-manual-match-modal__badge {
+  flex-shrink: 0;
+  padding: 0 var(--ice-spacing-sm);
+  font-size: 11px;
+  line-height: 18px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-base);
+}
+
+.tmdb-manual-match-modal__badge--primary {
+  color: #fff;
+  background: var(--ice-color-primary);
+  border-color: transparent;
+}
+
+.tmdb-manual-match-modal__badge--invalid {
+  color: var(--ice-color-danger);
+  border-color: color-mix(in srgb, var(--ice-color-danger) 45%, transparent);
+}
+
+/* 第二行：类型 · 来源 · 匹配方式 · 证据 · 证据路径，纯文本弱化为辅助层。
+   flex 让路径取剩余宽度、元信息文本可收缩，二者各自 ellipsis 不互相顶破 */
+.tmdb-manual-match-modal__edge-meta {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.tmdb-manual-match-modal__edge-meta-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 操作：text 按钮降噪，垂直居中随行 */
+.tmdb-manual-match-modal__edge-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+}
+
+/* 窄屏（弹窗自适应全宽时）：网格退化为单列，卡片内元素可换行避免溢出 */
+@media (max-width: 768px) {
+  .tmdb-manual-match-modal__edge-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tmdb-manual-match-modal__edge {
+    flex-wrap: wrap;
+  }
+}
+
+.tmdb-manual-match-modal__mode {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.tmdb-manual-match-modal__search {
+  display: flex;
+  gap: var(--ice-spacing-sm);
+  align-items: center;
+
+  .ice-input {
+    flex: 1;
+  }
+}
+
+.tmdb-manual-match-modal__source-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-md);
+  align-items: center;
+
+  .ice-tag {
+    margin-inline-end: 0;
+    user-select: none;
+  }
+}
+
+.tmdb-manual-match-modal__custom-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-xs);
+
+    .form-row__label {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .form-row--inline {
+    flex-direction: row;
+    gap: var(--ice-spacing-md);
+
+    .form-field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ice-spacing-xs);
+    }
+  }
+}
+
+/* 底部操作区整体粘在弹窗唯一滚动区（.ice-modal-body）底部：
+   树/匹配列表再多，开关条与确认按钮也常驻可见 */
+.tmdb-manual-match-modal__action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-md);
+  padding-top: var(--ice-spacing-md);
+  background: var(--ui-popup-bg);
+}
+
+.tmdb-manual-match-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ice-spacing-sm);
+  padding-top: var(--ice-spacing-md);
+  border-top: 1px solid var(--color-border-split);
+}
+
+/* 绑定后清理误配关联开关（0926 误配治理）：默认开启，合集资源关闭 */
+.tmdb-manual-match-modal__purge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  background: var(--ice-color-bg-200);
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+}
+
+.tmdb-manual-match-modal__purge-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tmdb-manual-match-modal__purge-label {
+  color: var(--color-text-base);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tmdb-manual-match-modal__purge-hint {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+// 可点击来源标签（2026-10-22 行内样式收敛）
+.tmdb-manual-match-modal__source-tag--clickable {
+  cursor: pointer;
+}
+
+// 自定义匹配表单：年份/评分输入占满整行
+.tmdb-manual-match-modal__full-width {
+  width: 100%;
+}

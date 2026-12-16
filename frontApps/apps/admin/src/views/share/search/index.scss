@@ -1,0 +1,85 @@
+.share-search {
+  max-width: 1280px;
+  margin: 0 auto;
+  // 0922：补固定站头偏移——此前仅 ice-spacing-lg，搜索框被 landing-header 盖住（y=17 命中导航）
+  padding: var(--page-header-offset) var(--ice-spacing-lg) var(--ice-spacing-lg);
+
+  &__bar {
+    max-width: 600px;
+    margin: 0 auto var(--ice-spacing-xl);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: clamp(var(--ice-spacing-md), 2vw, var(--ice-spacing-xl));
+
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ice-spacing-sm);
+    }
+
+    // 420px 以下保持双列：一格一行的海报卡在手机上不可用（0924 移动端优化，
+    // 原单列规则使 390px 视口下海报占满整行）
+  }
+}
+.share-search__hint-empty {
+  padding: 80px 0;
+}
+
+/* R6 搜索建议下拉 */
+.share-search__bar {
+  position: relative;
+}
+
+.share-search__suggest {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  background: rgb(var(--ice-color-bg-container));
+  border: 1px solid rgb(var(--ice-color-border));
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.share-search__suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(var(--ice-color-fill-quaternary));
+  }
+}
+
+.share-search__suggest-name {
+  overflow: hidden;
+  color: rgb(var(--ice-color-text));
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-search__suggest-meta {
+  flex: none;
+  color: rgb(var(--ice-color-text-secondary));
+  font-size: 12px;
+}
+
+// 0922 T3.2：总数行（与 home 页同款；加载更多用共用组件 ../components/LoadMore）
+.share-search__count {
+  padding: var(--ice-spacing-xs) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}

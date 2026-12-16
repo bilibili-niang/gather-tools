@@ -1,0 +1,149 @@
+.#{$prefix}-select {
+  border-color: var(--color-border-base);
+  border-radius: $ui-border-radius;
+
+  // 选择器
+  &:not(.#{$prefix}-select-customize-input) .#{$prefix}-select-selector {
+    background-color: var(--ice-color-bg-300);
+    border-radius: $ui-border-radius;
+    border-color: var(--color-border-base);
+    transition: all 0.2s;
+    color: var(--color-text-base);
+    min-height: $jsf-ui-component-height;
+    box-shadow: var(--ui-shadow-soft);
+
+    .#{$prefix}-select-selection-item {
+      line-height: $jsf-ui-component-line-height;
+      font-weight: 500;
+      // 选中值高度被拉伸至整个选择器，文字行盒默认顶在容器顶部；
+      // 且 --ui-component-line-height 仅 jsf 主题定义，未定义时 line-height 回退 normal，
+      // 不能依赖 line-height 垂直居中，必须显式 align-items
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &:hover {
+      border-color: var(--color-border-secondary);
+      background-color: var(--ice-color-bg-200);
+      box-shadow: var(--ui-shadow-soft-hover);
+    }
+  }
+
+  // 状态变体
+  &:not(.#{$prefix}-select-disabled):not(.#{$prefix}-select-customize-input):not(.#{$prefix}-pagination-size-changer):hover .#{$prefix}-select-selector {
+    border-color: var(--color-border-secondary);
+    background-color: var(--ice-color-bg-200);
+  }
+
+  &.#{$prefix}-select-focused:not(.#{$prefix}-select-disabled):not(.#{$prefix}-select-customize-input):not(.#{$prefix}-pagination-size-changer) .#{$prefix}-select-selector {
+    box-shadow: $ui-wave;
+    border-color: $ui-border-color-focus;
+    background-color: var(--ice-color-bg-200);
+    // WCAG 2.2 2.4.11 Focus Appearance：仅靠 4px/20% 阴影对比不足，
+    // 补 2px 实线 outline 明确标识键盘焦点；用主题主色变量，随主题联动
+    outline: 2px solid var(--ice-color-primary);
+    outline-offset: 1px;
+  }
+
+  // 展开时文字变淡
+  &.#{$prefix}-select-single.#{$prefix}-select-open .#{$prefix}-select-selection-item {
+    color: var(--color-text-disabled);
+  }
+
+  // 允许清除时 hover 箭头隐藏
+  &.#{$prefix}-select-allow-clear:hover .#{$prefix}-select-arrow {
+    opacity: 0;
+  }
+
+  // 内部元素
+  .#{$prefix}-select-arrow {
+    color: var(--color-text-disabled);
+  }
+
+  .#{$prefix}-select-selection-placeholder {
+    color: var(--color-text-disabled);
+    display: flex;
+    align-items: center;
+  }
+
+  .#{$prefix}-select-clear {
+    color: var(--color-text-disabled);
+    background: none;
+    transform: scale(1.5);
+
+    &:hover {
+      color: var(--color-text-base);
+    }
+  }
+
+  // 多选模式
+  .#{$prefix}-select-multiple {
+    .#{$prefix}-select-selection-item-content,
+    .#{$prefix}-select-selection-item-remove {
+      line-height: 22px;
+    }
+
+    .#{$prefix}-select-selection-item-remove {
+      color: var(--color-text-secondary);
+
+      &:hover {
+        color: var(--color-text-base);
+      }
+    }
+  }
+
+  // 单选搜索输入框
+  .#{$prefix}-select-single:not(.#{$prefix}-select-customize-input) .#{$prefix}-select-selector .#{$prefix}-select-selection-search-input {
+    height: 100%;
+  }
+
+  // 特殊宽度设置
+  width: 100px;
+
+  .#{$prefix}-select-selector {
+    padding: 0;
+  }
+}
+
+// 下拉层
+.#{$prefix}-select-dropdown {
+  background-color: var(--ui-popup-bg);
+  border: 1px solid var(--color-border-base);
+  box-shadow: var(--ui-shadow-soft);
+  border-radius: $ui-border-radius;
+  color: var(--color-text-base);
+
+  .#{$prefix}-select-item {
+    color: var(--color-text-base);
+    // 垂直内边距即选项间隔，清零会让选项全部贴死（antd 默认 5px 12px）
+    padding: calc(var(--spacing) * 1.25) calc(var(--spacing) * 3);
+    border-radius: $ui-border-radius;
+    transition: background-color var(--interaction-transition) ease;
+
+    .#{$prefix}-select-item-option-content {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // antd 将状态 class 与 ice-select-item 放在同一元素上。
+  // 多选选中态不铺背景块（全选时会糊成一片色板），只靠右侧主色对勾表达选中；
+  // hover / 键盘高亮仍给 --ui-bg-hover（选中项与未选中项一致），无 !important 争霸。
+  .#{$prefix}-select-item.#{$prefix}-select-item-option-selected:not(.#{$prefix}-select-item-option-disabled) {
+    background-color: transparent;
+    color: var(--color-text-base) !important;
+
+    .#{$prefix}-select-item-option-state {
+      color: var(--ice-color-primary) !important;
+    }
+  }
+
+  .#{$prefix}-select-item-option-disabled {
+    color: var(--color-text-disabled);
+  }
+
+  .#{$prefix}-select-item-option-active:not(.#{$prefix}-select-item-option-disabled) {
+    background-color: var(--ui-bg-hover) !important;
+  }
+}

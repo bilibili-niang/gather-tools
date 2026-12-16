@@ -1,0 +1,239 @@
+/**
+ * BatchRematchReviewModal 样式（2026-12-12 批量逐条确认弹窗）
+ * 颜色/间距/圆角/字号全走主题变量；类名写全，禁 &__ 缩写。
+ * 唯一滚动区在弹窗 .ice-modal-body；footer sticky 粘底常驻。
+ */
+
+.batch-rematch-review {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  width: 100%;
+}
+
+.batch-rematch-review__progress {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  padding-bottom: calc(var(--spacing) * 2);
+  border-bottom: 1px solid var(--color-border-split);
+}
+
+.batch-rematch-review__progress-text {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.batch-rematch-review__dots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing));
+}
+
+.batch-rematch-review__dot {
+  width: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 2.5);
+  padding: 0;
+  border: 1px solid var(--color-border-base);
+  border-radius: 50%;
+  background: var(--ice-color-bg-300);
+  cursor: pointer;
+  transition:
+    background-color var(--interaction-transition-fast) var(--interaction-easing),
+    transform var(--interaction-transition-fast) var(--interaction-easing);
+}
+
+.batch-rematch-review__dot:hover {
+  transform: scale(1.15);
+}
+
+.batch-rematch-review__dot--current {
+  border-color: var(--ice-color-primary);
+  box-shadow: 0 0 0 2px var(--ice-color-primary-01);
+}
+
+.batch-rematch-review__dot--applied {
+  border-color: var(--ice-color-success);
+  background: var(--ice-color-success);
+}
+
+.batch-rematch-review__dot--skipped {
+  border-color: var(--color-text-tertiary);
+  background: var(--color-text-tertiary);
+}
+
+.batch-rematch-review__dot--failed {
+  border-color: var(--ice-color-danger);
+  background: var(--ice-color-danger);
+}
+
+.batch-rematch-review__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.batch-rematch-review__work {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.batch-rematch-review__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
+  border-radius: 50%;
+  background: var(--ice-color-primary);
+  color: var(--ice-color-primary-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.batch-rematch-review__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-base);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.batch-rematch-review__step {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.batch-rematch-review__step-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  color: var(--color-text-base);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.batch-rematch-review__step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  border-radius: 50%;
+  background: var(--ice-color-primary);
+  color: var(--ice-color-primary-text);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.batch-rematch-review__search {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+
+  .ice-input-affix-wrapper,
+  .ice-input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.batch-rematch-review__ai {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 1.5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.batch-rematch-review__ai-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.batch-rematch-review__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.batch-rematch-review__source-tag {
+  cursor: pointer;
+  transition: background-color var(--interaction-transition-fast) var(--interaction-easing);
+}
+
+.batch-rematch-review__source-tag:hover {
+  background: var(--ice-color-primary-01);
+}
+
+.batch-rematch-review__source-tag--empty {
+  color: var(--color-text-tertiary);
+}
+
+.ice-tag.batch-rematch-review__source-tag--active,
+.ice-tag.batch-rematch-review__source-tag--active:hover {
+  color: var(--ice-color-primary);
+  background-color: var(--ice-color-primary-01);
+  border-color: var(--ice-color-primary);
+}
+
+.batch-rematch-review__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  padding-top: calc(var(--spacing) * 2);
+  border-top: 1px solid var(--color-border-split);
+  background: var(--ui-popup-bg);
+}
+
+.batch-rematch-review__hint {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.batch-rematch-review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 2);
+  margin-inline-start: auto;
+}
+
+@media (max-width: 540px) {
+  .batch-rematch-review__search {
+    flex-wrap: wrap;
+  }
+
+  .batch-rematch-review__footer {
+    align-items: flex-end;
+  }
+
+  .batch-rematch-review__progress {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .batch-rematch-review__dot,
+  .batch-rematch-review__source-tag {
+    transition: none;
+  }
+
+  .batch-rematch-review__dot:hover {
+    transform: none;
+  }
+}

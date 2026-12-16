@@ -1,0 +1,68 @@
+{
+  "perm": {
+    "common": { "all": "全部", "yes": "是", "no": "否" },
+    "crud": { "createOk": "创建成功", "editOk": "编辑成功", "toggleOk": "切换成功" },
+    "field": {
+      "userName": "账号名称", "userNamePh": "请输入账号名称（2-10 位）", "userNamePh2": "请输入账号名称",
+      "phone": "手机号", "phonePh": "请输入 11 位手机号",
+      "email": "邮箱", "emailPh": "请输入邮箱（可选）",
+      "roleId": "角色 ID", "roleIdPh": "默认 1（普通用户）",
+      "role": "角色", "rolePh": "选择角色（可多选，不选 = 无角色）",
+      "password": "初始密码", "passwordPh": "请输入初始密码",
+      "account": "账号", "accountPh": "请输入账号",
+      "accountPassword": "账户密码", "accountPasswordPh": "请输入密码",
+      "type": "类型", "status": "状态", "createdAt": "创建时间", "actions": "操作",
+      "code": "权限码", "codePh": "如 user:create", "codeFormatPh": "如 user:create（域:动作，全小写）",
+      "module": "域", "modulePh": "如 user",
+      "displayName": "显示名", "displayNamePh": "如 创建用户", "displayNamePhCreate": "请输入显示名称，如：管理员",
+      "source": "来源", "remark": "备注", "remarkPh": "可选（api 型可记 METHOD /path）",
+      "roleName": "角色名称", "roleNamePh": "请输入角色名称，如：admin",
+      "description": "描述", "descriptionPh": "请输入角色描述",
+      "isDefault": "默认角色"
+    },
+    "type": {
+      "page": "页面", "section": "区域", "sectionLong": "展示区域", "button": "按钮", "api": "接口",
+      "pageOpt": "页面 page", "sectionOpt": "区域 section", "buttonOpt": "按钮 action", "apiOpt": "接口 api",
+      "group": "分组"
+    },
+    "status": { "on": "启用", "off": "停用", "enable": "启用", "disable": "禁用" },
+    "action": { "edit": "编辑", "delete": "删除", "save": "保存" },
+    "account": {
+      "crudTitle": "账号",
+      "roleDisabled": "（停用）",
+      "roleSaveFailedBase": "角色保存失败",
+      "roleSaveFailedFull": "角色保存失败（账号资料已保存）",
+      "roleSavedSuffix": "（账号资料已保存）",
+      "resetTitle": "重置「{name}」的密码",
+      "resetContent": "确认将该账号的密码重置为初始密码「{password}」吗？重置后原密码立即失效。",
+      "resetOk": "确认重置", "newPasswordPh": "请输入新密码",
+      "resetSuccess": "重置密码成功", "resetFail": "重置密码失败",
+      "unbindTitle": "确认解绑 GitHub",
+      "unbindContent": "解绑后「{name}」将只能使用账号密码登录；若该账号为 GitHub 独立建号（gh_ 前缀），请先确认其密码可用。",
+      "unbindOk": "确认解绑", "unbindSuccess": "已解绑", "unbindFail": "解绑失败",
+      "add": "添加账号", "admin": "管理员", "normal": "普通",
+      "channel": "登录渠道", "passwordLogin": "密码登录",
+      "resetPwd": "重置密码", "unbind": "解绑"
+    },
+    "list": {
+      "manualAdd": "手工补充", "syncManifest": "同步前端清单",
+      "manual": "手动", "auto": "自动",
+      "fillRequired": "请填写权限码与显示名",
+      "manualAddTitle": "手工补充权限点", "add": "补充"
+    },
+    "role": {
+      "add": "添加角色", "crudTitle": "角色", "editTitle": "编辑角色",
+      "assign": "权限分配", "assignTitle": "权限分配 · {name}",
+      "funcTab": "功能权限（{n}）", "apiTab": "接口权限（{n}）",
+      "groupCount": "{label}（{n}）",
+      "tip": "只保存叶子权限点；勾选按钮/区域时后端会自动补齐同域页面权限（防悬空授权）。",
+      "apiBound": "有接口拦截"
+    },
+    "basic": {
+      "crudTitle": "账号管理",
+      "disableConfirm": "确认禁用", "disableContent": "确定要禁用账号「{name}」吗？",
+      "disableOk": "禁用成功", "disableFail": "禁用失败",
+      "enableOk": "启用成功", "enableFail": "启用失败"
+    }
+  }
+}

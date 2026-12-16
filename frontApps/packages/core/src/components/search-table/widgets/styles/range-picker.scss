@@ -1,0 +1,23 @@
+/* ---- RangePicker 范围日期 ---- */
+.st-filter .st-filter-item .st-filter-field {
+  .#{$prefix}-picker-range {
+    flex: 1;
+    .#{$prefix}-picker-input > input {
+      color: var(--color-text-base);
+      font-size: 13px;
+      font-weight: 400;
+      text-align: center;
+    }
+  }
+  .#{$prefix}-picker-separator,
+  .#{$prefix}-picker-suffix,
+  .#{$prefix}-picker-clear {
+    color: var(--color-text-tertiary);
+    background: none;
+  }
+  .#{$prefix}-picker-clear {
+    background-color: var(--ice-color-bg-100);
+    padding: 2px;
+    margin-right: -2px;
+  }
+}

@@ -1,0 +1,28 @@
+.workflow-list {
+  height: 100%;
+}
+
+/* 运行入参弹窗（useModal rootClassName=workflow-run-input-modal）内的 RunPanel footer 需要与表单拉开间距 */
+.workflow-run-input-modal {
+  .workflow-run-panel__footer {
+    margin-top: var(--ice-spacing-sm);
+  }
+}
+
+.workflow-list {
+  &__never-run {
+    color: var(--color-text-secondary);
+  }
+
+  &__last-run {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ice-spacing-xs);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--ice-color-primary);
+    }
+  }
+}

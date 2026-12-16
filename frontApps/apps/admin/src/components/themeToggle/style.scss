@@ -1,0 +1,20 @@
+@import '@/styles/design-tokens.scss';
+
+/*
+ * 主题切换开关容器
+ * 两档共用统一 34px 热区高度，与语言切换/色板/铃铛视觉同心。
+ * 宽度按档位区分：下拉菜单里的月亮胶囊本体 56px，不能压成方形。
+ */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: $header-control-size;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+// compact 档（LandingHeader 顶栏）：antd small 开关本体约 22px，收进 34×34 方形热区
+.theme-toggle--compact {
+  width: $header-control-size;
+}

@@ -1,0 +1,587 @@
+// Share Detail — C 端资源详情页（板报/画报风）
+// 布局：上下结构——上排「海报 | 影片信息 / 收录详情」，下排「资源文件树」通栏
+// 强调色纪律：primary 只归主操作卡；success/danger/warning 只表状态；
+// 类型身份色（--kind-*）只出现在类型徽章、标签 chips 与卡片点缀线上，data-kind 驱动
+.share-detail {
+  --share-detail-paper: var(--ice-color-bg-300);
+  --share-detail-paper-alt: var(--ice-color-bg-200);
+  --share-detail-ink: var(--color-text-base);
+  --share-detail-accent: var(--ice-color-primary);
+  --share-detail-warning: var(--ice-color-warning);
+  --share-detail-danger: var(--ice-color-danger);
+  // 无明确类型时的中性 chips；data-kind 命中后换成类型色
+  --share-detail-chip-accent: var(--color-text-tertiary);
+  --share-detail-on-kind: var(--ice-color-bg-100);
+  // 资源类型色板（浅色主题：压暗保白字对比；深色主题在下方提亮适配纸面）
+  --kind-game: #7b4fc9;
+  --kind-film: #3565d6;
+  --kind-tv: #178f85;
+  --kind-anime: #c14e7c;
+  --kind-book: #9c641f;
+  --kind-course: #4a52ce;
+  --kind-software: #566b80;
+  --share-detail-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  background-color: var(--share-detail-paper-alt);
+  background-image: var(--share-detail-texture);
+  background-blend-mode: soft-light;
+  color: var(--share-detail-ink);
+}
+
+// 深色主题：类型色提亮为粉彩（徽章字色用 --ice-color-bg-100 自适应深墨）
+html[theme="dark"] .share-detail {
+  --kind-game: #b39ce4;
+  --kind-film: #8aa9ee;
+  --kind-tv: #55c2b8;
+  --kind-anime: #e18fb1;
+  --kind-book: #c99a5b;
+  --kind-course: #9098ea;
+  --kind-software: #93a9be;
+}
+
+// 类型身份：命中后点缀线 / chips / 徽章统一换类型色
+.share-detail[data-kind="game"] {
+  --share-detail-accent: var(--kind-game);
+  --share-detail-chip-accent: var(--kind-game);
+}
+
+.share-detail[data-kind="film"] {
+  --share-detail-accent: var(--kind-film);
+  --share-detail-chip-accent: var(--kind-film);
+}
+
+.share-detail[data-kind="tv"] {
+  --share-detail-accent: var(--kind-tv);
+  --share-detail-chip-accent: var(--kind-tv);
+}
+
+.share-detail[data-kind="anime"] {
+  --share-detail-accent: var(--kind-anime);
+  --share-detail-chip-accent: var(--kind-anime);
+}
+
+.share-detail[data-kind="book"] {
+  --share-detail-accent: var(--kind-book);
+  --share-detail-chip-accent: var(--kind-book);
+}
+
+.share-detail[data-kind="course"] {
+  --share-detail-accent: var(--kind-course);
+  --share-detail-chip-accent: var(--kind-course);
+}
+
+.share-detail[data-kind="software"] {
+  --share-detail-accent: var(--kind-software);
+  --share-detail-chip-accent: var(--kind-software);
+}
+
+.share-detail__main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--page-header-offset) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12)) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12));
+}
+
+// ========== 骨架屏（结构与真实布局同构） ==========
+
+.share-detail__skeleton {
+  display: grid;
+  gap: clamp(var(--ice-spacing-lg), 3vw, var(--ice-spacing-xl));
+}
+
+.share-detail__skeleton-bar {
+  height: 1.125rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  animation: share-detail-pulse 1.2s ease-in-out infinite;
+}
+
+.share-detail__skeleton-bar--back {
+  width: 9rem;
+  height: 0.875rem;
+}
+
+.share-detail__skeleton-bar--title {
+  width: min(60%, 28rem);
+  height: 1.5rem;
+}
+
+.share-detail__skeleton-bar--meta {
+  width: min(50%, 24rem);
+  height: 0.875rem;
+  animation-delay: 0.15s;
+}
+
+.share-detail__skeleton-card {
+  min-height: 8rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  animation: share-detail-pulse 1.2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.share-detail__skeleton-top {
+  display: grid;
+  grid-template-columns: clamp(220px, 22vw, 280px) minmax(0, 1fr);
+  gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+  align-items: start;
+}
+
+.share-detail__skeleton-card--media {
+  min-height: 24rem;
+}
+
+.share-detail__skeleton-card--info {
+  min-height: 20rem;
+  animation-delay: 0.4s;
+}
+
+.share-detail__skeleton-card--archive {
+  min-height: 9rem;
+  animation-delay: 0.45s;
+}
+
+.share-detail__skeleton-card--tree {
+  min-height: 22rem;
+  animation-delay: 0.5s;
+}
+
+@keyframes share-detail-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// ========== 页头 ==========
+
+.share-detail__header {
+  margin-bottom: clamp(var(--ice-spacing-lg), 3vw, var(--ice-spacing-xl));
+}
+
+.share-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  border: 2px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-detail-paper);
+  box-shadow: var(--ui-shadow-soft);
+  color: var(--share-detail-ink);
+  transition:
+    color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-detail__back:hover {
+  border-color: color-mix(in srgb, var(--share-detail-accent) 48%, var(--color-border-base));
+  color: var(--share-detail-accent);
+}
+
+.share-detail h2,
+.share-detail p {
+  margin: 0;
+}
+
+// 标题是页头唯一视觉锚点，层级靠字号字重，不靠颜色
+.share-detail__title {
+  margin: var(--ice-spacing-md) 0 0;
+  overflow-wrap: anywhere;
+  color: var(--share-detail-ink);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.share-detail__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-sm);
+}
+
+.share-detail__platform,
+.share-detail__status,
+.share-detail__freshness {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-xs);
+  min-height: calc(var(--spacing) * 6);
+  padding: 0 var(--ice-spacing-sm);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-detail-paper);
+  font-size: 0.75rem;
+}
+
+.share-detail__platform {
+  color: var(--color-text-secondary);
+}
+
+// 网盘图标：header 是浅色 paper，fallback 云朵是白描边；
+// 用文字色淡底托住——浅色主题文字色深→托住白描边，暗色主题 chip 已深→白描边直接可见
+.share-detail__platform-icon {
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-text-base) 12%, transparent);
+  box-sizing: content-box;
+}
+
+.share-detail__status-dot {
+  width: var(--ice-spacing-xs);
+  height: var(--ice-spacing-xs);
+  border-radius: 50%;
+  background: var(--share-detail-warning);
+}
+
+.share-detail__status--1 {
+  color: var(--ice-color-success);
+}
+
+.share-detail__status--1 .share-detail__status-dot {
+  background: var(--ice-color-success);
+}
+
+.share-detail__status--2 {
+  color: var(--share-detail-danger);
+}
+
+.share-detail__status--2 .share-detail__status-dot {
+  background: var(--share-detail-danger);
+}
+
+.share-detail__status--3 {
+  color: var(--share-detail-warning);
+}
+
+.share-detail__status--3 .share-detail__status-dot {
+  background: var(--share-detail-warning);
+}
+
+.share-detail__freshness--recent {
+  color: var(--ice-color-success);
+}
+
+.share-detail__freshness--aging,
+.share-detail__freshness--stale {
+  color: var(--share-detail-warning);
+}
+
+.share-detail__checked-at {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+// 标签行：类型徽章 + 内容标签 chips，紧跟标题（身份信息优先于状态信息）
+.share-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-md);
+}
+
+// 内容标签 chips：类型色点缀（虚线边 + 浅底），无类型时退化为中性灰
+.share-detail__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 6.5);
+  padding: 0 var(--ice-spacing-md);
+  border: 1px dashed
+    color-mix(in srgb, var(--share-detail-chip-accent) 60%, var(--color-border-base));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--share-detail-chip-accent) 10%, var(--share-detail-paper));
+  color: color-mix(in srgb, var(--share-detail-chip-accent) 65%, var(--color-text-base));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+// ========== 主操作卡（组件自带样式）与内容区节奏 ==========
+
+.share-detail__main > .share-access-card {
+  margin-bottom: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+}
+
+// 管理员操作条：仅在 admin 登录时由组件渲染，保持与主内容区的节奏
+.share-detail__admin-bar {
+  margin-bottom: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+}
+
+.share-detail__layout {
+  display: grid;
+  gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+}
+
+// 上排：左海报卡（跨两行）| 右列「影片信息卡 + 收录详情卡」上下两卡
+.share-detail__top-row {
+  display: grid;
+  // min-width:0：grid item 的 auto 最小尺寸会把孙级 min-content（内容清单长文件名）
+  // 逐级上传撑破容器（390px 视口实测撑到 523px 横向溢出）
+  min-width: 0;
+  grid-template-columns: clamp(200px, 22vw, 280px) minmax(0, 1fr);
+  gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+  align-items: start;
+}
+
+.share-detail__top-row > .share-detail__info-card {
+  min-width: 0;
+}
+
+.share-detail__top-row > .media-poster-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.share-detail__top-row > .share-detail__info-card {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+// ========== 内容卡共用基座（信息卡） ==========
+
+.share-detail__info-card {
+  position: relative;
+  display: grid;
+  // align-content: start 防止 stretch 把多余高度摊进 auto 行（标题与内容间出现大空隙）
+  align-content: start;
+  gap: var(--ice-spacing-md);
+  padding: var(--ice-spacing-xl);
+  background-color: var(--share-detail-paper);
+  background-image: var(--share-detail-texture);
+  background-blend-mode: soft-light;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+// 每卡唯一装饰：一条 dotted 强调线（跟随资源类型色）
+.share-detail__info-card::before,
+.share-detail__content-list::before {
+  position: absolute;
+  top: var(--spacing);
+  right: var(--ice-spacing-xl);
+  left: var(--ice-spacing-xl);
+  border-top: 3px dotted var(--share-detail-accent);
+  content: "";
+  pointer-events: none;
+}
+
+// 信息卡内「收录详情」段：与元数据段之间虚线分隔
+.share-detail__archive-section {
+  display: grid;
+  gap: var(--ice-spacing-md);
+  border-top: 1px dashed var(--color-border-base);
+  padding-top: var(--ice-spacing-md);
+}
+
+// 右侧信息卡内部：影片信息段与收录详情段的间距
+.share-detail__info-section {
+  display: grid;
+  gap: var(--ice-spacing-md);
+}
+
+.share-detail__section-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  color: var(--share-detail-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+// 文件树 / 内容清单的摘要行、滚动区、截断与空态样式已随组件迁入
+// views/share/components/ContentList/index.scss（作品页未加载本文件曾导致裸奔，2026-10-08）；
+// section-heading 为本页自有标题行与组件共用类名，保留在此
+
+// ========== 收录详情（上排右列的第二张卡） ==========
+
+.share-detail__archive-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ice-spacing-md) var(--ice-spacing-xl);
+  margin: 0;
+}
+
+.share-detail__archive-item {
+  display: grid;
+  // dt 用 max-content：四字标签 + 长日期在各断点都不折行、不溢出顶住值
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--ice-spacing-md);
+  align-items: baseline;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+// 长文本条目（检索词/来源/检测说明）独占整行
+.share-detail__archive-item--wide {
+  grid-column: 1 / -1;
+}
+
+.share-detail__archive-item dt {
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.share-detail__archive-item dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
+}
+
+// ========== 空态 / 加载态容器 ==========
+
+// 整页空态：撑满 header 之下的视口做居中；顶部 padding 让出固定 header，
+// 内容不会被 header 压住
+.share-detail__loading {
+  display: flex;
+  min-height: calc(100vh - var(--page-header-offset));
+  align-items: center;
+  justify-content: center;
+  padding: var(--ice-spacing-xl);
+  padding-top: calc(var(--page-header-offset) + var(--ice-spacing-xl));
+}
+
+// ========== 响应式 ==========
+
+// 平板/移动：海报收窄与影片信息并排（豆瓣式），收录详情通栏垫底
+@media (max-width: 767px) {
+  .share-detail__top-row,
+  .share-detail__skeleton-top {
+    grid-template-columns: minmax(96px, 34vw) minmax(0, 1fr);
+    gap: var(--ice-spacing-md);
+  }
+
+  .share-detail__top-row > .media-poster-card {
+    grid-row: 1;
+  }
+
+  .share-detail__skeleton-top ~ .share-detail__skeleton-card--archive {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .share-detail__skeleton-card--media {
+    min-height: 16rem;
+  }
+
+  .share-detail__skeleton-card--info {
+    min-height: 16rem;
+  }
+
+  .share-detail__skeleton-card--archive {
+    min-height: 8rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .share-detail__main {
+    padding: var(--page-header-offset) var(--ice-spacing-md) var(--ice-spacing-md);
+  }
+
+  .share-detail__info-card,
+  .share-detail__content-list {
+    padding: var(--ice-spacing-md);
+  }
+
+  .share-detail__archive-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-detail__skeleton-bar,
+  .share-detail__skeleton-card {
+    animation: none;
+  }
+
+  .share-detail__back {
+    transition: none;
+  }
+}
+
+/* 管理员可见性提示条：下架/软删资源仅 admin 可见时的顶部提醒（非公开状态说明） */
+.share-detail__admin-notice {
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--ice-color-warning) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ice-color-warning) 12%, transparent);
+  color: color-mix(in srgb, var(--ice-color-warning) 85%, var(--color-text-base, #333));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* 播放历史续看横幅（2026-10-19）：header 与资源访问卡之间的独立区域，非文件树内 */
+.share-detail__resume-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-md);
+  padding: var(--ice-spacing-sm) var(--ice-spacing-md);
+  border: 1px solid color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--ice-color-primary) 6%, transparent);
+
+  .share-detail__resume-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ice-color-primary);
+    color: var(--ice-color-bg-100);
+    font-size: 10px;
+  }
+
+  .share-detail__resume-text {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--ice-spacing-sm);
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .share-detail__resume-file {
+    overflow: hidden;
+    color: var(--color-text-base);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .share-detail__resume-clock {
+    flex: 0 0 auto;
+    color: var(--ice-color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// 移动端：横幅换行排布（文件名独占一行）
+@media (max-width: 540px) {
+  .share-detail__resume-banner {
+    flex-wrap: wrap;
+
+    .share-detail__resume-text {
+      flex-basis: 100%;
+      order: 3;
+      flex-wrap: wrap;
+    }
+  }
+}

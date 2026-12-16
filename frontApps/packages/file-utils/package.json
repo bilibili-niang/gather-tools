@@ -1,0 +1,32 @@
+{
+  "name": "@pkg/file-utils",
+  "version": "0.1.0",
+  "private": true,
+  "description": "文件管理相关通用组件和工具函数",
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "exports": {
+    ".": "./lib.ts",
+    "./components": "./src/components/index.ts",
+    "./composables": "./src/composables/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./stores": "./src/stores/index.ts",
+    "./types": "./src/types/index.ts"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "pinia": "^2.1.7",
+    "lodash-es": "^4.17.21"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "pinia": "^2.1.0",
+    "vuetify": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "^4.17.12",
+    "@types/node": "^20.11.20",
+    "typescript": "~5.3.3"
+  }
+}

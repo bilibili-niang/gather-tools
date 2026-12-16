@@ -1,0 +1,59 @@
+{
+  "workflow": {
+    "form": {
+      "fWorkflow": "対象ワークフロー",
+      "wfHint": "時刻到来で cron ソースから起動。同一ワークフローの前回が未終了なら今回をスキップ（重複実行防止）",
+      "fJobName": "ジョブ名", "fJobType": "ジョブ種別",
+      "srcLabel": "ジョブソース", "srcManual": "手動追加", "srcWorkflow": "ワークフローから",
+      "fJobDesc": "説明",
+      "schedType": "スケジュール種別", "fInterval": "間隔値", "fUnit": "単位",
+      "cronExpr": "Cron 式（分 時 日 月 曜）",
+      "cronHint": "5 フィールド、秒単位不可；* 、a-b 範囲、a,b,c リスト、*/n ステップ対応",
+      "execTime": "実行時刻",
+      "onceHint": "選択時刻に1回実行後、自動停止",
+      "delayMin": "ランダム遅延下限（分）", "delayMax": "ランダム遅延上限（分）",
+      "taskCfg": "ジョブ設定（{mode}）", "modeWorkflow": "ワークフロー起動",
+      "enableNow": "作成後すぐ有効", "save": "保存"
+    },
+    "detail": {
+      "secBase": "基本情報", "secStats": "実行統計", "noStats": "統計なし", "secCfg": "ジョブ設定",
+      "openLogs": "実行ログを見る"
+    },
+    "node": {
+      "cfgTitle": "設定 · {name}", "fNodeName": "ノード名",
+      "varsTitle": "参照可能な変数",
+      "varLoop": "ループ項目", "varIdx": "インデックス",
+      "save": "保存"
+    },
+    "run": { "titleLine": "{name} · 実行 #{id}" },
+    "editor": {
+      "back": "← 戻る", "run": "実行…", "save": "保存", "delNode": "ノード削除",
+      "runId": "実行 #{id} · {status}", "collapse": "折りたたむ",
+    "run": {
+      "noInput": "このワークフローは入力なし。そのまま実行。",
+      "runBtn": "実行",
+      "llmStream": "LLM 出力中（{id}）",
+      "elapsed": "所要 {v}",
+      "cancelRun": "実行をキャンセル",
+      "historyTitle": "実行履歴 · {name}"
+    },
+    "cronList": {
+      "delConfirm": "ジョブ「{name}」を削除しますか？スケジュールは停止します。",
+      "newJob": "+ 新規ジョブ"
+    },
+    "flowNode": { "portTrue": "真", "portFalse": "偽" },
+    "list": {
+      "delConfirm": "ワークフロー「{name}」を削除しますか？実行履歴は読めますが、定義自体は復元不可。",
+      "newFlow": "新規ワークフロー",
+      "neverRun": "未実行"
+    },
+    "runs": {
+      "delTip1": "選択した {n} 件の実行記録と全ステップログを完全削除（復元不可）。",
+      "delTip2": "実行中はスキップされます。先にキャンセルしてください。",
+      "batchDel": "一括削除",
+      "viewDetail": "詳細を見る"
+    },
+    "templates": { "newTpl": "新規テンプレート" }
+    }
+  }
+}

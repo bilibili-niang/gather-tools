@@ -1,0 +1,91 @@
+{
+  "menu": {
+    "siteFallbackTitle": "攒点工具 | 资源分享社区",
+    "home": "首页",
+    "landing": "首页",
+    "welcome": "欢迎页",
+    "workflow": {
+      "title": "工作流编排",
+      "list": "我的工作流",
+      "cron": "定时任务",
+      "templates": "邮件模板库",
+      "runs": "运行历史",
+      "run-detail": "运行详情",
+      "edit": "画布编辑"
+    },
+    "admin": {
+      "title": "资源运营",
+      "share": {
+        "pan-crawl": "网盘资源爬取",
+        "list": "分享管理",
+        "items": "条目管理",
+        "review": "资源审查",
+        "tag": "标签管理",
+        "report": "侵权投诉",
+        "works": "作品管理"
+      },
+      "shareHealth": "资源健康度",
+      "activeUser": "真人活跃看板"
+    },
+    "market": {
+      "title": "市场情报",
+      "gold": "黄金行情",
+      "news": "市场新闻",
+      "events": "事件时间轴",
+      "watch": "市场自选",
+      "outlook": "研判记录",
+      "symbols": "标的池",
+      "quotes": "行情图表",
+      "settings": "订阅设置"
+    },
+    "ai-quiz": "AI 答题记录",
+    "resume": "简历",
+    "setting": {
+      "title": "系统设置",
+      "account": "账号配置",
+      "profile": "账号设置",
+      "llm-provider": "AI 供应商",
+      "search-provider": "搜索接口配置",
+      "search-gates": "搜索闸门配置",
+      "quark-play": "夸克播放配置"
+    },
+    "permission": {
+      "title": "权限管理",
+      "role": "角色管理",
+      "list": "权限点管理",
+      "account": "账号管理"
+    },
+    "decoration": {
+      "title": "页面装修",
+      "list": "导航管理",
+      "navigation": "装修列表",
+      "new": "新建装修页面",
+      "systempage": {
+        "list": "系统页面管理",
+        "decorate": "系统页面装修"
+      }
+    },
+    "blog": {
+      "title": "文章",
+      "manage": "文章管理",
+      "edit": "写文章",
+      "detail": "文章详情"
+    },
+    "tools": "工具箱",
+    "myResume": "我的简历",
+    "playHistory": "播放历史",
+    "accountSetting": "账号设置",
+    "enterAdmin": "进入管理后台",
+    "logout": "退出登录",
+    "nav": {
+      "resume": "简历",
+      "quiz": "ai性格分析",
+      "share": "网盘分享",
+      "blog": "文章",
+      "weather": "天气预报",
+      "holiday": "节假日计算",
+      "shareRank": "资源榜单",
+      "car3d": "3D汽车展示"
+    }
+  }
+}

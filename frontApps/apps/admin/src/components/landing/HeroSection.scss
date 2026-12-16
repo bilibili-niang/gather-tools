@@ -1,0 +1,262 @@
+@import '@/styles/design-tokens.scss';
+
+// ==================== 首屏：价值主张 + 搜索 + 平台覆盖 + 真实统计 ====================
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 8vw, 96px) calc(var(--spacing) * 6);
+  overflow: hidden;
+  background-color: var(--board-paper);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--board-text) 5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  background-blend-mode: multiply;
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    margin: 0 0 calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    letter-spacing: 0.35em;
+    color: var(--board-text-soft);
+  }
+
+  &__title {
+    font-family: var(--board-title);
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 700;
+    color: var(--board-text);
+    line-height: 1.2;
+    margin: 0 0 calc(var(--spacing) * 4);
+    letter-spacing: -0.5px;
+  }
+
+  &__title-accent {
+    color: var(--board-accent);
+  }
+
+  &__subtitle {
+    font-size: var(--text-lg);
+    color: var(--board-text-soft);
+    line-height: 1.7;
+    margin: 0 0 calc(var(--spacing) * 8);
+    max-width: 520px;
+  }
+
+  &__search {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--board-paper-alt);
+    border: 2px solid var(--board-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--ui-shadow-soft);
+    overflow: hidden;
+    transition: border-color var(--interaction-transition) var(--interaction-easing);
+
+    &:focus-within {
+      border-color: var(--board-accent);
+    }
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 calc(var(--spacing) * 4);
+    border: none;
+    outline: none;
+    background: transparent;
+    // 16px 起步：iOS 聚焦 <16px 输入框会自动放大视口（--text-base 是幽灵变量，曾致回退 14px）
+    font-size: 16px;
+    color: var(--board-text);
+
+    &::placeholder {
+      color: var(--board-text-soft);
+    }
+  }
+
+  &__search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--spacing) * 10);
+    height: 52px;
+    padding: 0;
+    flex: none;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--board-text-soft);
+    transition: color var(--interaction-transition) var(--interaction-easing);
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover {
+      color: var(--board-text);
+    }
+  }
+
+  &__search-btn {
+    height: 52px;
+    padding: 0 calc(var(--spacing) * 5);
+    border: none;
+    cursor: pointer;
+    background-color: var(--board-accent);
+    color: var(--ice-color-bg-300);
+    font-size: var(--text-base);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: filter var(--interaction-transition) var(--interaction-easing);
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+
+  &__platforms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    list-style: none;
+    margin: calc(var(--spacing) * 4) 0 0;
+    padding: 0;
+  }
+
+  &__platform-chip {
+    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
+    border: 1px dashed var(--board-line-soft);
+    border-radius: var(--radius-full, 999px);
+    font-size: var(--text-xs);
+    color: var(--board-text-soft);
+  }
+
+  &__stats {
+    display: flex;
+    gap: clamp(calc(var(--spacing) * 8), 6vw, calc(var(--spacing) * 12));
+    margin: calc(var(--spacing) * 8) 0 0;
+    padding: calc(var(--spacing) * 4) 0 0;
+    border-top: 3px dotted var(--board-line-soft);
+    width: 100%;
+    max-width: 560px;
+    justify-content: center;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: var(--spacing);
+  }
+
+  &__stat-value {
+    margin: 0;
+    font-family: var(--board-title);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--board-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__stat-label {
+    font-size: var(--text-xs);
+    color: var(--board-text-soft);
+  }
+}
+
+/* ==================== 首屏数据加载骨架（板报风呼吸占位,对齐 HotResourcesSection 先例） ==================== */
+
+/* 数字位骨架：占住 stat-value 的视觉高度,数据到达后无缝替换 */
+.hero-section__stat-skeleton {
+  display: inline-block;
+  width: 3.2em;
+  height: calc(var(--text-2xl) * 1.1);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--board-line-soft);
+  background: color-mix(in srgb, var(--board-text) 4%, transparent);
+  animation: hero-section-breath 1.6s ease-in-out infinite;
+}
+
+/* 平台条骨架 chip：三档宽度错落,模拟真实 chips 的长度差异 */
+.hero-section__platform-skeleton {
+  display: inline-block;
+  height: calc(var(--text-xs) * 1.9);
+  border: 1px dashed var(--board-line-soft);
+  border-radius: var(--radius-full, 999px);
+  background: color-mix(in srgb, var(--board-text) 4%, transparent);
+  animation: hero-section-breath 1.6s ease-in-out infinite;
+}
+
+.hero-section__platform-skeleton--lg {
+  width: calc(var(--spacing) * 14);
+}
+
+.hero-section__platform-skeleton--md {
+  width: calc(var(--spacing) * 11);
+}
+
+.hero-section__platform-skeleton--sm {
+  width: calc(var(--spacing) * 8);
+}
+
+@keyframes hero-section-breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* 动效降级：系统减弱动效时骨架静止（对齐 HotResourcesSection） */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section__stat-skeleton,
+  .hero-section__platform-skeleton {
+    animation: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: clamp(48px, 8vw, 72px) calc(var(--spacing) * 3) calc(var(--spacing) * 8);
+  }
+
+  .hero-section__title {
+    font-size: clamp(26px, 6vw, 32px);
+  }
+
+  .hero-section__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .hero-section__search-btn {
+    padding: 0 calc(var(--spacing) * 4);
+  }
+
+  .hero-section__stats {
+    gap: calc(var(--spacing) * 8);
+  }
+}

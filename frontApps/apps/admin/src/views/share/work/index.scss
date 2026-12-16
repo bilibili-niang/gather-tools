@@ -1,0 +1,932 @@
+// Share Work — C 端作品详情页（板报/画报风，与 share/detail 同语言）
+// 布局：上排「海报 | 作品信息」，下排「全部版本」通栏纸张卡（ResourceCard 网格）
+// 强调色纪律：primary 只归装饰线与主操作；success/danger/warning 只表状态
+.share-work {
+  --share-work-paper: var(--ice-color-bg-300);
+  --share-work-paper-alt: var(--ice-color-bg-200);
+  --share-work-ink: var(--color-text-base);
+  --share-work-accent: var(--ice-color-primary);
+  --share-work-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  // 详情页统一纵向节奏：所有一级区块（页头/演职员/版本/资源明细/相关资源）
+  // 只通过这一个变量控制间距，禁止区块各自写 margin-top / margin-bottom。
+  --share-work-section-gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+  min-height: 100vh;
+  background-color: var(--share-work-paper-alt);
+  background-image: var(--share-work-texture);
+  background-blend-mode: soft-light;
+  color: var(--share-work-ink);
+}
+
+.share-work__main {
+  display: grid;
+  gap: var(--share-work-section-gap);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--page-header-offset) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12)) clamp(var(--ice-spacing-lg), 4vw, calc(var(--spacing) * 12));
+}
+
+// ========== 骨架屏（结构与真实布局同构） ==========
+
+.share-work__skeleton {
+  display: grid;
+  gap: clamp(var(--ice-spacing-lg), 3vw, var(--ice-spacing-xl));
+}
+
+.share-work__skeleton-bar {
+  height: var(--text-xs);
+  border-radius: var(--radius-sm);
+  background-color: var(--share-work-paper);
+  animation: share-work-pulse 1.2s ease-in-out infinite;
+}
+
+.share-work__skeleton-bar--back {
+  width: 9rem;
+}
+
+.share-work__skeleton-bar--title {
+  width: min(60%, 28rem);
+  height: var(--text-2xl, 1.5rem);
+  animation-delay: 0.15s;
+}
+
+.share-work__skeleton-card {
+  min-height: 14rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--share-work-paper);
+  animation: share-work-pulse 1.2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+@keyframes share-work-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// ========== 空态 ==========
+
+// 整页空态：撑满 header 之下的视口做居中；顶部 padding 让出固定 header，
+// 内容不会被 header 压住
+.share-work__empty {
+  display: flex;
+  min-height: calc(100vh - var(--page-header-offset));
+  align-items: center;
+  justify-content: center;
+  padding: var(--ice-spacing-xl);
+  padding-top: calc(var(--page-header-offset) + var(--ice-spacing-xl));
+}
+
+// ========== 页头：返回条 + 海报 | 作品信息 ==========
+
+.share-work__header {
+  // 区块间距统一由 .share-work__main 的 gap 控制，这里不再单独写 margin-bottom。
+  margin-bottom: 0;
+}
+
+.share-work__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+  border: 2px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-work-paper);
+  box-shadow: var(--ui-shadow-soft);
+  color: var(--share-work-ink);
+  transition:
+    color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.share-work__back:hover {
+  border-color: color-mix(in srgb, var(--share-work-accent) 48%, var(--color-border-base));
+  color: var(--share-work-accent);
+}
+
+.share-work__head-row {
+  display: grid;
+  // 紧凑头部（0924）：小海报 + 顶对齐——大海报底对齐会让文字块悬在半空（实测丑）
+  grid-template-columns: clamp(110px, 12vw, 150px) minmax(0, 1fr);
+  gap: clamp(var(--ice-spacing-lg), 2.5vw, var(--ice-spacing-xl));
+  align-items: start;
+  margin-top: var(--ice-spacing-lg);
+}
+
+.share-work__poster {
+  overflow: hidden;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-work-paper);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.share-work__poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.share-work__poster-empty {
+  display: flex;
+  aspect-ratio: 2 / 3;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.share-work__head-info {
+  min-width: 0;
+}
+
+.share-work p {
+  margin: 0;
+}
+
+// 标题是页头唯一视觉锚点，层级靠字号字重，不靠颜色
+.share-work__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--share-work-ink);
+  font-size: clamp(var(--text-2xl, 1.5rem), 3vw, var(--text-4xl, 2.25rem));
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.share-work__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-md);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+// 作品类型徽章（0926）：游戏/影视/书籍一目了然；画报风虚线描边 + 主题色文字
+.share-work__kind-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--ice-spacing-sm);
+  border: 1px dashed color-mix(in srgb, var(--share-work-accent) 65%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--share-work-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+}
+
+.share-work__meta-row span {
+  display: inline-flex;
+  align-items: center;
+}
+
+// 类型徽章是 inline-flex 的 span，通用 ::after 会被当成徽章内部 flex 子项，
+// 圆点和 margin 画进虚线框里，叠加徽章 padding 后形成视觉空白；这里排除它，
+// 徽章与后续元信息靠 flex gap 分隔即可。
+.share-work__meta-row span:not(.share-work__kind-chip)::after {
+  margin: 0 var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  content: "·";
+}
+
+.share-work__meta-row span:last-child::after {
+  content: none;
+}
+
+// 影片简介（0924）：头部 TMDB overview，限宽保可读性（中文长行 100+ 字没法读）+ 限行数防撑爆
+.share-work__overview {
+  display: -webkit-box;
+  max-width: 46em;
+  margin-top: var(--ice-spacing-md);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+// ========== 全部版本：纸张卡 + ResourceCard 网格 ==========
+
+.share-work__versions-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--ice-spacing-lg);
+  padding: var(--ice-spacing-xl);
+  background-color: var(--share-work-paper);
+  background-image: var(--share-work-texture);
+  background-blend-mode: soft-light;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+// 每卡唯一装饰：一条 dotted 强调线
+.share-work__versions-card::before {
+  position: absolute;
+  top: var(--spacing);
+  right: var(--ice-spacing-xl);
+  left: var(--ice-spacing-xl);
+  border-top: 3px dotted var(--share-work-accent);
+  content: "";
+  pointer-events: none;
+}
+
+.share-work__section-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-sm);
+  color: var(--share-work-ink);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+}
+
+// 网格：一行固定 4 个、自动换行（窄屏断点降为 2 列）；gap 与资源广场同参。
+// gap 必须加在网格上：.share-work__cell 壳不吸收 card-wrap 原生 margin（壳内卡 100% 宽
+// + 20px margin 会溢出，相邻卡视觉贴边，实测踩中），卡 margin 在壳内归零、间距统一走 gap
+.share-work__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(var(--ice-spacing-md), 2vw, var(--ice-spacing-xl));
+}
+
+// 版本卡定位壳：承载「覆盖季」chip（绝对定位在海报右上角，不侵入 ResourceCard 公共封装）。
+// 卡宽/比例契约由壳承担（包壳后 flex 子项会吞掉 card-wrap 自身 aspect-ratio，实测踩中），
+// card-wrap 高度跟随壳铺满
+.share-work__cell {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.share-work__cell .card-wrap {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.share-work__seasons {
+  position: absolute;
+  top: var(--ice-spacing-sm);
+  right: var(--ice-spacing-sm);
+  z-index: 2;
+  padding: 2px var(--ice-spacing-sm);
+  background: color-mix(in srgb, var(--ice-color-primary) 88%, transparent);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+// 管理端口径下架版本（0925）：卡降透明度弱化 + 左上角状态徽章。透明度只作用于卡壳，
+// 不碰 3D 倾斜 hover 的背景契约（--selected 不能加色底的坑同样适用）
+.share-work__cell--offline .card-wrap {
+  opacity: 0.45;
+}
+
+.share-work__cell-offline {
+  position: absolute;
+  top: var(--ice-spacing-sm);
+  left: var(--ice-spacing-sm);
+  z-index: 2;
+  padding: 2px var(--ice-spacing-sm);
+  background: color-mix(in srgb, var(--ice-color-warning) 88%, transparent);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+// 选中式版本卡（0924）：卡可点选。hover 不给静态描边——卡片倾斜+白色光晕已是 hover 反馈，
+// 静态框在倾斜时不跟转会与选中环叠出双框（0926 用户反馈），focus-visible 仅键盘导航可见
+.share-work__cell {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+
+  &:focus-visible {
+    outline-color: var(--ice-color-primary);
+  }
+}
+
+// 选中态（0926）：主题色外框+柔光画在 .card 盒阴影上——组件 hover 会让卡片 3D 倾斜，
+// 外框必须跟随旋转（用户反馈：静态描边环不跟转），box-shadow 属于元素渲染随 transform 一起转；
+// cell 层 hover 静态描边已整体移除（见 .share-work__cell 注释），选中环是唯一的框。
+// 依旧只做 transform/阴影，不给 wrap 加主题色底——倾斜时本体会转离 wrap 平面露出色底
+// （0924 用户实测反馈，已移除）
+
+.share-work__cell .card-wrap {
+  transition: transform 0.2s ease;
+}
+
+.share-work__cell .card {
+  transition: box-shadow 0.25s ease;
+}
+
+.share-work__cell--selected .card-wrap {
+  transform: scale(1.02);
+}
+
+// 前两层=选中环+柔光（随卡旋转），后三层=组件原生景深与纸张内框（与 .card 基础阴影一致）
+.share-work__cell--selected .card {
+  box-shadow:
+    0 0 0 2px var(--ice-color-primary),
+    0 4px 24px color-mix(in srgb, var(--ice-color-primary) 28%, transparent),
+    color-mix(in srgb, #000 66%, transparent) 0 30px 60px 0,
+    inset var(--ice-color-bg-200) 0 0 0 5px,
+    inset var(--color-white) 0 0 0 6px;
+}
+
+// 选中卡封面主题色蒙版（0926）：自底部向上渐变到透明的淡主色，与 card-info 深色蒙版同构；
+// 罩在海报上、信息层（card-info z-index:1）之下，文字不受影响。挂在 .card 内部伪元素上，
+// 随卡一起 3D 倾斜，不露 wrap 色底；72% 处即完全透明，海报上部不着色
+.share-work__cell .card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ice-color-primary) 30%, transparent) 0%,
+    color-mix(in srgb, var(--ice-color-primary) 15%, transparent) 28%,
+    transparent 72%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.share-work__cell--selected .card::after {
+  opacity: 1;
+}
+
+// 选中卡 hover：ResourceCard 默认 hover 光晕是白色系（白 40px 晕 + 白 1px 环），会盖掉/撞乱
+// 选中主题色环——选中卡 hover 的整份盒阴影换成「选中环 + 主题色光晕 + 原景深/纸张内框」，
+// 环继续随倾斜旋转（特异性 0,4,0 压过组件的 .card-wrap:hover .card 0,3,0；过渡沿用组件 0.3s）
+.share-work__cell--selected .card-wrap:hover .card {
+  box-shadow:
+    0 0 0 2px var(--ice-color-primary),
+    color-mix(in srgb, var(--ice-color-primary) 26%, transparent) 0 0 40px 5px,
+    color-mix(in srgb, #000 66%, transparent) 0 30px 60px 0,
+    inset var(--ice-color-bg-200) 0 0 0 5px,
+    inset var(--color-white) 0 0 0 6px;
+}
+
+// 「点击选中查看」提示文案（弱化，随标题行走）
+.share-work__section-tip {
+  color: var(--share-work-ink);
+  opacity: 0.55;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+// 选中资源明细卡（0924）：影片信息 + 文件树，与版本卡同纸面视觉
+.share-work__detail-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--ice-spacing-lg);
+  padding: var(--ice-spacing-xl);
+  background-color: var(--share-work-paper);
+  background-image: var(--share-work-texture);
+  background-blend-mode: soft-light;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ui-shadow-soft);
+
+  &::before {
+    position: absolute;
+    top: var(--spacing);
+    right: var(--ice-spacing-xl);
+    left: var(--ice-spacing-xl);
+    border-top: 3px dotted var(--share-work-accent);
+    content: "";
+    pointer-events: none;
+  }
+}
+
+.share-work__detail-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+}
+
+// 动作区：复制提取码 + 打开网盘链接
+.share-work__detail-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+}
+
+.share-work__detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--ice-spacing-md) var(--ice-spacing-lg);
+  min-width: 0;
+  flex: 1;
+  // 最小高度兜底两行：提取码等字段有无会让行数变化，锁住下方面板不跳
+  min-height: 96px;
+
+  // 移动端固定两列：150px minmax 在 390px 视口只放得下一列，字段纵向拉成一长条（0924 实测）
+  @media (max-width: 540px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ice-spacing-sm) var(--ice-spacing-md);
+  }
+}
+
+.share-work__detail-item {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+
+  dt {
+    color: var(--share-work-ink);
+    opacity: 0.55;
+    font-size: var(--text-xs);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--share-work-ink);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+}
+
+.share-work__tree {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--ice-spacing-md);
+}
+
+// 管理员操作组宿主（0925）：明细卡是 grid gap 布局，间距由 gap 供给，wrapper 不加外边距；
+// 与兄弟节点同为 ::before 虚线装饰层之上的内容层，保持 relative + z-index:1 一致
+.share-work__admin-bar {
+  position: relative;
+  z-index: 1;
+}
+
+// 文件树滚动容器：固定高度（非 max-height）——加载/空态/树三态共用一个容器，
+// 切换选中时面板高度恒定，页面不抖（max-height 会随内容伸缩引发布局跳动，实测踩中）
+.share-work__tree-scroll {
+  height: 420px;
+  padding: var(--ice-spacing-md);
+  overflow: auto;
+  background: color-mix(in srgb, var(--ice-color-primary) 4%, transparent);
+  border: 1px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+}
+
+.share-work__tree-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.share-work__tree-empty {
+  color: var(--share-work-ink);
+  opacity: 0.6;
+  font-size: var(--text-xs);
+}
+
+// 头部评分（TMDB voteAverage，works 富化兜底）
+.share-work__rating {
+  color: var(--share-work-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+// ========== 响应式 ==========
+
+@media (max-width: 767px) {
+  .share-work__head-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .share-work__poster {
+    max-width: 240px;
+  }
+
+  // 移动端取消固定高内滚窗：大树（实测 95 项 6137px）塞 420px 小窗要滑十几屏，
+  // 且内层滚动与页面滚动手势互相打架；改为融入页面自然滚动。
+  // 同时去虚线框/底色/内边距——ContentList 纸卡本身就是容器，双层盒在 390px
+  // 视口白吃约 28px 宽度；固定高的防抖语义（切换选中面板高度恒定）只保留在桌面
+  .share-work__tree-scroll {
+    height: auto;
+    min-height: 160px;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  // height:100% 在 auto 高容器里塌陷，加载态给固定高度撑住
+  .share-work__tree-loading {
+    height: 160px;
+  }
+
+  // 内容清单纸卡并入明细卡同一张纸（用户反馈 2026-10-08：移动端两侧 padding/margin 合适归零）——
+  // 此前树内容两侧被 main/明细卡/内容清单三层各 12px 嵌套吃掉 1/5 屏宽；去边框/阴影/底色后
+  // 树行直接铺满明细卡宽，仅行自身 8px 内距作呼吸感；明细卡 md 内距保留作标题/元数据对齐基准
+  .share-work__tree-scroll .share-detail__content-list {
+    padding: 0;
+    overflow: hidden;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .share-work {
+    --share-work-section-gap: var(--ice-spacing-md);
+  }
+
+  .share-work__main {
+    padding: var(--page-header-offset) var(--ice-spacing-md) var(--ice-spacing-md);
+  }
+
+  // 紧凑头部：小海报居左、标题/元信息居右，替代「大海报独占一行 + 右侧留白」
+  .share-work__head-row {
+    grid-template-columns: minmax(96px, 38vw) minmax(0, 1fr);
+    gap: var(--ice-spacing-md);
+    align-items: center;
+  }
+
+  .share-work__poster {
+    max-width: none;
+  }
+
+  .share-work__title {
+    font-size: clamp(var(--text-lg), 4.8vw, var(--text-xl));
+  }
+
+  .share-work__meta-row {
+    margin-top: var(--ice-spacing-sm);
+  }
+
+  .share-work__versions-card {
+    padding: var(--ice-spacing-md);
+  }
+
+  // 版本卡（ResourceCard .card-wrap 原生 min-width 240px）在手机上巨型化，降为两列
+  .share-work__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ice-spacing-sm);
+  }
+
+  // 详情区移动端堆叠：横排时操作按钮会把元数据网格挤压到逐字竖排（412px 视口实测）
+  .share-work__detail-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // 与 versions-card 同参：xl 内边距在手机上白吃内容宽度，文件树行宽直接受益
+  .share-work__detail-card {
+    padding: var(--ice-spacing-md);
+  }
+
+  .share-work__detail-actions {
+    width: 100%;
+
+    .ice-btn {
+      flex: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-work__skeleton-bar,
+  .share-work__skeleton-card {
+    animation: none;
+  }
+
+  .share-work__back {
+    transition: none;
+  }
+
+  .share-work__cell {
+    transition: none;
+  }
+
+  .share-work__cell .card-wrap {
+    transition: none;
+  }
+
+  .share-work__cell .card {
+    transition: none;
+  }
+
+  .share-work__cell .card::after {
+    transition: none;
+  }
+
+  .share-work__cell--selected .card-wrap {
+    transform: none;
+  }
+}
+
+// 三级模型 P2：影片归属系列入口（「属于作品：蜘蛛侠」）
+.share-work__series-link {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ice-color-text-2, #666);
+}
+
+.share-work__series-btn {
+  padding: 2px 10px;
+  border: 1px solid var(--ice-color-primary);
+  border-radius: 999px;
+  background: none;
+  color: var(--ice-color-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+
+  &:hover {
+    background: color-mix(in srgb, var(--ice-color-primary) 10%, transparent);
+  }
+}
+
+// ============ 作品详情页副信息（2026-12-10：分类 chips / 副档案 / 演职员表）============
+
+// 分类行：标准类目用主色描边胶囊（可扫读），bangumi 等次要标签弱化为虚线小标签
+.share-work__genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-md) !important;
+}
+
+.share-work__genre-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 calc(var(--ice-spacing-sm) + 2px);
+  border: 1px solid color-mix(in srgb, var(--share-work-accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--share-work-accent) 8%, transparent);
+  color: var(--share-work-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+}
+
+.share-work__genre-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--ice-spacing-sm);
+  border: 1px dashed var(--color-border-base);
+  border-radius: 999px;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  line-height: 20px;
+}
+
+// 副档案行（上映/地区/片长/语言/系列）：与基础档案行同字号，用 · 分隔
+.share-work__side-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+  margin-top: var(--ice-spacing-sm) !important;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.share-work__side-meta span::after {
+  margin-left: var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+  content: "·";
+}
+
+.share-work__side-meta span:last-child::after {
+  content: none;
+}
+
+.share-work__collection {
+  color: var(--share-work-accent);
+}
+
+// 演职员区块：纸面卡片，与头卡同视觉语言（细边框 + 柔和阴影）
+// 与其他一级区块的间距统一走 .share-work__main 的 --share-work-section-gap。
+.share-work__cast {
+  margin-bottom: 0;
+  padding: clamp(var(--ice-spacing-md), 2vw, var(--ice-spacing-lg)) clamp(var(--ice-spacing-lg), 3vw, var(--ice-spacing-xl));
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background: var(--share-work-paper);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.share-work__cast-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+}
+
+.share-work__section-title {
+  margin: 0;
+  color: var(--share-work-ink);
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: var(--font-weight-bold);
+}
+
+.share-work__cast-count {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+// 展开按钮靠右，避免与标题抢注意力
+.share-work__cast-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.share-work__cast-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ice-spacing-lg);
+  margin-top: var(--ice-spacing-md);
+}
+
+// 相关资源是页面最后一段：外层间距交给 .share-work__main 的 gap，
+// 只保留分隔线 + 段前留白，避免它自带的 margin-top 再叠一层。
+.share-work__main .related-resources {
+  margin-top: 0;
+  padding-top: var(--share-work-section-gap);
+}
+
+// 关键职员行：岗位列固定宽度对齐（导演/编剧/制片 左对齐成表）
+// 2026-12-11 版式打磨：宽屏双列铺满（原先单列右侧大片留白），窄屏自动回落单列
+.share-work__crew-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--ice-spacing-sm) var(--ice-spacing-xl);
+  margin: 0;
+}
+
+.share-work__crew-row {
+  display: grid;
+  grid-template-columns: clamp(56px, 8vw, 76px) minmax(0, 1fr);
+  gap: var(--ice-spacing-sm);
+  font-size: var(--text-sm, 0.875rem);
+}
+
+.share-work__crew-row dt {
+  color: var(--color-text-tertiary);
+}
+
+.share-work__crew-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-base);
+}
+
+// 演员网格：固定列数（与折叠态一行的演员数 8 对齐，避免末行留空档）
+// 2026-12-11 版式打磨：单元格加宽到 112px 以上，长姓名/角色少截断；窄屏按断点降列
+.share-work__cast-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--ice-spacing-md) var(--ice-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-work__cast-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+// 展开区的续接演员网格：与首屏网格之间留出与行间距一致的过渡空隙
+.share-work__cast-grid--more {
+  margin-top: var(--ice-spacing-lg);
+}
+
+.share-work__cast-avatar {
+  width: 100%;
+  max-width: 96px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--share-work-paper-alt);
+  object-fit: cover;
+}
+
+// 无头像占位：姓名首字 + 主题色淡底，避免网格里出现纯灰空洞
+.share-work__cast-avatar--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--share-work-accent);
+  font-size: var(--text-xl, 1.25rem);
+  font-weight: var(--font-weight-bold);
+}
+
+.share-work__cast-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-base);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-work__cast-role {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 展开后的完整职员分组：双列（部门 + 岗位：姓名），窄屏单列
+.share-work__crew-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ice-spacing-lg);
+  margin-top: var(--ice-spacing-lg);
+  padding-top: var(--ice-spacing-md);
+  border-top: 1px dashed var(--color-border-base);
+}
+
+.share-work__crew-group h3 {
+  margin: 0 0 var(--ice-spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.share-work__crew-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm, 0.875rem);
+}
+
+.share-work__crew-job {
+  margin-right: var(--ice-spacing-sm);
+  color: var(--color-text-tertiary);
+}
+
+@media (width <= 1024px) {
+  .share-work__cast-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 640px) {
+  .share-work__cast {
+    padding: var(--ice-spacing-md);
+  }
+
+  .share-work__cast-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .share-work__cast-toggle {
+    margin-left: 0;
+  }
+
+  .share-work__cast-head {
+    flex-wrap: wrap;
+  }
+}

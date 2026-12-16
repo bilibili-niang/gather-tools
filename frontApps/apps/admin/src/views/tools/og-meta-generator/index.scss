@@ -1,0 +1,50 @@
+// 网页分享卡片生成器（og-meta-generator）页面私有样式
+// 2026-11-03 自 tool-plain.scss 迁出；跨工具共享面板类在 @/components/ToolPageShell/toolPlain.scss
+// 原 tool-plain.scss 中 .og-pane__url 重复定义两次（布局段 + 文本段），迁出时合并为一条（属性不冲突，渲染等价）
+// .og-pane__title 原引 var(--color-text) 全仓无定义（声明静默失效靠继承），已修正为 var(--color-text-base)
+
+.og-pane__url {
+  flex: 1;
+  min-width: 240px;
+  font-size: 12px;
+  color: var(--ice-color-primary);
+}
+
+.og-pane__preview {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-width: 520px;
+  background-color: var(--ui-bg);
+}
+
+.og-pane__image {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  background-color: var(--color-border-base);
+}
+
+.og-pane__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.og-pane__site {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.og-pane__title {
+  font-size: 15px;
+  color: var(--color-text-base);
+}
+
+.og-pane__desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}

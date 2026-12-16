@@ -1,0 +1,102 @@
+.admin-share-list {
+  // 页面级布局：SearchTable 填满内容区高度，表格区内部滚动（筛选表单/分页常驻），
+  // 筛选表单折行（窄屏多一行）不再把整页高度撑走
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // 外层 area 只作布局容器（高度差 ≤4px 不产生滚动条）；
+  // 真正的滚动交给内层组件 area 兜底与 antd 表体自身（scroll.y）
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
+
+  .st-filter-item {
+    // 国家/地区下拉占位文案较长，150px 会截断；与 index.tsx filter.country minWidth 同步（2026-11-24）
+    min-width: 200px;
+  }
+
+  .st-filter-item:first-child {
+    min-width: 220px;
+  }
+}
+
+
+// ========== 批量操作条 ==========
+.admin-share-batch-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-md);
+  flex-wrap: wrap;
+}
+
+// 选中徽章样式已收敛到 components/BatchSelection（admin-share-batch-selection）
+
+// TMDB 批量匹配确认弹窗
+.admin-share-enrich-confirm {
+  line-height: 1.8;
+
+  &__warn {
+    color: var(--ice-color-warning);
+  }
+}
+
+// 提取码列：码文本 + 复制按钮
+.admin-share-code-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+
+  &__code {
+    font-family: monospace;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+}
+
+// 操作列：详情链接 + 内嵌操作组（2026-10-06 与详情页操作同步）
+.share-list-row-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ice-spacing-sm);
+
+  &__purged {
+    display: inline-flex;
+    gap: var(--ice-spacing-sm);
+  }
+
+  .share-resource-actions__group {
+    align-content: flex-start;
+    // 自然响应式：跟随操作列实际宽度排布——宽屏列被拉伸时按钮单排放得下就单排，
+    // 窄屏/按钮多的行（如手动匹配+自动匹配）放不下时 flex-wrap 自然折行
+    flex: 1 1 auto;
+  }
+}
+
+// ==== 1000/page 大分页性能优化：浏览器跳过屏外行的布局与绘制 ====
+// content-visibility: auto 让视口外 ~980 行不参与渲染（滚动时按需渲染），
+// contain-intrinsic-size 提供行高占位（与实际行高一致，避免滚动条抖动）。
+// 注意：依赖浏览器原生支持（Chrome/Edge 85+），不影响 fixed 操作列（同 tr 内 sticky）
+.st-table-area tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 53px;
+}

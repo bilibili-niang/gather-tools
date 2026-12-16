@@ -1,0 +1,68 @@
+{
+  "perm": {
+    "common": { "all": "すべて", "yes": "はい", "no": "いいえ" },
+    "crud": { "createOk": "作成しました", "editOk": "保存しました", "toggleOk": "ステータスを更新しました" },
+    "field": {
+      "userName": "アカウント名", "userNamePh": "アカウント名を入力（2〜10桁）", "userNamePh2": "アカウント名を入力",
+      "phone": "電話番号", "phonePh": "11桁の電話番号を入力",
+      "email": "メール", "emailPh": "メールを入力（任意）",
+      "roleId": "ロールID", "roleIdPh": "デフォルト1（一般ユーザー）",
+      "role": "ロール", "rolePh": "ロールを選択（複数可、未選択=ロールなし）",
+      "password": "初期パスワード", "passwordPh": "初期パスワードを入力",
+      "account": "アカウント", "accountPh": "アカウントを入力",
+      "accountPassword": "パスワード", "accountPasswordPh": "パスワードを入力",
+      "type": "種類", "status": "ステータス", "createdAt": "作成日時", "actions": "操作",
+      "code": "権限コード", "codePh": "例: user:create", "codeFormatPh": "例: user:create（ドメイン:アクション、小文字）",
+      "module": "モジュール", "modulePh": "例: user",
+      "displayName": "表示名", "displayNamePh": "例: ユーザー作成", "displayNamePhCreate": "表示名を入力、例: 管理者",
+      "source": "ソース", "remark": "備考", "remarkPh": "任意（api型は METHOD /path を記録可）",
+      "roleName": "ロール名", "roleNamePh": "ロール名を入力、例: admin",
+      "description": "説明", "descriptionPh": "ロール説明を入力",
+      "isDefault": "デフォルトロール"
+    },
+    "type": {
+      "page": "ページ", "section": "セクション", "sectionLong": "表示セクション", "button": "ボタン", "api": "API",
+      "pageOpt": "ページ page", "sectionOpt": "セクション section", "buttonOpt": "ボタン action", "apiOpt": "API api",
+      "group": "グループ"
+    },
+    "status": { "on": "有効", "off": "停止中", "enable": "有効", "disable": "無効" },
+    "action": { "edit": "編集", "delete": "削除", "save": "保存" },
+    "account": {
+      "crudTitle": "アカウント",
+      "roleDisabled": "（停止中）",
+      "roleSaveFailedBase": "ロールの保存に失敗",
+      "roleSaveFailedFull": "ロールの保存に失敗（アカウント情報は保存済み）",
+      "roleSavedSuffix": "（アカウント情報は保存済み）",
+      "resetTitle": "「{name}」のパスワードをリセット",
+      "resetContent": "このアカウントのパスワードを初期パスワード「{password}」にリセットしますか？リセット後、旧パスワードはすぐに無効になります。",
+      "resetOk": "リセット確認", "newPasswordPh": "新しいパスワードを入力",
+      "resetSuccess": "パスワードをリセットしました", "resetFail": "リセットに失敗しました",
+      "unbindTitle": "GitHub の連携解除",
+      "unbindContent": "解除後、「{name}」はアカウントとパスワードでのみログインできます。GitHub 作成アカウント（gh_ 接頭辞）の場合はパスワードの利用可否を先に確認してください。",
+      "unbindOk": "解除確認", "unbindSuccess": "連携を解除しました", "unbindFail": "解除に失敗しました",
+      "add": "アカウント追加", "admin": "管理者", "normal": "一般",
+      "channel": "ログイン手段", "passwordLogin": "パスワード",
+      "resetPwd": "パスワードリセット", "unbind": "連携解除"
+    },
+    "list": {
+      "manualAdd": "手動追加", "syncManifest": "マニフェスト同期",
+      "manual": "手動", "auto": "自動",
+      "fillRequired": "権限コードと表示名を入力してください",
+      "manualAddTitle": "権限ポイントを手動追加", "add": "追加"
+    },
+    "role": {
+      "add": "ロール追加", "crudTitle": "ロール", "editTitle": "ロール編集",
+      "assign": "権限割当", "assignTitle": "権限割当 · {name}",
+      "funcTab": "機能権限（{n}）", "apiTab": "API権限（{n}）",
+      "groupCount": "{label}（{n}）",
+      "tip": "リーフ権限のみ保存します。ボタン/セクションをチェックすると同モジュールのページ権限が自動補完されます（悬空授权の防止）。",
+      "apiBound": "API連携あり"
+    },
+    "basic": {
+      "crudTitle": "アカウント管理",
+      "disableConfirm": "無効化の確認", "disableContent": "アカウント「{name}」を無効にしますか？",
+      "disableOk": "無効化しました", "disableFail": "無効化に失敗しました",
+      "enableOk": "有効化しました", "enableFail": "有効化に失敗しました"
+    }
+  }
+}

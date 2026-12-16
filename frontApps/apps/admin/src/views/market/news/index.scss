@@ -1,0 +1,52 @@
+// 市场情报新闻页（需求 §6）
+.ice-market-news {
+  min-height: 50vh;
+}
+
+.ice-market-news__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ice-spacing-md);
+  margin-bottom: var(--ice-spacing-md);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.ice-market-news__source {
+  width: 200px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+.ice-market-news__total {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ice-market-news__link {
+  color: var(--ice-color-primary);
+
+  &:hover {
+    color: color-mix(in srgb, var(--ice-color-primary) 80%, var(--ice-color-danger));
+  }
+}
+
+.ice-market-news__title {
+  color: var(--color-text-base);
+}
+
+.ice-market-news__summary {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

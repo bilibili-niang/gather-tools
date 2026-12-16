@@ -1,0 +1,15 @@
+{
+  "name": "@pkg/utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "module": "./lib.ts",
+  "main": "./lib.ts",
+  "exports": {
+    ".": "./lib.ts",
+    "./file/formatters": "./src/file/formatters.ts"
+  },
+  "dependencies": {
+    "gsap": "^3.14.2"
+  }
+}

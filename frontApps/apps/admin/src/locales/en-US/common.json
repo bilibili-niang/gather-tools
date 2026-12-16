@@ -1,0 +1,100 @@
+{
+  "common": {
+    "langName": "English",
+    "search": "Search",
+    "reset": "Reset",
+    "confirm": "OK",
+    "cancel": "Cancel",
+    "close": "Close",
+    "more": "More",
+    "collapse": "Collapse",
+    "open": "Open",
+    "copy": "Copy",
+    "copied": "Copied",
+    "loading": "Loading…",
+    "noData": "No data",
+    "back": "Back",
+    "openNavMenu": "Open navigation menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "redirecting": "Redirecting to the decoration page...",
+    "cronPreset": {
+      "everyMinute": "Every minute",
+      "every5Min": "Every 5 minutes",
+      "every30Min": "Every 30 minutes",
+      "hourly": "Hourly",
+      "daily9": "Daily at 9:00",
+      "daily3am": "Daily at 3:00 AM",
+      "weekday9": "Weekdays at 9:00"
+    },
+    "cronStatus": {
+      "idle": "Idle",
+      "running": "Running",
+      "paused": "Paused",
+      "error": "Error"
+    },
+    "cronLogStatus": {
+      "running": "Running",
+      "success": "Success",
+      "failed": "Failed",
+      "timeout": "Timeout"
+    },
+    "crawlStatus": {
+      "pending": "Pending",
+      "running": "Running",
+      "success": "Completed",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "gotIt": "Got it",
+    "userDefault": "User",
+    "msg": {
+      "start": "Start",
+      "finish": "Finish",
+      "resource": "Resource {id}",
+      "itemNo": "#{no}",
+      "treeBuilt": "✓ Tree built",
+      "treeUnchanged": "No tree / unchanged",
+      "fileCount": "{n} files",
+      "noSteps": "This run has no step records",
+      "noLogDetail": "No execution details available (logs expired or task is too old)",
+      "collapseDetail": "Hide details ▴",
+      "expandDetail": "Show details ▾",
+      "title": "Notifications",
+      "unread": "{n} unread",
+      "markAllRead": "Mark all as read",
+      "clearRead": "Clear read",
+      "empty": "No messages yet. Task start and finish notifications will appear here.",
+      "loadMore": "Load more",
+      "noMore": "No more"
+    },
+    "themeToggle": {
+      "toastDark": "Dark mode enabled",
+      "toastLight": "Light mode enabled",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode",
+      "colorTitle": "Theme color",
+      "switchColor": "Change theme color"
+    }
+  },
+  "lang": {
+    "switch": "Switch language"
+  },
+  "seo": {
+    "siteName": "Zandian Tools",
+    "landingTitle": "Zandian Tools | Resource Sharing Community",
+    "landingDescription": "Discover and share quality cloud-drive resources across Aliyun Drive, Quark, Baidu Netdisk, 115, 123pan and Lanzou. Zandian Tools is a growing collection of practical web tools.",
+    "landingKeywords": "Zandian Tools,web tools,resource sharing,cloud drive,Aliyun Drive,Quark,Baidu Netdisk,115,123pan,Lanzou,community",
+    "welcomeTitle": "Zandian Tools | Welcome",
+    "welcomeDescription": "Welcome to Zandian Tools — a growing collection of practical web tools.",
+    "welcomeKeywords": "Zandian Tools,web tools,welcome,resource sharing,cloud drive",
+    "sharePublicTitle": "Shared resource | Zandian Tools",
+    "sharePublicDescription": "View cloud-drive resource details, access codes and link health, then open the drive link in one click.",
+    "shareDetailTitle": "{title} | Zandian Tools",
+    "shareDetailDescription": "{title} — cloud-drive resource details, access codes and link health.",
+    "shareWorkTitle": "{title} | Zandian Tools",
+    "shareWorkDescription": "{title} — related cloud-drive resources and work details.",
+    "blogDetailTitle": "{title} | Zandian Tools",
+    "blogDetailDescription": "{title} — an article from the Zandian Tools community."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "quiz": {
+    "ui": {
+      "theme": "テーマ",
+      "status": "ステータス",
+      "allThemes": "すべてのテーマ",
+      "allStatuses": "すべてのステータス",
+      "detail": "詳細",
+      "detailTitle": "回答記録",
+      "detailTitleWithTheme": "回答記録 · {theme}",
+      "loading": "読み込み中…",
+      "noData": "データがありません",
+      "anonymous": "匿名",
+      "notAnalyzed": "分析未完了",
+      "durationValue": "{seconds}秒",
+      "answerValue": "回答：{key} · {text}",
+      "notAnswered": "未回答",
+      "appTitle": "AI 性格分析",
+      "appDesc": "テーマを選択するとAIが10問の選択問題を生成します。全問回答すると専用の分析レポートが得られます。",
+      "home": "ホーム",
+      "nicknamePlaceholder": "ニックネーム（任意、レポートに表示されます）",
+      "submitAnalysis": "回答を送信して分析レポートを生成",
+      "remainingQuestions": "あと {count} 問"
+    },
+    "col": {
+      "time": "時間",
+      "nickname": "ニックネーム",
+      "questionCount": "問題数",
+      "duration": "所要時間",
+      "operation": "操作"
+    },
+    "status": {
+      "questioning": "回答中",
+      "answered": "分析待ち",
+      "analyzed": "分析済み",
+      "failed": "分析失敗"
+    },
+    "theme": {
+      "persona": {
+        "name": "性格分析",
+        "description": "10問の状況設定問題で、あなたの性格と行動パターンを分析します"
+      },
+      "character": {
+        "name": "キャラクター分析",
+        "description": "「あなたならどうする」状況問題で、最も近い人格原型を診断します"
+      },
+      "love": {
+        "name": "恋愛人格",
+        "description": "10問の恋愛シチュエーションで、親密関係での関わり方を分析します"
+      }
+    }
+  }
+}

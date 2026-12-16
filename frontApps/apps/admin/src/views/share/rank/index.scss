@@ -1,0 +1,132 @@
+/**
+ * Share Rank 榜单页样式（R7）
+ * 变量体系：--ice-color-*（项目通用）
+ */
+
+.share-rank-page {
+  min-height: 100vh;
+  background: rgb(var(--ice-color-bg));
+}
+
+.rank-body {
+  max-width: 720px;
+  margin: 0 auto;
+  // 顶部让位固定站头（LandingHeader 56px），缺此偏移时标题被盖在头下（2026-10-09 移动端审查 P0）
+  padding: calc(24px + var(--page-header-offset, 0px)) 16px 48px;
+}
+
+.rank-title {
+  margin: 0 0 16px;
+  color: rgb(var(--ice-color-text));
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.rank-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rank-tab {
+  padding: 6px 16px;
+  color: rgb(var(--ice-color-text-secondary));
+  font-size: 14px;
+  background: rgb(var(--ice-color-fill-quaternary));
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    color: rgb(var(--ice-color-text));
+  }
+
+  &.is-active {
+    color: rgb(var(--ice-color-primary));
+    background: rgb(var(--ice-color-primary-bg, var(--ice-color-fill-quaternary)));
+    border-color: rgb(var(--ice-color-primary));
+  }
+}
+
+.rank-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgb(var(--ice-color-bg-container));
+  border: 1px solid rgb(var(--ice-color-border));
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: rgb(var(--ice-color-shadow));
+  }
+}
+
+.rank-no {
+  flex: none;
+  width: 28px;
+  color: rgb(var(--ice-color-text-secondary));
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+
+  &.is-top {
+    color: rgb(var(--ice-color-warning));
+  }
+}
+
+.rank-poster {
+  flex: none;
+  width: 44px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 6px;
+
+  &.is-empty {
+    background: rgb(var(--ice-color-fill-quaternary));
+  }
+}
+
+.rank-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rank-name {
+  overflow: hidden;
+  color: rgb(var(--ice-color-text));
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-meta {
+  color: rgb(var(--ice-color-text-secondary));
+  font-size: 12px;
+}

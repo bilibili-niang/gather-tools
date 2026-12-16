@@ -1,0 +1,65 @@
+// 分页强调色跟随主题主色：antd cssinjs 默认 colorPrimary 不随主题色选择器联动。
+// 覆盖点与 fork 样式（components/pagination/style/index.tsx）中所有 colorPrimary 出场位一一对应。
+// 特异性注意：cssinjs 规则形如 :where(hash).ice-pagination.ice-pagination-simple .ice-pagination-simple-pager input:focus，
+// :where 只归零 hash 段，类链照样计特异性——本文件统一以 .ice-pagination.ice-pagination（同元素类重复）开头压过一级。
+.#{$prefix}-pagination.#{$prefix}-pagination {
+  // 尺寸选择器宽度放开：@pkg/ui Select 封装默认 width:100px，装不下「1000 / page」，
+  // 首字符会被裁掉；交还给 antd 按内容自适应
+  .#{$prefix}-pagination-options .#{$prefix}-pagination-options-size-changer {
+    width: auto;
+  }
+
+  // 翻页箭头（simple 与标准模式同构，按钮均为 -item-link）
+  .#{$prefix}-pagination-prev:not(:disabled) .#{$prefix}-pagination-item-link,
+  .#{$prefix}-pagination-next:not(:disabled) .#{$prefix}-pagination-item-link {
+    &:hover {
+      border-color: var(--ice-color-primary);
+      color: var(--ice-color-primary);
+    }
+  }
+
+  // 页码项：非激活 hover 描主色；激活项主色实底白字，hover 加深一档
+  .#{$prefix}-pagination-item {
+    &:hover:not(.#{$prefix}-pagination-item-active) {
+      border-color: var(--ice-color-primary);
+
+      a {
+        color: var(--ice-color-primary);
+      }
+    }
+
+    &.#{$prefix}-pagination-item-active {
+      border-color: var(--ice-color-primary);
+      background: var(--ice-color-primary);
+
+      a {
+        color: #fff;
+      }
+
+      &:hover:not(:empty) {
+        border-color: var(--ice-color-primary-600);
+        background: var(--ice-color-primary-600);
+      }
+    }
+  }
+
+  // 省略号 hover 浮现的双箭头图标
+  .#{$prefix}-pagination-jump-prev .#{$prefix}-pagination-item-link-icon,
+  .#{$prefix}-pagination-jump-next .#{$prefix}-pagination-item-link-icon {
+    color: var(--ice-color-primary);
+  }
+
+  // simple 当前页输入框 / 快速跳页输入框（rc-pagination 渲染的裸 input，无独立类名）
+  .#{$prefix}-pagination-simple-pager input:not(:disabled),
+  .#{$prefix}-pagination-options-quick-jumper input:not(:disabled) {
+    &:hover {
+      border-color: var(--ice-color-primary);
+    }
+
+    &:focus {
+      border-color: var(--ice-color-primary);
+      color: var(--ice-color-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice-color-primary) 15%, transparent);
+    }
+  }
+}

@@ -1,0 +1,229 @@
+// Share Home — 板报/画报风格（参照 example/demo1 + skills/ui-style-guide）
+// 纸面层 = 底色 + 内联 SVG 噪点纹理 + soft-light 混合；装饰 = dotted 装饰线 + 2px 实线边框
+.share-home {
+  // 组件级局部变量：值引用已有全局变量（style-writing §4 例外条款）
+  --board-accent: var(--ice-color-primary);
+  --share-home-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--page-header-offset) var(--ice-spacing-md) var(--ice-spacing-md);
+
+  // 纸面层：深浅色随 --ice-color-bg-200 自动切换
+  background-color: var(--ice-color-bg-200);
+}
+
+// ========== Hero 搜索横幅 ==========
+.share-home__hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--ice-spacing-xl);
+  padding: clamp(28px, 4vw, 44px) 16px clamp(24px, 3vw, 36px);
+  border: 2px dashed var(--color-border-base);
+  border-radius: var(--radius-sm);
+  background-color: var(--ice-color-bg-300);
+  background-image: var(--share-home-texture);
+  background-blend-mode: soft-light;
+  box-shadow: var(--ui-shadow-soft);
+  color: var(--color-text-base);
+  text-align: center;
+}
+
+.share-home__hero::before {
+  position: absolute;
+  top: var(--ice-spacing-md);
+  right: var(--ice-spacing-xl);
+  left: var(--ice-spacing-xl);
+  border-top: 3px dotted var(--board-accent);
+  content: "";
+  pointer-events: none;
+}
+
+.share-home__hero::after {
+  position: absolute;
+  right: var(--ice-spacing-lg);
+  bottom: var(--ice-spacing-sm);
+  left: var(--ice-spacing-lg);
+  border-top: 3px dotted color-mix(in srgb, var(--board-accent) 45%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.share-home__hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+// ========== 搜索纸条 ==========
+// 输入框/选择器使用 @pkg/ui 组件，配色由组件主题（ice-* 变量 + darkAlgorithm）接管，
+// 此处只做容器装饰，禁止覆盖组件内部背景/文字色
+.share-home__search {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ice-spacing-sm);
+  align-items: stretch;
+  padding: var(--ice-spacing-sm);
+  border: 2px solid var(--color-border-base);
+  border-radius: var(--radius-lg);
+  background-color: var(--ice-color-bg-300);
+}
+
+// 输入框 + 搜索按钮编组：占首行（组内 flex 已保证同行）
+.share-home__search-group {
+  display: flex;
+  flex: 1 1 100%;
+  min-width: 0;
+  gap: var(--ice-spacing-sm);
+  align-items: stretch;
+}
+
+.share-home__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// 筛选下拉独立一行：grid 每行 4 个等宽，超出自动换行（2026-10-17 用户定档）
+.share-home__filters {
+  // flex 子项必须显式撑满，否则按内容固有宽度收缩，选中项变短会连带整行过滤器变窄
+  flex: 1 1 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ice-spacing-sm);
+  align-items: stretch;
+}
+
+// grid 轨道负责分宽，Select 根元素撑满所在单元格
+.share-home__filters > .ice-select {
+  width: 100%;
+}
+
+// 清空筛选：收进搜索框右侧 suffix，仅任一筛选激活时显示。
+// 图标本体用主题次级色，hover 升为主色并放大一点，明示可点击。
+.share-home__clear-filters-icon {
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  transition: color 0.2s var(--interaction-easing), transform 0.2s var(--interaction-easing);
+
+  &:hover {
+    color: var(--ice-color-primary);
+    transform: scale(1.1);
+  }
+}
+
+// 筛选区窄屏压缩（≤480，与 tsx narrowQuery 一致；卡片网格的 640 是防单列塌陷，勿同步改）——
+// 控件降为 middle 规格（tsx 侧同步）、纵向堆叠（输入框+按钮通栏首行、筛选下拉通栏次行组内换行）、内边距收紧
+@media (max-width: 480px) {
+  .share-home__hero {
+    margin-bottom: var(--ice-spacing-md);
+    padding: var(--ice-spacing-md) var(--ice-spacing-sm);
+  }
+
+  .share-home__search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ice-spacing-xs);
+    padding: var(--ice-spacing-xs);
+  }
+
+  .share-home__search-group,
+  .share-home__filters {
+    min-width: 0;
+  }
+
+  // 窄屏筛选降为每行 2 个等宽（grid 列数减半，Select 已 width:100% 撑满单元格）
+  .share-home__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// 搜索按钮：@pkg/ui Button（type=primary）接管主题配色，这里只做布局约束：
+// ICE UI 把输入框统一为 var(--ui-component-height)（36px），按钮跟进同一变量保持等高
+.share-home__search .share-home__search-btn {
+  height: var(--ui-component-height);
+  flex-shrink: 0;
+}
+
+// ========== 卡片网格 ==========
+.share-home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: clamp(var(--ice-spacing-md), 2vw, var(--ice-spacing-xl));
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ice-spacing-sm);
+  }
+
+  // 420px 以下保持双列：一格一行海报在手机上不可用（0924 移动端优化，移除原单列规则）
+}
+
+// ========== 首查加载骨架（与卡片同 3:4 海报比例的呼吸占位块） ==========
+.share-home__skeleton {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  background: var(--ui-bg-hover);
+  animation: share-home-skeleton-breath 1.6s ease-in-out infinite;
+}
+
+@keyframes share-home-skeleton-breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-home__skeleton {
+    animation: none;
+  }
+}
+
+.share-home__empty {
+  padding: var(--ice-spacing-xl) 0;
+}
+
+// ========== 总数行（0922 T3.1） ==========
+// 语义化为 h2（无障碍标题层级），清零浏览器默认 margin/字重，保留原视觉
+.share-home__count {
+  margin: 0;
+  padding: var(--ice-spacing-xs) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+// 视觉隐藏但保留在无障碍树：给页面提供唯一 h1（WCAG 2.2 1.3.1）
+.share-home__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// 分页器（0924 用户需求：加载更多 → 标准分页器，@pkg/ui 二次封装主题色联动）
+.share-home__pagination {
+  display: flex;
+  justify-content: center;
+  padding: var(--ice-spacing-xl) 0 var(--ice-spacing-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

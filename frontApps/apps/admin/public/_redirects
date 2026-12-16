@@ -1,0 +1,12 @@
+# Cloudflare Pages 路由规则（对齐 Vercel vercel.json rewrites 口径，2026-10-30）
+# 说明：301/302 先于静态资源匹配，200 重写只在无静态文件命中时兜底——
+# SPA 兜底不会遮蔽 /assets/* 等真实产物
+# sitemap/robots 由后端 DNS-only 直连域 play.fight4beauty.com 提供 SEO 数据源（2026-12-09 绕开 Tunnel）
+/robots.txt https://play.fight4beauty.com/robots.txt 302
+/sitemap.xml https://play.fight4beauty.com/sitemap.xml 302
+# /upload 静态图片 302 到后端（2026-11-18 修复简历头像/PDF 导出：相对路径头像原被下方
+# SPA 兜底成 text/html——画布裂图且 html-to-image 截图失败。CF Pages 不支持外域 200 代理
+# （官方文档 Proxying will only support relative URLs），改用外域 302——robots/sitemap 同款先例）
+/upload/* https://play.fight4beauty.com/upload/:splat 302
+# SPA 兜底：前端 history 路由（/quiz /landing /share/* 等）全部回 index.html
+/* /index.html 200

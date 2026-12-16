@@ -1,0 +1,115 @@
+@import '@/styles/design-tokens.scss';
+
+// CitySwitcher —— 板报式 chip：纸色 + 2px 实线 + serif + UPPERCASE
+// 激活态：实色主色 + 内嵌 multiply 叠层（参照 demo1 .aug-tog-char::before）
+.weather-city-switcher {
+  width: 100%;
+}
+
+.weather-city-switcher__track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+  justify-content: center;
+}
+
+.weather-city-switcher__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  height: 40px;
+  padding: 0 $spacing-xl;
+  font-family: var(--board-title);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--board-text);
+  background-color: var(--board-paper);
+  border: 2px solid var(--board-line);
+  border-radius: $radius-sm;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color $duration-fast cubic-bezier(0.4, 0, 0.2, 1),
+    border-color $duration-fast cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow $duration-fast cubic-bezier(0.4, 0, 0.2, 1);
+  // 交错延迟由 tsx 注入 --stagger-delay（按索引偏移），此处为规则本体
+  transition-delay: var(--stagger-delay, 0ms);
+
+  // multiply 叠层（hover/active 显现）
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      transparent 20%,
+      color-mix(in srgb, var(--board-accent) 60%, transparent)
+    );
+    background-size: 250%;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    transition:
+      opacity $duration-fast cubic-bezier(0.4, 0, 0.2, 1),
+      background-size $duration-fast cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  &:hover {
+    // 只做边框/阴影反馈，文字色保持稳定——否则切换激活时文字会经历「灰→蓝→白」两段变色
+    border-color: var(--board-accent);
+    box-shadow: 3px 3px 0 var(--board-line);
+
+    &::before {
+      opacity: 0.18;
+      background-size: 175%;
+    }
+  }
+
+  &:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--board-line);
+  }
+
+  &--active {
+    // 主色底不随明暗切换，文字必须用固定白（board-paper 在暗色下是深色）
+    color: #fff;
+    background-color: var(--board-accent);
+    border-color: var(--board-accent);
+    box-shadow: 3px 3px 0 var(--board-line);
+
+    &::before {
+      opacity: 0.4;
+      mix-blend-mode: screen;
+      background: linear-gradient(
+        to right,
+        transparent 30%,
+        color-mix(in srgb, #fff 22%, transparent)
+      );
+    }
+
+    &:hover {
+      color: #fff;
+      border-color: var(--board-accent);
+    }
+  }
+}
+
+.weather-city-switcher__chip-text {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

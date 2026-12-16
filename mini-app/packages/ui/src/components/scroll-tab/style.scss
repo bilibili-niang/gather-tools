@@ -1,0 +1,26 @@
+.ice-scroll-tab {
+  width: 100%;
+  overflow: hidden;
+  &.ice-scroll-tab--vertical {
+    height: 100%;
+    .ice-scroll-tab__scroll {
+      height: 100%;
+    }
+    .ice-scroll-tab__content {
+      flex-direction: column;
+    }
+  }
+}
+
+.ice-scroll-tab__scroll {
+  scroll-behavior: smooth;
+}
+
+.ice-scroll-tab__content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+.ice-scroll-tab__item {
+  flex-shrink: 0;
+}

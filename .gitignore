@@ -1,0 +1,190 @@
+# ============================================
+# frontAndBehind Monorepo - 统一 Git 忽略规则
+# ============================================
+
+# ---------- 依赖目录 ----------
+node_modules/
+jspm_packages/
+bower_components/
+web_modules/
+.pnpm-store/
+
+# ---------- 编译产物 ----------
+dist/
+dist-ssr
+build/Release
+lib-cov/
+*.tsbuildinfo
+
+# ---------- 环境变量 ----------
+# 仓库公开化：所有真实 .env 一律不入库，仅保留 .example/.template 模板
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.template
+!.env.*.example
+!.env.*.template
+
+# ---------- 日志文件 ----------
+logs/
+*.log
+*.txt.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+# .log 为本地调试目录（脚本/截图可入库），但图片不入库（2026-11-19 拍板）
+/.log/
+!.log/
+!/.log/**
+.log/**/*.png
+.log/**/*.jpg
+.log/**/*.jpeg
+.log/**/*.gif
+.log/**/*.webp
+.log/**/*.bmp
+
+# ---------- 缓存文件 ----------
+.cache/
+.parcel-cache/
+.npm
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.vite.config.js.timestamp-*
+.vite.config.ts.timestamp-*
+
+# ---------- 测试与覆盖率 ----------
+coverage/
+*.lcov
+.nyc_output
+test-reports/
+/cypress/videos/
+/cypress/screenshots/
+.vscode-test
+
+# ---------- 运行时数据 ----------
+pids
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.local
+*.local.*
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.husky/_
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 框架构建产物 ----------
+.next/
+out/
+.nuxt/
+.vuepress/dist/
+.svelte-kit/
+**/.vitepress/dist
+**/.vitepress/cache
+.docusaurus/
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
+.vercel
+
+# ---------- Taro 小程序 ----------
+deploy_versions/
+mini-app/**/.temp/
+.rn_temp/
+.swc
+/docs/.vitepress/
+
+# ---------- 工具配置 ----------
+_bmad-output/
+.trae/
+.grunt
+.lock-wscript
+.tern-port
+
+# ---------- 项目特定规则 ----------
+# crossPlatformBackend: 正式环境配置，仅保留在部署服务器
+backend/apps/crossPlatformBackend/.env.production
+
+# file-manager-server: 本地数据库与缩略图
+backend/apps/fileManagerServer/src/data/superutils.db
+backend/apps/fileManagerServer/.thumbnails/
+
+
+# crossPlatformBackend: 上传目录
+backend/apps/crossPlatformBackend/src/upload/**
+
+# file-manager: 数据目录
+frontApps/apps/file-manager/server/src/data/
+
+# file-manager: 发布包（Electron 构建产物）
+frontApps/apps/file-manager/release/
+frontApps/apps/file-manager/release2/
+
+# admin: 发布包（Electron 构建产物，electron-builder 输出 win-unpacked 与安装包）
+frontApps/apps/admin/release/
+
+# code-scope: 扫描索引（引擎生成产物，随时可重建）
+**/.codescope/
+
+# upload 目录（旧路径）
+behind/src/upload/**
+
+
+# ---------- 覆盖全局 gitignore（~/.gitignore）规则 ----------
+# 全局规则排除了 AGENTS.md 和 _bmad/，本项目需要纳入版本控制
+!AGENTS.md
+!/_bmad/
+
+# 本地工具目录
+/.playwright-mcp/
+
+# DSH 沙箱 ACL 修复工具的一次性输出（本机 ACL 备份/报告，机器特定、可再生）
+.temp/acl-repair-*/
+.temp
+.screenshots
+.test
+
+# 密钥轮换完整台账：含服务器地址/账号/密钥前缀/回滚点，仅本地留档、不进公开仓库
+# 脱敏版见 .docs/12-16/仓库公开化密钥轮换台账.md（会被提交）
+.docs/**/密钥轮换清单.md
+
+# Windows 保留设备名（Git on Windows 误报为 untracked 文件）
+NUL
+
+stats.html
+# 多 AI 会话公告板与留言板：随项目提交（2026-09-12 拍板），作为跨会话/跨机器的知识沉淀
+# /.ai-sessions/
+
+# 大文件防护（2026-11-03 仓库瘦身）：数据库备份压缩包不随仓库提交
+*.sql.gz
+*.7z
+
+# .log 内的敏感/临时产物不入库：登录 token 与 dev server 运行日志
+.log/**/dev-token.txt
+.log/**/*.log

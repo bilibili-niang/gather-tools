@@ -1,0 +1,184 @@
+.d2 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+  }
+
+  &__back {
+    border: 0;
+    background: transparent;
+    color: var(--ice-color-primary, #4b5bd6);
+    cursor: pointer;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    margin: calc(var(--spacing) * 3) 0;
+  }
+
+  &__seg {
+    display: inline-flex;
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+
+    button {
+      padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+
+      &.active {
+        background: var(--ice-color-primary, #4b5bd6);
+        color: #fff;
+      }
+    }
+  }
+
+  &__kw {
+    flex: 0 1 260px;
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+  }
+
+  &__governed-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-xs);
+    display: block; // D2 大清单滚动承载（50 行/页 + 表格区滚动，防整页卡）
+    overflow-y: auto;
+    max-height: calc(100% - 120px);
+
+    thead,
+    tbody {
+      display: table;
+      width: 100%;
+    }
+
+    th,
+    td {
+      padding: calc(var(--spacing) * 2);
+      border-bottom: 1px solid var(--color-border-base);
+      text-align: left;
+    }
+
+    tbody tr {
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ice-color-bg-200, rgb(255 255 255 / 4%));
+      }
+    }
+  }
+
+  &__col-level,
+  &__col-refs {
+    width: 110px;
+  }
+
+  &__col-mark {
+    width: 150px;
+  }
+
+  &__empty {
+    padding: calc(var(--spacing) * 6) 0;
+    color: var(--color-text-tertiary);
+    text-align: center;
+  }
+
+  &__marks {
+    display: flex;
+    gap: calc(var(--spacing) * 1);
+  }
+
+  &__mark {
+    padding: 0 calc(var(--spacing) * 1);
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &--active {
+      border-color: var(--ice-color-primary, #4b5bd6);
+      color: var(--ice-color-primary, #4b5bd6);
+    }
+  }
+
+  &__name {
+    display: grid;
+    gap: 2px;
+  }
+
+  &__path {
+    color: var(--color-text-tertiary);
+    font-size: 0.75rem;
+  }
+
+  &__tag {
+    padding: 0 calc(var(--spacing) * 2);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+
+    &--confirmed {
+      color: var(--ice-color-danger, #d4380d);
+      border: 1px solid currentcolor;
+    }
+
+    &--suspect {
+      color: var(--ice-color-warning, #d48806);
+      border: 1px solid currentcolor;
+    }
+  }
+
+  &__reason {
+    color: var(--color-text-secondary);
+  }
+
+  &__pager {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--spacing) * 3);
+    margin-top: auto;
+    padding: calc(var(--spacing) * 2) 0;
+
+    button {
+      border: 1px solid var(--color-border-base);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+  }
+}

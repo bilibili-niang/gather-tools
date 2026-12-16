@@ -1,0 +1,14 @@
+# CodeScope 打包配置（阶段 0 仅 --dir 产物验证；NSIS 安装包自阶段 4 封版启用）
+appId: com.codescope.app
+productName: CodeScope
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+# Windows 优先（工程章程 §1）；asar 保持默认开启以符合 F4 沙箱基线
+win:
+  target:
+    - nsis
+    - dir

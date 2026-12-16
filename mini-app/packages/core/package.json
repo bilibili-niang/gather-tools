@@ -1,0 +1,11 @@
+{
+  "name": "@pkg/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib.ts",
+  "module": "./lib.ts",
+  "dependencies": {
+    "@pkg/ui": "workspace:*"
+  }
+}

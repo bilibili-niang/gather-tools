@@ -1,0 +1,120 @@
+/**
+ * 配色选择器样式
+ */
+
+.color-picker {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 190px;
+  background: var(--car3d-ink-65);
+  backdrop-filter: blur(40px);
+  border: 1px solid var(--car3d-white-06);
+  border-radius: 12px;
+  padding: 14px;
+  z-index: 100;
+  transition: opacity 0.3s ease;
+
+  &__title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--car3d-white-40);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  &__colors {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--car3d-white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--car3d-white-06);
+    }
+
+    &--active {
+      background: var(--car3d-white-08);
+      border-color: var(--car3d-white-12);
+    }
+  }
+
+  &__color-preview {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--car3d-white-10);
+    background: var(--swatch-bg);
+    flex-shrink: 0;
+  }
+
+  &__color-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__color-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--car3d-white-85);
+  }
+
+  &__color-type {
+    font-size: 10px;
+    color: var(--car3d-white-35);
+  }
+
+  &__color-price {
+    font-size: 10px;
+    color: var(--car3d-white-40);
+    white-space: nowrap;
+  }
+
+  &__selected {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--car3d-white-06);
+  }
+
+  &__selected-label {
+    font-size: 10px;
+    color: var(--car3d-white-30);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  &__selected-color {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__selected-preview {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--car3d-white-20);
+    background: var(--swatch-bg);
+  }
+
+  &__selected-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--car3d-white-85);
+  }
+}

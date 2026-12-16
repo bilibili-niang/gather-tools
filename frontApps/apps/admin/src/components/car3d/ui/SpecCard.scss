@@ -1,0 +1,119 @@
+/**
+ * 参数卡片样式
+ */
+
+.spec-card {
+  position: fixed;
+  left: 16px;
+  top: 72px;
+  width: 280px;
+  max-height: calc(100vh - 160px);
+  background: var(--car3d-ink-70);
+  backdrop-filter: blur(40px);
+  border: 1px solid var(--car3d-white-06);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 100;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--car3d-white-06);
+  }
+
+  &__title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--car3d-white-85);
+  }
+
+  &__close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--car3d-white-06);
+    border: none;
+    border-radius: 4px;
+    color: var(--car3d-white-50);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--car3d-white-12);
+      color: var(--car3d-white);
+    }
+  }
+
+  &__content {
+    padding: 12px;
+    overflow-y: auto;
+    max-height: calc(100vh - 240px);
+  }
+
+  &__section {
+    margin-bottom: 8px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__section-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--car3d-white-03);
+    border: none;
+    border-radius: 6px;
+    color: var(--car3d-white-70);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--car3d-white-06);
+    }
+  }
+
+  &__expand-icon {
+    font-size: 10px;
+    color: var(--car3d-white-30);
+  }
+
+  &__section-content {
+    padding: 8px 10px;
+    background: var(--car3d-white-02);
+    border-radius: 0 0 6px 6px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--car3d-white-04);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-label {
+    font-size: 12px;
+    color: var(--car3d-white-45);
+  }
+
+  &__item-value {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--car3d-white-85);
+    text-align: right;
+  }
+}

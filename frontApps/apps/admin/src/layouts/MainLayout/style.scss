@@ -1,0 +1,621 @@
+/* ---------- .main-layout 根 ---------- */
+.main-layout {
+	--sidebar-width: 240px;
+	/* 侧栏收起：侧边栏脱流为浮层时的固定宽度（--sidebar-width 会被置 0 让出内容区） */
+	--sidebar-width-fixed: 240px;
+
+	display: flex;
+	width: 100vw;
+	/* 100vh 作旧浏览器回退；dvh 跟随移动端地址栏收展 */
+	height: 100vh;
+	height: 100dvh;
+	background: var(--ice-color-bg-800);
+	transition: grid-template-columns 0.28s ease;
+
+	.main-sidebar {
+		flex-shrink: 0;
+		width: var(--sidebar-width);
+		height: 100%;
+		padding-top: calc(var(--spacing) * 3);
+		padding-bottom: calc(var(--spacing) * 3);
+		overflow-y: auto;
+		transition: width 0.28s ease, opacity 0.24s ease;
+	}
+
+	/* 右侧内容区域：使用计算属性，宽度 = 100vw - 左侧菜单宽度 */
+	.main-content {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		width: calc(100vw - var(--sidebar-width));
+		height: 100%;
+		margin: 0 !important;
+		padding: 0 !important;
+		overflow: hidden;
+
+		.main-topbar {
+			position: absolute;
+			top: calc(var(--spacing) * 4);
+			//			left: calc(var(--spacing) * 2);
+			left: 0;
+			right: calc(var(--spacing) * 4);
+			z-index: 79;
+			display: flex;
+			align-items: center;
+			height: 56px;
+			/* blur 用字面量：--blur-* 全仓无定义，var() 解析失败会让整条声明静默失效（B14 修复）；
+			 * 值对齐 LandingHeader 顶栏毛玻璃 12px */
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			/* 显式列出过渡属性，避免 transition: all 误覆盖 top/left/right 等位置属性；
+			 * 不用 var(--ease-out)/var(--default-transition-duration)——运行时未定义会整条失效；
+			 * transform 供侧栏收起唤出使用（曲线同移动抽屉 iOS Sheet） */
+			transition: background 0.2s ease-out,
+			box-shadow 0.2s ease-out,
+			transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+
+			.main-topbar__inner {
+				display: flex;
+				align-items: center;
+				gap: calc(var(--spacing) * 6);
+				width: 100%;
+				/* 2026-12-01 交互修复：原 margin 0 auto + max-width 1400 让整条顶栏在宽屏居中，
+				 * 折叠按钮被推到屏幕中间、远离它所控制的侧边栏（截图反馈的根源）。
+				 * 改为左对齐，按钮紧贴侧边栏右缘；max-width 仅限制右侧内容过度拉伸。 */
+				max-width: none;
+				margin: 0;
+				padding: 0 calc(var(--spacing) * 6);
+
+				.header-back-btn {
+					.#{$prefix}-icon {
+						margin-right: var(--spacing);
+					}
+				}
+
+				.topbar-spacer {
+					flex: 1;
+				}
+
+				.topbar-user-actions {
+					display: flex;
+					align-items: center;
+					gap: var(--spacing);
+				}
+			}
+		}
+
+		.bottom-content {
+			display: flex;
+			flex-direction: column;
+			/* topbar 高度(56) + 上下外边距(spacing*4 *2 = 32) = 88 */
+			height: calc(100vh - 56px - var(--spacing) * 8);
+			margin-top: calc(56px + var(--spacing) * 8);
+			padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+			padding-left: 0;
+			overflow: auto;
+			scrollbar-gutter: auto !important;
+
+			/* 整页布局（welcome / landing / 简历编辑器）：清掉外层左右/底部 padding，
+			 * 让页面真正撑满；view-transition-wrapper 自身的卡片视觉
+			 * 同时由下方 :has() 切换为 ghost 等效（透明） */
+			&:has(.welcome-page),
+			&:has(.landing-page),
+			&:has(.resume-create-page) {
+				padding: 0;
+			}
+
+			.main-scroll {
+				height: 100%;
+			}
+
+			.view-transition-wrapper {
+				min-height: 100%;
+				/* 禁止 flex 压缩：长内容页（如资源健康度 20 行表格）内容超出视口时，
+				 * 若允许 shrink，卡片会被压回 min-height 的 100% 地板，
+				 * 内容以 overflow visible 流出卡片背景之外（2026-09-17 实测修复）。
+				 * purePage 变体的 flex: 1 简写会重置 shrink，行为不变 */
+				flex-shrink: 0;
+				padding: calc(var(--spacing) * 5);
+				display: flex;
+				flex-direction: column;
+
+				&.view-transition-wrapper--pure-page {
+					flex: 1;
+					min-height: 0;
+					padding: 0;
+					background: transparent;
+					border: none;
+					border-radius: 0;
+					box-shadow: none;
+				}
+
+				/* 按需锁高变体（routeMeta.fillHeight）：卡片高度锁到内容区视口，
+				 * 页面根 height:100% 才有确定基准，长数据改为页面内部滚动；
+				 * 保留 surface-card 视觉（区别于 --pure-page 的透明无内边距） */
+				&.view-transition-wrapper--fill {
+					flex: 1;
+					min-height: 0;
+				}
+
+				/* 整页布局下重置卡片视觉，等价于切换到 .ice-surface-card--ghost；
+				 * JSX 中静态挂 ice-surface-card，这里通过 :has 自动降级，避免
+				 * JSX 关心路由元信息 */
+				&:has(> .welcome-page),
+				&:has(> .landing-page),
+				&:has(> .share-home),
+				&:has(> .resume-create-page) {
+					padding: 0;
+					background: transparent;
+					border: none;
+					border-radius: 0;
+					box-shadow: none;
+				}
+			}
+		}
+	}
+}
+
+/* ---------- .main-layout 同元素状态类 ---------- */
+.main-layout.no-sidebar {
+	--sidebar-width: 0px;
+}
+
+/* page-only 独立根节点（无 .main-layout 祖先），平铺书写 */
+.main-layout__page-only {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	/* 100vh 作旧浏览器回退；dvh 跟随移动端地址栏收展 */
+	height: 100vh;
+	height: 100dvh;
+	overflow-y: auto;
+	/* 预留滚动条槽：页面高度跨过视口时滚动条出现/消失不再引发整页横向抖动（0924 影片详情页实测踩中） */
+	scrollbar-gutter: stable;
+	background: transparent;
+}
+
+.main-layout.no-sidebar .main-sidebar {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* ---------- .main-content 同元素状态类 ---------- */
+.main-layout .main-content.main-content-full-width {
+	width: 100% !important;
+}
+
+/* =============================================================
+ * 侧栏收起左缘热区（桌面端 >768px，2026-12-12 从专注模式机制中独立）
+ * 侧栏收起后鼠标靠近屏幕左缘时浮层临时滑出，移开自动收回。
+ * 热区（.sidebar-hotzone）负责感应 hover，面板滑出后热区让位（pointer-events: none）。
+ * ============================================================= */
+.sidebar-hotzone {
+	position: fixed;
+	z-index: 85;
+}
+
+.sidebar-hotzone-side {
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 16px;
+}
+
+/* 可发现性提示：收起态常驻的细把手条（伪元素画在热区内，零额外 DOM），
+ * hover 时加宽提亮引导点击；面板唤出后由把手 fade out + 面板覆盖双重隐藏 */
+.sidebar-hotzone-side::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 4px;
+	height: 72px;
+	background: color-mix(in srgb, var(--ice-color-primary) 30%, transparent);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	transform: translateY(-50%);
+	transition: width 0.2s ease-out, background 0.2s ease-out;
+}
+
+.sidebar-hotzone-side:hover::after {
+	width: 6px;
+	background: color-mix(in srgb, var(--ice-color-primary) 60%, transparent);
+}
+
+/* 面板唤出后提示条退场（侧条本会被面板覆盖，显式 fade 保证过渡期不穿帮） */
+.main-layout.sidebar-reveal .sidebar-hotzone-side::after {
+	opacity: 0;
+	transition: opacity 0.2s ease-out;
+}
+
+/* 面板已展开时热区让位，避免拦截面板自身交互 */
+.main-layout.sidebar-reveal .sidebar-hotzone-side {
+	pointer-events: none;
+}
+
+/* =============================================================
+ * 侧栏收起模式（2026-11-19，桌面端 >768px）
+ * 顶栏按钮收起侧边栏（顶栏保留），hover 左缘临时滑出菜单浮层。
+ * 顶栏在位、内容区宽度随 --sidebar-width 归零过渡；侧栏浮层/左缘热区/把手见上方共享机制。
+ * ============================================================= */
+.main-layout.sidebar-collapsed {
+	--sidebar-width: 0px;
+
+	/* 收起态侧边栏脱流为左侧浮层（同专注模式），默认推出屏幕外 */
+	.main-sidebar {
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 90;
+		width: var(--sidebar-width-fixed);
+		background: var(--ice-color-bg-800);
+		box-shadow: var(--ui-shadow-soft);
+		transform: translateX(-105%);
+		transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease;
+	}
+
+	/* 唤出：iOS Sheet 同款缓动，起步快收尾缓 */
+	&.sidebar-reveal .main-sidebar {
+		transform: translateX(0);
+		transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease-out;
+	}
+
+	/* 内容区宽度随 --sidebar-width 归零过渡（顶栏 width 跟随容器，无需单独处理） */
+	.main-content {
+		transition: width 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+}
+
+/* =============================================================
+ * 移动端适配（≤768px）
+ * 侧边栏转固定抽屉 + 遮罩；顶栏收紧；内容区留出底部安全距离。
+ * 汉堡按钮仅在移动端渲染（JS 侧 isMobile 控制），CSS 再兜底隐藏防抖动。
+ * ============================================================= */
+.topbar-menu-toggle {
+	display: none;
+}
+
+/* 侧栏折叠开关（顶栏左上角）：默认 text 按钮太隐身导致功能零发现（2026-11-10 用户反馈
+ * 「不知道怎么收起侧边栏」），补可发现性——常显 secondary 图标 + hover 主色底；
+ * transition 值写字面量 cubic-bezier（同上：var(--ease-out) 系全仓未定义禁用） */
+/* 外层 wrap：承载原生 title 提示（AntButton 会吞 title props），并保证顶栏 flex 内不被压缩 */
+.topbar-sidebar-toggle-wrap {
+	display: inline-flex;
+	flex-shrink: 0;
+}
+
+.topbar-sidebar-toggle {
+	/* 40×40 热区对齐 WCAG 2.5.5 AAA 目标（桌面端 ≥24px 即可，取 40 与移动端一致） */
+	width: calc(var(--spacing) * 10);
+	height: calc(var(--spacing) * 10);
+	flex-shrink: 0;
+	color: var(--color-text-secondary);
+	transition: color 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+
+	/* 键盘导航可见焦点环（WCAG 2.4.7 AA） */
+	&:focus-visible {
+		outline: 2px solid var(--ice-color-primary);
+		outline-offset: 2px;
+	}
+}
+
+/* hover 提特异性压过 antd text 按钮默认 hover 色（:where 归零后 .ice-btn 链 0-3-0），
+ * 嵌套链与真实 DOM 一致（layout > topbar > inner > wrap > btn） */
+.main-layout .main-topbar .main-topbar__inner .topbar-sidebar-toggle:hover,
+.main-layout .main-topbar .main-topbar__inner .topbar-sidebar-toggle-wrap:hover .topbar-sidebar-toggle {
+	color: var(--ice-color-primary);
+	background: var(--ice-color-primary-01);
+}
+
+/* 侧栏收起态：按钮主色常亮，明示当前处于收起状态、此处可展开 */
+.main-layout.sidebar-collapsed .main-topbar .main-topbar__inner .topbar-sidebar-toggle {
+	color: var(--ice-color-primary);
+	background: var(--ice-color-primary-01);
+}
+
+.main-sidebar-mask {
+	position: fixed;
+	inset: 0;
+	z-index: 89;
+	background: var(--ui-overlay-soft);
+	opacity: 0;
+	pointer-events: none;
+	/* 注意：transition 内禁用 var(--ease-out) 等变量——该变量在 admin 运行时
+	 * 未定义，会导致整条 transition 声明失效退化为 all 0s（瞬变僵硬） */
+	transition: opacity 0.2s ease-out;
+}
+
+@media (max-width: 768px) {
+	.topbar-menu-toggle {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.main-sidebar-mask-visible {
+		opacity: 1;
+		pointer-events: auto;
+		/* 遮罩淡入与抽屉滑入同曲线同时长，避免"两层各动各的"的割裂感 */
+		transition: opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+
+	/* 侧边栏：脱流为左侧抽屉，默认推出屏幕外。
+	 * 收起用加速曲线快速让位（Material accelerate-out） */
+	.main-layout .main-sidebar {
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 90;
+		width: min(80vw, 300px);
+		padding-top: calc(var(--spacing) * 3 + env(safe-area-inset-top, 0px));
+		padding-bottom: calc(var(--spacing) * 3 + env(safe-area-inset-bottom, 0px));
+		background: var(--ice-color-bg-800);
+		box-shadow: var(--ui-shadow-soft);
+		transform: translateX(-105%);
+		transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease;
+	}
+
+	/* 滑入用 iOS Sheet 同款缓动（cubic-bezier(0.32,0.72,0,1)，
+	 * 参考 Emil Kowalski《Building a drawer component》），起步快收尾缓 */
+	.main-layout.mobile-sidebar-open .main-sidebar {
+		transform: translateX(0);
+		transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease-out;
+	}
+
+	/* 内容区：侧边栏已脱流，占满整行；顶栏与内容边距收紧 */
+	.main-layout .main-content {
+		width: 100%;
+
+		.main-topbar {
+			top: calc(var(--spacing) * 2);
+			right: calc(var(--spacing) * 2);
+
+			.main-topbar__inner {
+				gap: calc(var(--spacing) * 2);
+				padding: 0 calc(var(--spacing) * 3);
+			}
+		}
+
+		.bottom-content {
+			height: calc(100dvh - 56px - var(--spacing) * 4);
+			margin-top: calc(56px + var(--spacing) * 4);
+			padding-right: calc(var(--spacing) * 2);
+			/* 底部安全距离：全面屏手势条不遮挡页面内容 */
+			padding-bottom: calc(var(--spacing) * 2 + env(safe-area-inset-bottom, 0px));
+
+			.view-transition-wrapper {
+				padding: calc(var(--spacing) * 2.5);
+			}
+		}
+	}
+}
+
+/* 动效敏感用户：抽屉与遮罩直接显隐，不做位移过渡；侧栏收起模式同降级 */
+@media (prefers-reduced-motion: reduce) {
+	.main-layout .main-sidebar,
+	.main-sidebar-mask,
+	.main-layout.sidebar-collapsed .main-sidebar,
+	.main-layout.sidebar-collapsed .main-content {
+		transition: none;
+	}
+}
+
+
+/* =============================================================
+ * 视图过渡动画（全局，挂在 Transition name 上，无固定 DOM 父级）
+ * ============================================================= */
+
+/* 子菜单展开/折叠 */
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+	transition: all 0.18s ease;
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+/* 页面切换
+ * 用 CSS animation 而非 transition：animation 的 animationend 由合成器保证触发，
+ * 不依赖渲染帧；后台标签页/渲染被节流时 transition 可能永远不产生 transitionend，
+ * mode="out-in" 下离场钩子不结束会卡死路由切换（视图停留在旧页面） */
+.view-fade-enter-active,
+.view-fade-leave-active {
+	animation: view-fade-out-in 0.2s ease both;
+}
+
+.view-fade-leave-active {
+	animation-name: view-fade-leave;
+}
+
+@keyframes view-fade-leave {
+	from {
+		opacity: 1;
+		transform: none;
+	}
+
+	to {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@keyframes view-fade-out-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.view-fade-enter-from,
+.view-fade-leave-to {
+	opacity: 0;
+	transform: translateY(8px);
+}
+
+/* =============================================================
+ * AppUserDropdown 用户气泡（不在 MainLayout DOM 路径上，平铺书写）
+ * ============================================================= */
+
+.user-popover {
+	min-width: 180px;
+	padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5);
+}
+
+.user-popover__info {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--spacing) * 2);
+	margin-bottom: calc(var(--spacing) * 2);
+}
+
+.user-popover__actions {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.user-avatar-btn {
+	padding: 0;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+}
+
+.user-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	overflow: hidden;
+	background: var(--ui-bg-hover);
+	border-radius: 50%;
+}
+
+.user-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.user-avatar__text {
+	/* 字号字重用字面量：--text- 与 --font-weight- 系列全仓无定义，声明原为静默失效（B14 修复） */
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-text-secondary);
+}
+
+/* =============================================================
+ * SidebarMenu 内项目样式
+ * 注：原文件用 .main-layout .menu-item 等强行限定作用域，
+ * 但 .menu-item 实际是 SidebarMenu 组件内部 DOM，与 .main-layout
+ * 的层级是「跨组件」而非「DOM 父子」。这里平铺书写，避免误导。
+ * 若需要严格作用域，请在 SidebarMenu 自己的样式文件内处理。
+ * ============================================================= */
+
+.menu-group {
+	margin-bottom: calc(var(--spacing) * 2);
+}
+
+/* 子菜单容器用于过渡动画 */
+.menu-children {
+	overflow: hidden;
+	padding-left: calc(var(--spacing) * 1.5);
+}
+
+.menu-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin-bottom: calc(var(--spacing) * 0.5);
+	padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+	color: var(--color-text-secondary);
+	background: var(--ice-color-bg-100);
+	border-radius: var(--radius-lg);
+	cursor: pointer;
+	transition: all 0.2s ease;
+
+	.icon {
+		font-size: 18px;
+		color: var(--color-text-secondary);
+		transition: color 0.2s ease;
+	}
+
+	.caret {
+		display: inline-block;
+		width: 16px;
+		margin-right: calc(var(--spacing) * 1.5);
+		opacity: 0.5;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.caret.expanded {
+		transform: rotate(90deg);
+		opacity: 0.7;
+	}
+
+	.title {
+		flex: 1;
+		font-size: 13px;
+		font-weight: 500;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		transition: color 0.2s ease;
+	}
+
+	&:hover {
+		background: var(--ice-color-bg-200);
+		color: var(--color-text-base);
+
+		.icon {
+			color: var(--color-text-base);
+		}
+
+		.title {
+			color: var(--color-text-base);
+		}
+	}
+}
+
+.menu-item.active {
+	background: var(--ice-color-primary-01);
+	color: var(--ice-color-primary);
+
+	.icon {
+		color: var(--ice-color-primary);
+	}
+
+	.title {
+		color: var(--ice-color-primary);
+		font-weight: 600;
+	}
+
+	&:hover {
+		background: var(--ice-color-primary-02);
+	}
+}
+
+.menu-item.parent {
+	.title {
+		font-weight: 600;
+		font-size: 14px;
+	}
+}
+
+.menu-item.child {
+	padding-left: calc(var(--spacing) * 7);
+	padding-right: calc(var(--spacing) * 3);
+
+	.title {
+		font-size: 13px;
+		font-weight: 400;
+	}
+}

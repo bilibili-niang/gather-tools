@@ -1,0 +1,238 @@
+// 时间计算器页样式（Tab 面板/结果区/统计四卡/节假日清单）
+// 颜色全部走 --ice-color-* / --ui-* 变量；动效字面量曲线（AGENTS.md §17.14）
+
+.time-calc__tabs {
+  margin-bottom: 4px;
+}
+
+.time-calc__panel {
+  background-color: var(--ui-bg);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-lg, 14px);
+  padding: 24px;
+  animation: time-calc-panel-in 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes time-calc-panel-in {
+  from {
+    transform: translateY(8px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.time-calc__inputs {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.time-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.time-calc__field-label {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.time-calc__offset-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.time-calc__amount {
+  width: 140px;
+}
+
+.time-calc__unit {
+  width: 120px;
+}
+
+.time-calc__divider {
+  height: 1px;
+  background-color: var(--color-border-base);
+  margin: 20px 0;
+  opacity: 0.6;
+}
+
+.time-calc__section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.time-calc__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.time-calc__section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-base);
+}
+
+.time-calc__section-head .time-calc__section-title {
+  margin-bottom: 0;
+}
+
+.time-calc__result-main {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-base);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.time-calc__result-sub {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-calc__offset-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .time-calc__result-main {
+    margin: 0;
+  }
+}
+
+.time-calc__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.time-calc__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  background-color: var(--ice-color-bg-300);
+  transition:
+    border-color 200ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 200ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 200ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  &:hover {
+    border-color: var(--ice-color-primary-300);
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow-soft);
+  }
+}
+
+.time-calc__stat-num {
+  font-size: 28px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--ice-color-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.time-calc__stat-label {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+.time-calc__holidays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.time-calc__holiday-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-text-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-calc__holiday-tag {
+  margin-right: 0;
+}
+
+.time-calc__muted {
+  margin: 0;
+  color: var(--color-text-tertiary);
+}
+
+.time-calc__warning {
+  margin: 12px 0 0;
+  color: var(--ice-color-warning, #d97706);
+  font-size: 13px;
+}
+
+.time-calc__footnote {
+  margin: 16px 0 0;
+  color: var(--color-text-quaternary, var(--color-text-tertiary));
+  font-size: 12px;
+}
+
+.time-calc__notice {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--ice-color-primary-300);
+  border-radius: var(--radius-md);
+  background-color: var(--ice-color-primary-02);
+  color: var(--color-text-base);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+// —— 移动端（FR-D3：≤768 单列、四卡 2×2）——
+@media (max-width: 768px) {
+  .time-calc__panel {
+    padding: 16px;
+  }
+
+  .time-calc__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .time-calc__result-main {
+    font-size: 26px;
+  }
+
+  .time-calc__amount {
+    flex: 1 1 120px;
+  }
+
+  .time-calc__unit {
+    flex: 1 1 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-calc__panel,
+  .time-calc__stat {
+    animation: none;
+    transition: none;
+  }
+}

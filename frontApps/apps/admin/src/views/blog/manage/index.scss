@@ -1,0 +1,11 @@
+// Blog Manage — 后台文章管理（SearchTable 宿主，仅工具条布局）
+.blog-manage {
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-manage__toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ice-spacing-md) / 2);
+}

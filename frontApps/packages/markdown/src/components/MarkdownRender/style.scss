@@ -1,0 +1,161 @@
+.markdown-render {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-base);
+  padding: var(--md-padding-top) var(--md-padding-right) var(--md-padding-bottom) var(--md-padding-left);
+
+  // 段落
+  p {
+    margin: 0 0 var(--md-paragraph-gap) 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 标题
+  h1 {
+    font-size: var(--md-h1-size);
+    font-weight: var(--md-h1-weight);
+    color: var(--md-h1-color);
+    margin: var(--md-h1-mt) 0 var(--md-h1-mb) 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h2 {
+    font-size: var(--md-h2-size);
+    font-weight: var(--md-h2-weight);
+    color: var(--md-h2-color);
+    margin: var(--md-h2-mt) 0 var(--md-h2-mb) 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h3 {
+    font-size: var(--md-h3-size);
+    font-weight: var(--md-h3-weight);
+    color: var(--md-h3-color);
+    margin: var(--md-h3-mt) 0 var(--md-h3-mb) 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h4 {
+    font-size: var(--md-h4-size);
+    font-weight: var(--md-h4-weight);
+    color: var(--md-h4-color);
+    margin: var(--md-h4-mt) 0 var(--md-h4-mb) 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  // 列表
+  ul, ol {
+    margin: 0 0 var(--md-paragraph-gap) 0;
+    padding-left: var(--md-list-indent);
+  }
+
+  li {
+    margin-bottom: var(--md-list-gap);
+
+    &::marker {
+      color: var(--md-bullet-color);
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 代码块
+  pre {
+    background: var(--md-code-bg);
+    border-radius: var(--md-code-radius);
+    padding: var(--md-code-padding);
+    font-size: var(--md-code-size);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    overflow-x: auto;
+    margin: var(--md-paragraph-gap) 0;
+
+    code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+  }
+
+  // 行内代码
+  code:not(pre code) {
+    background: var(--md-code-bg);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  }
+
+  // 引用块
+  blockquote {
+    border-left: var(--md-bq-border-width) solid var(--md-bq-border-color);
+    background: var(--md-bq-bg);
+    padding: var(--md-bq-padding);
+    margin: var(--md-paragraph-gap) 0;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 链接
+  a {
+    color: var(--md-link-color);
+    text-decoration: var(--md-link-underline);
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  // 分隔线
+  hr {
+    border: none;
+    height: var(--md-hr-height);
+    background: var(--md-hr-color);
+    margin: var(--md-hr-my) 0;
+  }
+
+  // 强调
+  strong {
+    font-weight: 600;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  // 表格
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--md-paragraph-gap) 0;
+
+    th, td {
+      border: 1px solid var(--color-border-split);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--ice-color-bg-200);
+      font-weight: 600;
+    }
+  }
+}

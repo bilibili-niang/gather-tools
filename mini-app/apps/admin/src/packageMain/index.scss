@@ -1,0 +1,74 @@
+.index-page {
+}
+
+.index-page__tab-page {
+  &.hidden {
+    display: none;
+  }
+
+  .d_common-navigator__menu {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.index-page__tab {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+
+// 资源广场悬浮入口（首页 tab 可见，工程化：deck 装修首页的非侵入入口）
+.index-page__share-entry {
+  position: fixed;
+  right: 32rpx;
+  bottom: 180rpx;
+  z-index: 99;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #4f7cff;
+  color: #fff;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(79, 124, 255, 0.4);
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+// 首页 Tab 配置加载失败错误页（样式对齐 launch 页 launch-get-merchant-error）
+.index-page__load-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  color: $color-text-disabled;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 2;
+
+  &-desc {
+    font-size: 24rpx;
+    font-weight: 400;
+  }
+
+  &-btn {
+    width: 240rpx;
+    height: 64rpx;
+    margin-top: 48rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $color-primary;
+    color: $color-text-primary-bg;
+    border-radius: 64rpx;
+  }
+}

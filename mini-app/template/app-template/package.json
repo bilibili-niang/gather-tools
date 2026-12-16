@@ -1,0 +1,49 @@
+{
+  "name": "@pkg/{{name}}",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小程序应用模板 - Taro + Vue 3",
+  "templateInfo": {
+    "name": "vue3-pinia",
+    "typescript": true,
+    "css": "sass"
+  },
+  "scripts": {
+    "========== 开发命令 ==========": "",
+    "dev:weapp": "taro build --type weapp --watch",
+    "dev:h5": "taro build --type h5 --watch",
+    "dev:swan": "taro build --type swan --watch",
+    "dev:alipay": "taro build --type alipay --watch",
+    "dev:tt": "taro build --type tt --watch",
+    "dev:qq": "taro build --type qq --watch",
+    "dev:rn": "taro build --type rn --watch",
+    "dev:quickapp": "taro build --type quickapp --watch",
+
+    "========== 构建命令 ==========": "",
+    "build:weapp": "taro build --type weapp",
+    "build:h5": "taro build --type h5",
+    "build:swan": "taro build --type swan",
+    "build:alipay": "taro build --type alipay",
+    "build:tt": "taro build --type tt",
+    "build:qq": "taro build --type qq",
+    "build:rn": "taro build --type rn",
+    "build:quickapp": "taro build --type quickapp"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "keywords": [
+    "taro",
+    "miniapp",
+    "template",
+    "vue3"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@pkg/styles": "workspace:*",
+    "@pkg/utils": "workspace:*"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "dict": {
+    "platform": {
+      "ALIYUN": "阿里云盘", "QUARK": "夸克网盘", "BAIDU": "百度网盘", "PAN_115": "115 网盘",
+      "LANZOU": "蓝奏云", "PAN_123": "123 网盘", "TIANYI": "天翼云盘", "CMCC": "移动云盘",
+      "MAGNET": "磁力/电驴", "ONEDRIVE": "OneDrive", "GOOGLE": "Google Drive", "OTHER": "其他"
+    },
+    "platformAll": "全部平台",
+    "link": { "unchecked": "待检测", "valid": "有效", "invalid": "已失效", "error": "异常" },
+    "shareStatus": { "online": "上架", "offline": "已下架", "deleted": "已删除" },
+    "sourceType": { "manual": "手动", "crawl": "爬取", "import": "导入" },
+    "aiReview": {
+      "passed": "通过", "unbound": "误匹配", "suspicious": "待人工", "offlineIllegal": "违规下架",
+      "failed": "审查失败", "contentBlocked": "内容屏蔽", "deletedInvalid": "已删无效", "none": "未审查"
+    },
+    "metaMatch": { "unmatched": "未刮削", "matched": "已匹配", "notFound": "查无" },
+    "country": {
+      "CN": "中国大陆", "HK": "中国香港", "TW": "中国台湾", "US": "美国", "KR": "韩国",
+      "JP": "日本", "GB": "英国", "FR": "法国", "DE": "德国", "TH": "泰国", "IN": "印度", "CA": "加拿大"
+    },
+    "genre": {
+      "科幻": "科幻", "动作": "动作", "喜剧": "喜剧", "剧情": "剧情", "悬疑": "悬疑",
+      "惊悚": "惊悚", "恐怖": "恐怖", "犯罪": "犯罪", "爱情": "爱情", "动画": "动画",
+      "奇幻": "奇幻", "冒险": "冒险", "战争": "战争", "纪录": "纪录"
+    },
+    "year": { "y2024": "2024 至今", "y2020_2023": "2020 - 2023", "y2010_2019": "2010 - 2019", "yBefore2010": "2010 之前" },
+    "yearAll": "全部年份",
+    "reportStatus": { "pending": "待处理", "handled": "已处理", "ignored": "已忽略" },
+    "itemStatus": { "show": "显示", "hide": "隐藏" },
+    "itemMatch": { "pending": "待匹配", "matched": "已匹配", "verified": "已校验", "notFound": "未找到" },
+    "kind": {
+      "movie": "电影", "tv": "剧集", "game": "游戏", "book": "书籍", "comic": "漫画",
+      "software": "软件", "course": "课程", "music": "音乐", "other": "其他"
+    },
+    "externalNone": "无",
+    "linkUnknown": "状态未知",
+    "landing": { "statShares": "已收录资源", "statPlatforms": "覆盖网盘平台", "statMovies": "影视条目匹配" }
+  }
+}

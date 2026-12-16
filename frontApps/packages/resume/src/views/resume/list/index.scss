@@ -1,0 +1,39 @@
+/* 简历列表页 (2026-11-12 扩展④): 重命名弹窗按钮样式
+ * useModal 的 actions 插槽在主题上下文外, 用页面级类名 + @pkg/ui Button 走常规封装也可,
+ * 此处为最小改动用原生 button + CSS 变量保持主题一致 */
+
+.resume-rename-body {
+  padding: 8px 0;
+}
+
+.resume-rename-cancel,
+.resume-rename-ok {
+  padding: 4px 16px;
+  font-size: 14px;
+  border-radius: var(--border-radious, 6px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resume-rename-cancel {
+  color: var(--color-text-base);
+  background: transparent;
+  border: 1px solid var(--color-border-base);
+
+  &:hover {
+    border-color: var(--ice-color-primary-400);
+    color: var(--ice-color-primary-600);
+  }
+}
+
+.resume-rename-ok {
+  color: #fff;
+  background: var(--ice-color-primary);
+  border: 1px solid var(--ice-color-primary);
+  margin-left: 8px;
+
+  &:hover {
+    background: var(--ice-color-primary-600);
+    border-color: var(--ice-color-primary-600);
+  }
+}
