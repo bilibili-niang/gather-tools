@@ -1,4 +1,3 @@
-import md5 from 'md5'
 /*
  * 数据库初始化操作
  * */
@@ -85,9 +84,11 @@ export const setAdminUser = async () => {
 
     if (!adminUser) {
       info('添加 admin 用户')
+      const bcrypt = require('bcryptjs')
+      const hashedPassword = await bcrypt.hash(process.env.ADMIN_USER_PASSWORD, 10)
       const newUser = await User.create({
         userName: process.env.ADMIN_USER_NAME,
-        password: md5(process.env.ADMIN_USER_PASSWORD)
+        password: hashedPassword
       })
       info(`admin 用户创建成功，ID: ${newUser.id}`)
 

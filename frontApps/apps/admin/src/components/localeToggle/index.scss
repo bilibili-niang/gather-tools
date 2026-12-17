@@ -15,6 +15,25 @@
   align-items: center;
 }
 
+/**
+ * 双标签响应式切换（12-17：窄屏顶栏给 GitHub 图标 / 品牌名让位）：
+ * label 由 TSX 渲染为「全称 + 短标签」两层 span，默认只显示全称（宽屏行为不变）。
+ * 窄屏 (≤768px) 触发器只显示短标签，并把宽度从 $header-locale-width 收到短标签宽度。
+ * 下拉面板 (.locale-toggle__dropdown) teleport 到 body 且独立作用域，始终显示全称。
+ */
+.locale-toggle__label-short {
+  display: none;
+}
+
+// 下拉面板内永远显示全称：覆盖窄屏的短标签规则（面板宽度充足，无需压缩）
+.locale-toggle__dropdown .locale-toggle__label-full {
+  display: inline;
+}
+
+.locale-toggle__dropdown .locale-toggle__label-short {
+  display: none;
+}
+
 .locale-toggle__select {
   // 固定宽度：原 width:auto 会让触发器按当前语言文案伸缩（English 最窄、简体中文最宽），
   // 切换语言时顶栏布局左右跳动；改为按最长选项「简体中文」预留的固定宽度。
@@ -90,4 +109,28 @@
 .locale-toggle__dropdown {
   width: $header-locale-width !important;
   min-width: $header-locale-width !important;
+}
+
+// ==================== 窄屏收窄（≤768px）====================
+// 顶栏在 375px 宽度下：GitHub 图标 34 + 语言切换 + guest-actions 163 会把品牌名挤成竖排。
+// 短标签（中/EN/日）比全称窄得多，触发器收到约 44px，省下约 60px 还给品牌名；
+// 下拉面板保持 $header-locale-width（上方可读的全称选项），故只收触发器不收面板。
+@media (max-width: 768px) {
+  .locale-toggle .locale-toggle__label-full {
+    display: none;
+  }
+
+  .locale-toggle .locale-toggle__label-short {
+    display: inline;
+  }
+
+  .locale-toggle__select {
+    width: 44px !important;
+
+    .ice-select-selector {
+      // 右侧箭头占位约 23px（见上方桌面版注释），短标签容器 44px → 右侧 padding 取 *5（≈20px）
+      // 左侧 *2 留白，中间 44-20-12(文字) 尚有余量；比桌面版 *7 收窄以容纳短标签
+      padding: 0 calc(var(--spacing) * 5) 0 calc(var(--spacing) * 2) !important;
+    }
+  }
 }

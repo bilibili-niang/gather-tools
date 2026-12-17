@@ -8,11 +8,15 @@ import { bridgeT, reqResolve } from '@pkg/utils'
 import type { ResponseChain } from '@pkg/utils'
 import request from '@/api/request'
 
+/** 旧 api 隧道已废弃，避免历史部署环境变量仍把 OAuth 请求打到 502 旧域。 */
+const LEGACY_API_BASE = 'https://api.fight4beauty.com'
+const PRODUCTION_BACKEND_BASE = 'https://play.fight4beauty.com'
+
 /** GitHub OAuth 专用后端基址：state/ticket 存在后端进程内存，授权入口、config 探测、
  *  票据交换必须与 GitHub 回调落在同一后端实例（本地开发回调固定在生产后端，故 dev 直连）。
  *  生产环境 VITE_GITHUB_OAUTH_BASE 未配置时回落 VITE_APP_BASE_API（同源为空串）。 */
-export const GITHUB_OAUTH_BASE: string =
-  import.meta.env.VITE_GITHUB_OAUTH_BASE || import.meta.env.VITE_APP_BASE_API || ''
+const rawGithubBase = import.meta.env.VITE_GITHUB_OAUTH_BASE || import.meta.env.VITE_APP_BASE_API || ''
+export const GITHUB_OAUTH_BASE: string = rawGithubBase === LEGACY_API_BASE ? PRODUCTION_BACKEND_BASE : rawGithubBase
 
 export interface GithubBindStatus {
   bound: boolean

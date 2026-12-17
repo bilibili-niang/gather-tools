@@ -74,7 +74,7 @@ pnpm adminFront:dev            # Admin 前端（端口 3300）
 pnpm codeScope:dev             # vite + electron 开发（仓库根即可）
 pnpm codeScope:typecheck       # vue-tsc --build（仓库根即可）
 pnpm codeScope:lint            # eslint --fix（⚠️ 只在 frontApps/ 工作区根有此键，仓库根无）
-pnpm codeScope:test            # vitest run（引擎改动必须在真实项目上验证，见 codeScope/项目记忆.md）
+pnpm codeScope:test            # vitest run（引擎改动必须在真实项目上验证，见 frontApps/apps/code-scope/）
 
 # 单文件测试（后端，测试全量在 backend/.test/crossPlatformBackend/，161 个 *.test.ts，2026-12-04 实测）
 cd backend/apps/crossPlatformBackend && cross-env NODE_ENV=test dotenv -e .env -- tsx --test ../../.test/crossPlatformBackend/<子目录>/<文件>.test.ts
@@ -82,11 +82,9 @@ cd backend/apps/crossPlatformBackend && cross-env NODE_ENV=test dotenv -e .env -
 # 仓库根 .test/（2 个 i18n 门禁，非 vitest；历史记载的 .test/frontApps/unit/ 与 QuarkSaveModal 测试已不存在）
 node .test/i18n-translation-quality.test.mjs                              # 从仓库根执行
 pnpm -C frontApps exec tsx --test ../.test/locale-url-prefix.test.ts
-
-# Open-It（独立 workspace，根目录无快捷键，必须 cd 进 open-it/ 执行）
-cd open-it && pnpm check          # 门禁：eslint + prettier + vitest
-cd open-it && pnpm check:rust     # cargo fmt + clippy -D warnings（需 MSVC 工具链）
 ```
+
+> 独立产品线 `open-it/`、`game-roguelike/`、`ide/`、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），相关命令不再适用。
 
 ⚠️ **脚本分层**：workspace 根只有子集，完整脚本在 app 级（`backend/apps/<app>/`、`frontApps/apps/<app>/`）。老冒烟/测试键（`api:test:all`、`adminBackend:test*`、`fileManagerBackend:test*`）已于 2026-09-04 全部移除，实际跑法只有 `tsx --test` / `node --test`。
 
@@ -143,27 +141,27 @@ cd open-it && pnpm check:rust     # cargo fmt + clippy -D warnings（需 MSVC �
 - **Vercel**（前端主通道，免费不受 Actions 影响）：`buildCommand: pnpm --filter @pkg/admin adminFront:build`，`outputDirectory: "dist"`（无 root 字段，靠 buildCommand 定位 frontApps），仅 `main` 分支自动部署。**`vercel.json` 有两份**（仓库根 + `frontApps/`，镜像配置），rewrites/headers 改动必须两份同步
 - **Cloudflare Pages 双通道（2026-10-30 上线，与 Vercel 互为备份）**：push main → CF 自家 CI 构建（服务器 1.9G 内存跑不动 vite，勿迁 webhook）→ `zandian-d4p.pages.dev` + 自定义域 `zandian.fight4beauty.com`；构建输出目录必须填 `frontApps/apps/admin/dist`（填错产出空部署 1101）；SPA 兜底/缓存规则在 `frontApps/apps/admin/public/_redirects|_headers`；文档 `.docs/10-30/CloudflarePages前端部署上线.md`
 - **SEO 双域名收录（2026-11-20 上线）**：`www.fight4beauty.com`（Vercel）与 `zandian.fight4beauty.com`（CF Pages）站点级 SEO 标签按 Host 改写——**改 RULES 必须两处同步**：dev=`frontApps/apps/admin/vite-plugin-seo-host.ts`，生产=仓库根 `functions/_middleware.js`；sitemap/robots 由后端 SeoProtocolController 按域出双快照；资源上架即推 SEO（`SeoCronService`）。文档 `.docs/11-20/SEO双域名推送与收录改造.md`
-- **`.env*` 与 `.temp/` 实际入库**（私有仓，用户明确要求全提交）：`.gitignore` 已于 `52203fac`（2026-10-29）移除 `.env*` 排除规则，`git ls-files` 跟踪 23 个 `.env*`（含 example/template 样板，2026-11-13 实测），无需 `git add -f`；`.temp/<脚本名>/` 随任务提交——改动时只提交自己声明的文件
+- **`.env*` 与 `.temp/` 一律不入库**（2026-12-17 仓库公开化）：`.gitignore` 忽略 `.env` / `.env.*`，仅放行 `.example` / `.template` / `.production.example` 样板；`git ls-files` 仅跟踪 3 个 example 模板，真 env 只存在于本地与服务器；`.temp/` 已在历史重写中彻底清除（0 文件），不再随代码提交。真实密钥统一走 env 或数据库配置，严禁写死在代码或提交文件中
 
 ---
 
-## 8. 五块独立工作区
+## 8. 三块独立工作区
 
-前四块各有 `pnpm-workspace.yaml`，**非统一根 workspace**（Node ≥ 18，pnpm@10.13.1 锁定，MySQL ≥ 8.0）；`game-roguelike/` 为 Unity 工程不吃 pnpm。**优先在各自工作区目录执行命令**。
+各块有 `pnpm-workspace.yaml`，**非统一根 workspace**（Node ≥ 18，pnpm@10.13.1 锁定，MySQL ≥ 8.0）。**优先在各自工作区目录执行命令**。
 
 | 工作区 | 说明 | 关键入口 |
 |--------|------|---------|
 | `backend/` | 后端 Monorepo | `apps/crossPlatformBackend/` + `packages/`（`@behind/common`、`@behind/utils`、`@zandian/contracts`） |
 | `frontApps/` | 前端 Monorepo（admin + code-scope） | `apps/admin/`（端口 3300）；`apps/code-scope/`（Electron 31 + ts-morph，包名 `@pkg/code-scope`） |
 | `mini-app/` | Taro 小程序 Monorepo | `apps/admin/`（H5/微信） |
-| `open-it/` | **独立桌面产品**（Tauri 2 + Rust core + Vue 3，「任何文件的 3 秒查看器」） | 10 种查看器全真实现；**不适用本仓前端规则**（无 @pkg/ui、自有 `--oi-*` token 体系）；门禁 `pnpm check`（eslint+prettier+vitest）与 `pnpm check:rust`（需 MSVC 工具链），均在 `open-it/` 内执行（根目录无快捷键）；真机验证走 CDP 探针（`.temp/cdp-media-probe/`）；详情 → AGENTS.md §14 |
-| `game-roguelike/` | **第五块独立工作区**（Unity 6 LTS + URP + C# 肉鸽游戏） | 不进任何 pnpm workspace、不适用本仓前端规则；Unity Hub 直接打开该目录；质量门禁本地编译 + EditMode 测试；详见 AGENTS.md §14 |
 
-**CodeScope 特殊约定**（根 `codeScope/` 目录是**文档区**，非 workspace）：规格在 `codeScope/docs/`（产品总纲/界面规范/ADR），工作记忆在 `codeScope/项目记忆.md`——引擎每次改动必须在真实开源项目验证（不准只跑单测）、基准项目用 `npm pack` tarball 获取（不 clone GitHub）、修 bug 必须补回归单测。CLI 入口 `codeScope:cli`（`engine/src/cli.ts`）。
+> `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），详见 AGENTS.md §14。
 
-`example/` 示例项目**不可修改**；`.temp/` 集中存放临时/运维脚本并已纳入版本管理（按主题子目录组织，每个子目录带 readme.md，见 `temp-scripts` skill）。
+**CodeScope 特殊约定**：应用本体在 `frontApps/apps/code-scope/`（Electron + ts-morph），`codeScope:dev/build/typecheck/test` 命令转发到该应用——引擎每次改动必须在真实开源项目验证（不准只跑单测）、基准项目用 `npm pack` tarball 获取（不 clone GitHub）、修 bug 必须补回归单测。原根 `codeScope/` 文档区已随 2026-12-17 公开化清除。
 
-根目录其它杂项（非 workspace，勿当工程代码）：`scripts/`（杂项手工脚本）、`RALPH_STATE.md`（Ralph 流程状态文档）、`functions/`（**CF Pages 仓库根 Function**，`_middleware.js` 按 Host 改写 SEO 标签，与 `frontApps/apps/admin/vite-plugin-seo-host.ts` 共用 RULES，改一处两处同步）。`games/`、`rust/` 已删除（2026-10-21 实测不复存在；open-it 的 Rust core 全在 `open-it/` 内，与之无关；Unity 工程在 `game-roguelike/`）。
+`.temp/` 集中存放临时/运维脚本并已纳入版本管理（按主题子目录组织，每个子目录带 readme.md，见 `temp-scripts` skill）。
+
+根目录其它杂项（非 workspace，勿当工程代码）：`RALPH_STATE.md`（Ralph 流程状态文档）、`functions/`（**CF Pages 仓库根 Function**，`_middleware.js` 按 Host 改写 SEO 标签，与 `frontApps/apps/admin/vite-plugin-seo-host.ts` 共用 RULES，改一处两处同步）。`games/`、`rust/`、`example/` 已删除（不复存在）。
 
 ---
 
@@ -175,11 +173,10 @@ cd open-it && pnpm check:rust     # cargo fmt + clippy -D warnings（需 MSVC �
 | skill 列表 / 触发词 | `skills/INDEX.md` |
 | 项目愿景 / 技术栈 / 路线图 | `README.md` |
 | 团队模式 / 后端+前端并行 | BMAD 多 agent 协作 `bmad-help`（`.claude/skills/bmad-*`；原 `superutils-orchestrator` 已不存在） |
-| 历史决策 / 实施记录 | `.docs/<历史日期>/` |
-| CodeScope 规格 / 工作记忆 | `codeScope/docs/` + `codeScope/项目记忆.md` |
-| Open-It 需求 / 设计 / 实施台账 | `.docs/10-23/`（工程化整改见 `.docs/10-26/OpenIt工程化整改需求.md`） |
-| 部署链路（webhook 已取代 CI） | `.docs/09-18/Webhook部署链路上线.md`（`.github/workflows/` 已停用仅遗留） |
-| 示例项目（不可修改） | `example/` |
+| 历史决策 / 实施记录 | `.docs/<历史日期>/`（部分历史文档已随公开化清除） |
+| CodeScope 应用 | `frontApps/apps/code-scope/`（`codeScope:*` 命令转发至此） |
+| Open-It 需求 / 设计 / 实施台账 | 已迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/open-it/`） |
+| 部署链路（webhook 已取代 CI） | `AGENTS.md` §6（`.github/workflows/` 已停用仅遗留） |
 | 工具箱需求（109 工具波次计划） | `.docs/09-15/时间计算器与工具箱模块需求.md` |
 | C 端多语言（i18n）剩余任务 | `.docs/12-01/C端多语言扫尾剩余任务.md` |
 | 样式设计系统（手绘风） | `.docs/style.md` |

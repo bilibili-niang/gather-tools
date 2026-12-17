@@ -120,10 +120,7 @@ const UserLoginRes = commonResponse({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional()
     }),
-    // 2026-11-19 P2 补漏：service login 实返 roles/needChangePassword（UserService:130-137），
-    // 原文档 schema 漏声明——文档-运行时脱节修复
-    roles: z.array(z.string()).describe('用户角色名列表（角色制权限模型）'),
-    needChangePassword: z.boolean().optional().describe('true=md5 旧密码登录，需强制改密（bcrypt 升级）')
+    roles: z.array(z.string()).describe('用户角色名列表（角色制权限模型）')
   })
 })
 const DeleteUserRes = z.object({ id: z.string() })

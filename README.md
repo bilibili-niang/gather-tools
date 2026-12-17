@@ -19,14 +19,15 @@
 3. **管理后台**：分享资源管理（批量上下架/检测/匹配/找码）、网盘爬取任务调度（2026-10-22 起由工作流编排统一触发）、权限/菜单/角色管理
 4. **其他工具域**：在线简历（Resume）、天气（高德）、装修（Decorate）、3D 车、假期、图标等
 
-四块独立工作区：
+三块独立工作区：
 
 | 工作区 | 说明 |
 |--------|------|
 | `backend/` | Koa + Sequelize 后端 Monorepo（管理后端单应用） |
 | `frontApps/` | Vue 3 + Vite 前端 Monorepo（C 端 + 管理端 + CodeScope） |
 | `mini-app/` | Taro 小程序（H5 / 微信端） |
-| `open-it/` | 独立桌面产品 workspace（Tauri 2 + Rust core + Vue 3，须在其目录内单独 pnpm install） |
+
+> 独立产品线 `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），不随仓库提交。
 
 ---
 
@@ -89,11 +90,10 @@ front-and-behind/
 │       └── jsf/ resume/ decoration/ markdown/ ...
 ├── mini-app/                   # 小程序 Monorepo（apps/admin + packages）
 ├── skills/                     # 项目级 AI skills（INDEX.md 总目录）
+├── functions/                  # CF Pages 仓库根 Function（_middleware.js 按 Host 改写 SEO）
 ├── .docs/                      # 开发文档（按 <月-日> 分组）
 ├── .temp/                      # 临时脚本（须带 readme，随代码提交）
 ├── .test/                      # 测试文件统一目录
-├── open-it/                      # 独立桌面产品 workspace（Tauri 2，第四工作区）
-├── scripts/  codeScope/  example/      # 非主交付目录（勿混用 workspace 命令）
 └── .github/workflows/          # CI 已停用仅遗留（部署走 webhook，见 AGENTS.md §6）
 ```
 

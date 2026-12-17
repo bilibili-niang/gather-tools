@@ -42,6 +42,9 @@
   font-weight: 700;
   color: var(--ice-color-primary);
   letter-spacing: -0.5px;
+  // 窄屏顶栏空间紧张：不锁 nowrap 时品牌名会被 flex 压到逐字折行（12-17 实测）。
+  // 收窄语言切换器后 375px 下品牌名实占 70px，与 user 区之间仍有间隙，不会重叠。
+  white-space: nowrap;
 }
 
 .landing-header__nav {

@@ -8,6 +8,7 @@ import { ROUTE_META_PURE_INTERFACE } from '@pkg/core'
 import AppUserDropdown from '../../components/appUserDropdown'
 import MessageBell from '../../components/MessageBell'
 import LocaleToggle from '../../components/localeToggle'
+import GithubLink from '../../components/githubLink'
 import SidebarMenu from '../../components/sidebarMenu'
 // 路由 chunk 加载期骨架（2026-11-25 详情页「无骨架」修复 A 方案）：
 // C 端详情页组件懒加载，chunk 期整页白屏——导航期间用通用骨架顶上，与页面自带骨架无缝衔接
@@ -222,6 +223,8 @@ export default defineComponent({
                       :
                       <div class="topbar-user-actions">
                         {/* 消息盒子铃铛（0925）：后台异步任务回执，WS 实时未读角标 */}
+                        {/* 项目 GitHub 仓库入口（12-17 需求）：语言切换左侧 */}
+<GithubLink/>
                         {/* 语言切换（.docs/11-25 多语言需求）：三语原生名不随界面翻译 */}
 <LocaleToggle/>
 <MessageBell/>

@@ -5,9 +5,7 @@ import type { LoginParams, LoginResult } from '@zandian/contracts'
 
 export type { LoginParams }
 
-// 登录响应真源自 2026-11-19 迁入 contracts auth.ts（P2 批次）：
-// LoginResult = token/userInfo/roles/needChangePassword 四字段——
-// 原 3 字段手写版漏 roles/needChangePassword，导致 md5 老密码强制改密链路断链
+// 登录响应真源自 contracts auth.ts：LoginResult = token/userInfo/roles 三字段
 export type LoginResponse = LoginResult
 
 // 登录
@@ -18,21 +16,6 @@ export const $login = (data: LoginParams) => {
     data,
     // 登录前没有 token，不要带 Blade-Auth
     noToken: true,
-  })
-}
-
-// 自行修改密码（需验证旧密码；PUT /api/user/change-password，jwtMust）
-// needChangePassword 断链修复配套（2026-11-19 P2）：md5 老密码用户登录后强制改密走这里
-export interface ChangeOwnPasswordParams {
-  oldPassword: string
-  newPassword: string
-}
-
-export const $changeOwnPassword = (data: ChangeOwnPasswordParams) => {
-  return request<null>({
-    method: 'put',
-    url: '/api/user/change-password',
-    data,
   })
 }
 

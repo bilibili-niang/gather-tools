@@ -2,11 +2,9 @@
  * 认证域契约（前后端单一真源）
  *
  * 迁移背景（2026-11-19 P2 批次，方案：.docs/11-19/admin前后端架构深度分析与解耦抽离总案.md §2.7 / 第三章 User/Auth 行）：
- * 后端 LoginResult 实返 4 字段（token/userInfo/roles/needChangePassword），
- * 前端 LoginResponse 只手写 token+userInfo 3 字段——needChangePassword 强制改密链路在前端断链
- * （md5 老密码用户登录后无人引导改密，bcrypt 升级机制空转）；
- * UserLoginRes zod 文档同样漏 roles/needChangePassword（文档-运行时脱节第 4 处）。
- * 本文件确立权威结构，双端从真源派生。
+ * 后端 LoginResult 实返 3 字段（token/userInfo/roles），前端曾只手写 token+userInfo 2 字段漏 roles，
+ * UserLoginRes zod 文档同样漏 roles（文档-运行时脱节）。本文件确立权威结构，双端从真源派生。
+ * 2026-12-17：密码存储统一 bcrypt，登录结果仅 token/userInfo/roles 三字段。
  *
  * 纪律：ResponseCode 为值+类型双导出（前端可按码分支），其余纯类型。
  */
@@ -38,11 +36,6 @@ export interface LoginResult {
   userInfo: UserInfo
   /** 用户角色名列表（角色制权限模型） */
   roles: string[]
-  /**
-   * 是否需要改密：true 表示用户使用 md5 旧密码登录成功，
-   * 需强制改密（下次登录时改写为 bcrypt）——前端 authFlow 必须消费此标志弹强制改密
-   */
-  needChangePassword?: boolean
 }
 
 /** 登录请求体 */

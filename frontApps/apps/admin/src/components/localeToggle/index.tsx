@@ -10,10 +10,25 @@ import { useLocale } from '@/composables/useLocale'
 import type { AppLocale } from '@/locales'
 import './index.scss'
 
-const LOCALE_OPTIONS: { value: AppLocale; label: string }[] = [
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'en-US', label: 'English' },
-  { value: 'ja-JP', label: '日本語' },
+/**
+ * label 用 VNode 承载「全称 + 短标签」两层：宽屏显示全称（简体中文），
+ * 窄屏（≤768px）CSS 切到短标签（中/EN/日），给顶栏的 GitHub 图标 / 品牌名让位。
+ * 原生名不随界面语言翻译——短标签同理（中/EN/日 是语言代码缩写，非翻译）。
+ * antd Select 的 options.label 类型为 any，支持 VNode（fork 源码 components/select/index.tsx 确认）。
+ */
+const LOCALE_OPTIONS: { value: AppLocale; label: any }[] = [
+  {
+    value: 'zh-CN',
+    label: <><span class="locale-toggle__label-full">简体中文</span><span class="locale-toggle__label-short">中</span></>,
+  },
+  {
+    value: 'en-US',
+    label: <><span class="locale-toggle__label-full">English</span><span class="locale-toggle__label-short">EN</span></>,
+  },
+  {
+    value: 'ja-JP',
+    label: <><span class="locale-toggle__label-full">日本語</span><span class="locale-toggle__label-short">日</span></>,
+  },
 ]
 
 export default defineComponent({

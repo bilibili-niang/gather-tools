@@ -157,9 +157,9 @@ behind/src/upload/**
 
 
 # ---------- 覆盖全局 gitignore（~/.gitignore）规则 ----------
-# 全局规则排除了 AGENTS.md 和 _bmad/，本项目需要纳入版本控制
+# AGENTS.md 需要纳入版本控制；_bmad/ 已随公开化移除，不再反忽略
 !AGENTS.md
-!/_bmad/
+_bmad/
 
 # 本地工具目录
 /.playwright-mcp/
@@ -192,3 +192,35 @@ stats.html
 # Python 缓存不入库：发布脚本的 .pyc 会携带隐私检测特征
 __pycache__/
 *.pyc
+
+# ---------- 仓库公开化：敏感审计产物永久禁入（2026-12-17）----------
+# 密钥轮换/服务器审计类文档：含服务器情报、密钥前缀、回滚点，只允许本地留档
+.docs/**/*密钥轮换*
+.docs/**/*敏感值*
+.docs/**/*服务器*
+.docs/**/*私有仓库*
+.docs/**/*审计*
+.docs/**/*修复*
+.docs/**/*备份策略*
+.docs/清理-项目级AI约定*.md
+.docs/清理-项目*.md
+.docs/简历-*.md
+# 运维审计日志：含账号 hash、DB schema、生产探测结果，不入库
+.log/**/test-account-hashes*
+.log/**/db-*-audit*
+.log/**/db-schema*
+.log/**/db-stats*
+.log/**/db-model-compare*
+.log/**/llm-trigger*
+.log/**/*.err
+.log/**/*.out
+*.miora
+# 会话记忆日志：含操作过程与内部信息，不随公开仓库提交
+.workbuddy/memory/
+
+# ---------- 仓库公开化：独立产品线本地保留，不进公开仓库（2026-12-17）----------
+# 以下目录为独立 workspace/产品线，仅本地保留（移至 R:/frontAndBehind-local-only/），不随本仓提交
+game-roguelike/
+ide/
+open-it/
+scripts/

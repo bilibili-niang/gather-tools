@@ -3,7 +3,7 @@
  *
  * 全部免登录公开接口（后端 ShareController C 端路由），无需 Blade-Auth。
  * 请求走 src/api/request.ts（axios + Taro），baseURL = TARO_APP_REQUEST_BASE_URL：
- * - weapp 生产直连 https://api.fight4beauty.com
+ * - weapp 生产直连 https://play.fight4beauty.com
  * - H5 dev 留空走 devServer /api 代理
  */
 

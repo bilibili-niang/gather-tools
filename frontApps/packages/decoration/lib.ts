@@ -33,8 +33,6 @@ export type DeckComponent<T = any> = {
 // ⚠️ 必须同时有普通 import：下方自注册调用需要本地绑定，`export { X } from` 纯转发不会创建绑定（ReferenceError 会炸掉整库求值）
 import { registerDecorationActions } from './src/actions/register'
 export { registerDecorationActions }
-export { default as ImageModalManifest } from './src/render-components/common-components/image-modal/manifest'
-export { default as ImageModalRender } from './src/render-components/common-components/image-modal/render'
 
 // 行动作随本库装载自注册（2026-10-13 自 admin main.ts 下沉）：
 // 库被加载 = 装修功能在场，注册先于任何编辑器组件渲染；@pkg/core 注册表按 key 去重，多入口加载无副作用

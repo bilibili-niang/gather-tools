@@ -13,6 +13,7 @@ import { useUserDropdown } from '@/composables/useUserDropdown'
 import ThemeColorPicker from '@/components/themeColorPicker'
 import ThemeToggle from '@/components/themeToggle'
 import LocaleToggle from '@/components/localeToggle'
+import GithubLink from '@/components/githubLink'
 import { RoutePath, scrollToTop } from '@/router/jump'
 import './LandingHeader.scss'
 
@@ -163,6 +164,8 @@ export default defineComponent({
 
           {/* User area */}
           <div class="landing-header__user">
+            {/* 项目 GitHub 仓库入口（12-17 需求）：语言切换左侧 */}
+            <GithubLink />
             {/* 语言切换（.docs/11-25 多语言需求）：三语原生名不随界面翻译 */}
             <LocaleToggle />
             {/* 消息盒子铃铛（0925 用户需求：所有页面 header 展示）——登录后可见，任务回执按人投递 */}

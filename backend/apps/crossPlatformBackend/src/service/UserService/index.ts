@@ -24,11 +24,6 @@ export interface LoginResult {
   userInfo: UserInfo
   /** 用户角色名列表（角色制权限模型） */
   roles: string[]
-  /**
-   * 是否需要改密：true 表示用户使用 md5 旧密码登录成功,
-   * 需强制改密(下次登录时改写为 bcrypt)
-   */
-  needChangePassword?: boolean
 }
 
 /**
@@ -101,9 +96,9 @@ export class UserService {
       throw new Error('账号已被禁用')
     }
 
-    // 密码校验：兼容 bcrypt 和旧 md5
-    const pwdResult = await this.comparePassword(password, plain.password)
-    if (!pwdResult.valid) {
+    // 密码校验：bcrypt
+    const valid = await this.comparePassword(password, plain.password)
+    if (!valid) {
       throw new Error('用户不存在或密码错误')
     }
 
@@ -132,8 +127,7 @@ export class UserService {
     return {
       token,
       userInfo,
-      roles,
-      needChangePassword: pwdResult.needChangePassword
+      roles
     }
   }
 
@@ -193,24 +187,13 @@ export class UserService {
   }
 
   /**
-   * 密码比对（兼容 bcrypt 和 md5）
-   * 前端发送明文密码，后端根据存储格式选择比对方式
+   * 密码比对（bcrypt）
+   * 前端发送明文密码，后端用 bcrypt 比对库内哈希（$2 前缀）
    */
-  private async comparePassword(plainPassword: string, hashedPassword: string): Promise<{ valid: boolean; needChangePassword?: boolean }> {
-    // bcrypt 格式：以 $2 开头
-    if (hashedPassword.startsWith('$2')) {
-      const bcrypt = require('bcryptjs')
-      const valid = await bcrypt.compare(plainPassword, hashedPassword)
-      return { valid }
-    }
-    // 旧 md5 格式：32位十六进制（存储的是 md5(明文)）
-    if (/^[a-f0-9]{32}$/i.test(hashedPassword)) {
-      const md5 = require('md5')
-      const valid = md5(plainPassword) === hashedPassword
-      // md5 账户登录成功 → 标记需强制改密
-      return { valid, needChangePassword: valid }
-    }
-    return { valid: false }
+  private async comparePassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
+    if (!hashedPassword.startsWith('$2')) return false
+    const bcrypt = require('bcryptjs')
+    return await bcrypt.compare(plainPassword, hashedPassword)
   }
 
   /**
@@ -319,18 +302,12 @@ export class UserService {
       throw new Error('用户不存在')
     }
 
-    // 校验旧密码（兼容 bcrypt/md5）
+    // 校验旧密码（bcrypt）
     const plain = typeof user.toJSON === 'function' ? user.toJSON() : user
     const isValid = await this.comparePassword(oldPassword, plain.password)
-    // 2026-11-09 修复：原 `if (!isValid)` 判断的是返回对象（恒真值），旧密码校验是死代码，
-    // 错误旧密码也能改密（测试 svc 用例⑩实证）。改为校验 .valid 字段。
-    if (!isValid.valid) {
+    if (!isValid) {
       throw new Error('原密码不正确')
     }
-
-    // 允许新旧密码相同（2026-12-10）：强制升级场景（md5→bcrypt）下，用户原样提交当前密码即可完成
-    // 存储算法升级——下方仍走 bcrypt.hash 重新加盐，库内哈希值必变，并非"什么都没做"。
-    // 明文相等仅表示该次只升级存储、不换凭证，不构成安全回退，故此处不再拦截。
 
     // 加密新密码并更新
     const bcrypt = require('bcryptjs')

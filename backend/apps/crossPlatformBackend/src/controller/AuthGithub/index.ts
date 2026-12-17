@@ -7,7 +7,7 @@
  *       302 前端 callback 页 → GET /api/auth/github/exchange 换 token+userInfo → setAuth。
  *
  * 配置单一数据源：cron_config key `github_oauth` =
- *   { clientId, clientSecret, frontendBase }（frontendBase 例 https://www.fight4beauty.com/pkg-admin）。
+ *   { clientId, clientSecret, frontendBase, callbackBase }（frontendBase 例 https://www.fight4beauty.com/pkg-admin）。
  * 未配置时 /api/auth/github/config 返回 { enabled: false }，前端按钮提示未开放。
  */
 import { randomBytes } from 'node:crypto'
@@ -20,7 +20,7 @@ import { jwtMust, roleMust } from '@/middleware'
 import { info, error as logError } from '@/config/log4j'
 import User from '@/schema/user/index'
 import CronConfigRepository from '@/repository/CronConfigRepository'
-import { resolveFrontOrigin } from './frontOrigins'
+import { resolveCallbackUrl, resolveCallbackOrigin, resolveFrontOrigin } from './frontOrigins'
 
 const cronConfigRepo = new CronConfigRepository()
 
@@ -28,9 +28,11 @@ interface GithubOauthConfig {
   clientId: string
   clientSecret: string
   frontendBase: string
+  callbackBase?: string
 }
 
 const CONFIG_KEY = 'github_oauth'
+const DEFAULT_CALLBACK_BASE = 'https://play.fight4beauty.com'
 
 const USER_API = 'https://api.github.com/user'
 const AUTHORIZE_API = 'https://github.com/login/oauth/authorize'
@@ -68,8 +70,23 @@ const takeTicket = (ticket: string): { token: string; userInfo: object } | null 
 }
 
 async function getOauthConfig(): Promise<GithubOauthConfig | null> {
-  const conf = await cronConfigRepo.getJson<GithubOauthConfig>(CONFIG_KEY, { clientId: '', clientSecret: '', frontendBase: '' })
+  const conf = await cronConfigRepo.getJson<GithubOauthConfig>(CONFIG_KEY, {
+    clientId: '',
+    clientSecret: '',
+    frontendBase: '',
+    callbackBase: DEFAULT_CALLBACK_BASE
+  })
   return conf.clientId && conf.clientSecret && conf.frontendBase ? conf : null
+}
+
+function buildAuthorizeUrl(conf: GithubOauthConfig, state: string, front?: unknown): string {
+  const params = new URLSearchParams({
+    client_id: conf.clientId,
+    scope: 'read:user',
+    state,
+    redirect_uri: resolveCallbackUrl(conf, front)
+  })
+  return `${AUTHORIZE_API}?${params}`
 }
 
 /**
@@ -184,16 +201,31 @@ class AuthGithubController {
   @routeConfig({ method: 'get', path: '/auth/github/config-admin', summary: 'GitHub OAuth 配置读取（admin）', tags: ['GitHub登录'] })
   @middlewares([jwtMust, roleMust('admin')])
   async configAdmin(ctx: Context) {
-    const conf = await cronConfigRepo.getJson<GithubOauthConfig>(CONFIG_KEY, { clientId: '', clientSecret: '', frontendBase: '' })
+    const conf = await cronConfigRepo.getJson<GithubOauthConfig>(CONFIG_KEY, {
+      clientId: '',
+      clientSecret: '',
+      frontendBase: '',
+      callbackBase: DEFAULT_CALLBACK_BASE
+    })
     ctx.body = ctxBody({ success: true, code: ResponseCode.OK, msg: 'ok', data: conf })
   }
 
-  /** 管理端配置保存（仅 admin）：整体替换，三字段缺一不可（契约要么完整要么拒绝写入） */
+  /** 管理端配置保存（仅 admin）：clientId/clientSecret/frontendBase 必填，callbackBase 缺省回落 play 直连域 */
   @routeConfig({ method: 'put', path: '/auth/github/config-admin', summary: 'GitHub OAuth 配置保存（admin）', tags: ['GitHub登录'] })
   @middlewares([jwtMust, roleMust('admin')])
   async configAdminSave(ctx: Context) {
     const body = ctx.request.body as Partial<GithubOauthConfig> | undefined
+    const existing = await cronConfigRepo.getJson<GithubOauthConfig>(CONFIG_KEY, {
+      clientId: '',
+      clientSecret: '',
+      frontendBase: '',
+      callbackBase: DEFAULT_CALLBACK_BASE
+    })
     const { clientId, clientSecret, frontendBase } = body ?? {}
+    const callbackBase = typeof body?.callbackBase === 'string' && body.callbackBase.trim()
+      ? body.callbackBase.trim()
+      : existing.callbackBase || DEFAULT_CALLBACK_BASE
+    const callbackOrigin = resolveCallbackOrigin(callbackBase)
     if (typeof clientId !== 'string' || !clientId.trim() || typeof clientSecret !== 'string' || !clientSecret.trim()) {
       ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'clientId 与 clientSecret 必填', data: null })
       return
@@ -202,8 +234,17 @@ class AuthGithubController {
       ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'frontendBase 必须是合法的 http(s) 地址', data: null })
       return
     }
-    await cronConfigRepo.setJson(CONFIG_KEY, { clientId: clientId.trim(), clientSecret: clientSecret.trim(), frontendBase: frontendBase.trim() })
-    info(`[GithubOAuth] 配置已更新 frontendBase=${frontendBase.trim()}`)
+    if (!callbackOrigin) {
+      ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'callbackBase 必须是已知生产回调域', data: null })
+      return
+    }
+    await cronConfigRepo.setJson(CONFIG_KEY, {
+      clientId: clientId.trim(),
+      clientSecret: clientSecret.trim(),
+      frontendBase: frontendBase.trim(),
+      callbackBase: callbackOrigin
+    })
+    info(`[GithubOAuth] 配置已更新 frontendBase=${frontendBase.trim()} callbackBase=${callbackOrigin}`)
     ctx.body = ctxBody({ success: true, code: ResponseCode.OK, msg: '已保存', data: null })
   }
 
@@ -219,8 +260,8 @@ class AuthGithubController {
     // front：前端当前 origin（本地点登录时经 vite proxy 进来，Referer/host 均不可靠，由前端显式传）
     const { front } = ctx.query as { front?: string }
     saveState(state, { front: resolveFrontOrigin(conf, front) })
-    // redirect_uri 不传——GitHub 直接用 OAuth App 配置的 callback URL（应配 https://api.<域>/api/auth/github/callback）
-    ctx.redirect(`${AUTHORIZE_API}?client_id=${encodeURIComponent(conf.clientId)}&scope=read:user&state=${state}`)
+    // 显式带 redirect_uri：旧 api 隧道已废弃，GitHub OAuth App 必须登记 play/www 回调域
+    ctx.redirect(buildAuthorizeUrl(conf, state, front))
   }
 
   /** GitHub 回调：换 token → 拉用户 → 映射/建号 → 签发本地 JWT → 一次性 ticket → 302 前端 callback 页 */
@@ -314,7 +355,7 @@ class AuthGithubController {
       success: true,
       code: ResponseCode.OK,
       msg: 'ok',
-      data: { authorizeUrl: `${AUTHORIZE_API}?client_id=${encodeURIComponent(conf.clientId)}&scope=read:user&state=${state}` }
+      data: { authorizeUrl: buildAuthorizeUrl(conf, state, front) }
     })
   }
 

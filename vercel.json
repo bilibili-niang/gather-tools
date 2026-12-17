@@ -17,15 +17,15 @@
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://api.fight4beauty.com/sitemap.xml"
+      "destination": "https://play.fight4beauty.com/sitemap.xml"
     },
     {
       "source": "/robots.txt",
-      "destination": "https://api.fight4beauty.com/robots.txt"
+      "destination": "https://play.fight4beauty.com/robots.txt"
     },
     {
       "source": "/upload/:path*",
-      "destination": "https://api.fight4beauty.com/upload/:path*"
+      "destination": "https://play.fight4beauty.com/upload/:path*"
     },
     {
       "source": "/((?!api/).*)",

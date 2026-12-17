@@ -1,0 +1,36 @@
+@import '@/styles/design-tokens.scss';
+
+/**
+ * 顶栏 GitHub 入口：与 MessageBell 触发器 / LocaleToggle 同款 34px 图标按钮语言。
+ * 透明底、secondary 色、hover 转主色 + 8% 主色淡底——三者在顶栏并排时视觉重量一致。
+ * 尺寸/圆角统一走 design token，禁止硬编码；颜色透明度用 color-mix。
+ */
+.github-link {
+  display: grid;
+  place-items: center;
+  width: $header-control-size;
+  height: $header-control-size;
+  padding: 0;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--ice-color-primary);
+    background: color-mix(in srgb, var(--ice-color-primary) 8%, transparent);
+  }
+
+  // 键盘焦点可见（WCAG 2.2 2.4.11），与 LocaleToggle 焦点环同款
+  &:focus-visible {
+    outline: 2px solid var(--ice-color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.github-link__icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
