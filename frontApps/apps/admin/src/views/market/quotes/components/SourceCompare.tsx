@@ -22,6 +22,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 派生分组：行=tradeDate+symbol，列=出现过的来源 + 主渲染 ----
     /** 行 = tradeDate+symbol；列 = 出现过的源 */
     const grouped = computed(() => {
       const rows = new Map<string, { tradeDate: string; symbol: string; name: string; cells: Record<string, CompareCell> }>()

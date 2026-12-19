@@ -46,10 +46,12 @@ export default defineComponent({
     placement: { type: String as () => 'top' | 'right' | 'bottom' | 'left', default: 'top' }
   },
   setup(props, { slots }) {
+    // ---- 浮层状态：加载 / 失败 / 历史统计 ----
     const loading = ref(false)
     const failed = ref(false)
     const stats = ref<SymbolHistoryStats | null>(null)
 
+    // ---- 数据加载：按标的拉历史统计（含失败态）----
     const load = async () => {
       if (stats.value) return
       const cached = statsCache.get(props.symbol)
@@ -71,6 +73,7 @@ export default defineComponent({
     }
 
     /** 点名称 → 标的详情弹窗（2026-11-16 标的详情弹窗需求 §5.1；三页共用入口） */
+    // ---- 详情弹窗：从浮层打开完整历史明细 ----
     let detailModal: { close?: () => void } | null = null
     const openDetail = () => {
       detailModal?.close?.()
@@ -90,6 +93,7 @@ export default defineComponent({
     }
 
     /** 内容渲染（Popover content 渲染函数，惰性求值） */
+    // ---- 内容渲染：统计摘要 / 迷你走势 / 主渲染 ----
     const renderContent = () => {
       if (loading.value) {
         return <div class="symbol-trend__loading"><Spin size={16} /></div>

@@ -25,6 +25,7 @@ export default defineComponent({
     onClose: { type: Function as any, required: true }
   },
   setup(props) {
+    // ---- 搜索状态：关键词 / 候选 / 选中项 / 防抖定时器 ----
     const { t } = useI18n();
     const keyword = ref('')
     const options = ref<SymbolCandidate[]>([])
@@ -33,6 +34,7 @@ export default defineComponent({
     const manualType = ref('etf')
     let searchTimer: ReturnType<typeof setTimeout> | null = null
 
+    // ---- 搜索交互：防抖搜索 / 选中候选 / 确认回调 ----
     const doSearch = async (text: string) => {
       searching.value = true
       try {

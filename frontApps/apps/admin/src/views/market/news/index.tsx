@@ -31,6 +31,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'MarketNews',
   setup() {
+    // ---- 列表状态：来源筛选 + 分页重置标记（useSearchTable）----
     const { t } = useI18n();
     const sourceFilter = ref<string>('')
     /** 来源变化后下一次请求回第一页（onInterceptRequest 消费后复位） */
@@ -94,6 +95,7 @@ export default defineComponent({
       })
     })
 
+    // ---- 交互：来源筛选切换（重置页码）+ 主渲染 ----
     const handleSourceChange = (value: string) => {
       sourceFilter.value = value
       resetPage = true

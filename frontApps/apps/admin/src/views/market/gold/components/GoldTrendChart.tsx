@@ -38,11 +38,13 @@ export default defineComponent({
     granularity: { type: String as PropType<GoldGranularity>, default: 'day' }
   },
   setup(props) {
+    // ---- 图表状态：容器 / ECharts 实例 / 主题跟随 / 自适应 ----
     const el = ref<HTMLDivElement | null>(null)
     let chart: echarts.ECharts | null = null
     // 容器宽度变化后画布不会自动重排，ResizeObserver 驱动 resize（chartTheme 先例）
     let ro: ResizeObserver | null = null
 
+    // ---- 图表渲染：黄金趋势数据映射（主题切换重绘 + 自适应）----
     const render = () => {
       if (!el.value || !props.points.length) return
       const palette = getChartThemePalette()

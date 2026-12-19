@@ -22,11 +22,13 @@ export default defineComponent({
     timeline: { type: Array as PropType<HitTimelineItem[]>, default: () => [] }
   },
   setup(props) {
+    // ---- 图表状态：容器 / ECharts 实例 / 尺寸自适应 ----
     const el = ref<HTMLDivElement | null>(null)
     let chart: echarts.ECharts | null = null
     // 容器宽度变化（窗口拖动）后画布不会自动重排，ResizeObserver 驱动 resize
     let ro: ResizeObserver | null = null
 
+    // ---- 图表渲染：命中时间线数据映射（ResizeObserver 自适应）----
     const render = () => {
       if (!chart) return
       // canvas 吃不到 CSS 变量，每次 render 现读主题色板；深浅切换由 theme-change 监听触发重渲染
