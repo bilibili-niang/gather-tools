@@ -36,6 +36,7 @@ const BATCH_LIMIT = 500
 export default defineComponent({
   name: 'AdminShareReportList',
   setup() {
+    // ---- 组合式 API / 举报状态选项与选中行 ----
     const { t } = useI18n()
     const statusOptions = REPORT_STATUS_TAG_OPTIONS
 
@@ -44,6 +45,7 @@ export default defineComponent({
     const { selectedRowKeys, makeRowSelection, clearSelection } = useRowSelection()
 
     // 批量处理：status 1=已处理 / 2=已忽略（批量统一附注选填；同态/不存在后端自动跳过）
+    // ---- 处理操作：批量/单条处理弹窗（targetStatus 1=采纳 2=驳回）----
     const openBatchHandleModal = (targetStatus: 1 | 2) => {
       const ids = selectedRowKeys.value
       if (!ids.length) {
@@ -127,6 +129,7 @@ export default defineComponent({
     }
 
     // 批量工具条（函数式插槽：选中计数随 ref 响应更新）
+    // ---- 工具栏渲染 / 表格装配（useSearchTable）----
     const renderToolbar = () => (
       <div class="share-report-batch-bar">
         {selectedRowKeys.value.length > 0 && (

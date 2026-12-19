@@ -25,6 +25,7 @@ export default defineComponent({
   },
   emits: ['success', 'close'],
   setup(props, { emit }) {
+    // ---- 表单状态：保存态 / 编辑字段（由 props.item 回填）----
     const { t } = useI18n()
     const saving = ref(false)
 
@@ -42,6 +43,7 @@ export default defineComponent({
       genresText: (props.item.genres ?? []).join(', ')
     })
 
+    // ---- 保存：提交编辑字段并通知父组件刷新 ----
     const handleSave = async () => {
       if (!form.title.trim()) {
         message.warning(t('shareAdmin.item.titleRequired'))

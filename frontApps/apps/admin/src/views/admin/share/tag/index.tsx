@@ -34,12 +34,14 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "AdminShareTag",
   setup() {
+    // ---- 标签类型状态：类型列表 / 选中类型 / 加载态 ----
     const { t } = useI18n();
     const types = ref<ShareTagTypeItem[]>([]);
     const selectedTypeId = ref<string>("");
     const loading = ref(false);
 
     /** 弹出带输入框的确认框（新增/重命名共用；走项目 useModal 保证按钮跟随主题色） */
+    // ---- 输入弹窗：新建类型/标签、重命名共用的命令式 prompt ----
     const promptInput = (title: string, placeholder: string, onOk: (value: string) => Promise<void>) => {
       const value = ref("");
       let modal: { close?: () => void } | null = null
@@ -75,6 +77,7 @@ export default defineComponent({
       })
     };
 
+    // ---- 数据加载 / 派生：类型与标签列表、当前类型选中项 ----
     const loadTypes = async () => {
       loading.value = true;
       try {
@@ -94,6 +97,7 @@ export default defineComponent({
     const currentType = computed(() => types.value.find((ty) => ty.id === selectedTypeId.value));
     const currentTags = computed(() => currentType.value?.tags ?? []);
 
+    // ---- 标签操作：新建类型 / 新建标签 / 重命名 / 删除 ----
     const handleCreateType = () => {
       promptInput(t("shareAdmin.tag.newTypePrompt"), t("shareAdmin.tag.newTypePh"), async (name) => {
         const res = await createShareTagType(name);
@@ -140,6 +144,7 @@ export default defineComponent({
       );
     };
 
+    // ---- 表格列定义 / 主渲染 ----
     const tagColumns = [
       { title: t("shareAdmin.tag.colName"), dataIndex: "name" },
       { title: t("shareAdmin.tag.colRefCount"), dataIndex: "shareCount", width: 120 },

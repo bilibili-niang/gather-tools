@@ -45,10 +45,12 @@ export default defineComponent({
   },
   emits: ['changed', 'close'],
   setup(props, { emit }) {
+    // ---- 详情状态：加载态 / 条目关联详情 ----
     const { t } = useI18n()
     const loading = ref(false)
     const detail = ref<ShareItemAdminDetail | null>(null)
 
+    // ---- 数据加载：按 shareId 拉条目关联边 ----
     const load = async () => {
       loading.value = true
       try {
@@ -63,6 +65,7 @@ export default defineComponent({
     onMounted(load)
 
     // 解绑边（commonDelete：确认 + 高危防线 + 提示统一；条目再无关联资源时后端会一并删除条目）
+    // ---- 行操作：解绑关联边 / 链接检测 / 查看详情 ----
     const handleUnbind = (edge: ItemManageShareEdge) => {
       commonDelete(
         {
@@ -97,6 +100,7 @@ export default defineComponent({
       onLinkCheck: (shareId) => linkCheck.handleLinkCheck(shareId)
     })
 
+    // ---- 关联表格列定义 / 主渲染 ----
     const columns = [
       {
         dataIndex: 'shareTitle',
