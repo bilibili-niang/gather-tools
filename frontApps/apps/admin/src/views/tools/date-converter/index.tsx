@@ -23,6 +23,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsDateConverter',
   setup() {
+    // ---- 输入状态：日期字符串 / 错误 / 转换结果 ----
     const { t } = useI18n()
     const input = ref('')
     const error = ref('')
@@ -44,6 +45,7 @@ export default defineComponent({
       }
     })
 
+    // ---- 派生：watch 输入转换 + 结果行展示 ----
     const rows = computed(() => {
       if (!result.value) return []
       const r = result.value

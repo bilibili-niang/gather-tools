@@ -33,6 +33,7 @@ const BITS: { key: Bit; value: number; letter: string }[] = [
 export default defineComponent({
   name: 'ToolsChmodCalculator',
   setup() {
+    // ---- 输入状态：三类权限位（属主/组/其他）+ 路径 ----
     const { t } = useI18n()
     const perms = ref<Record<'owner' | 'group' | 'other', Record<Bit, boolean>>>({
       owner: { read: true, write: true, exec: false },
@@ -41,6 +42,7 @@ export default defineComponent({
     })
     const path = ref('/path/to/file')
 
+    // ---- 派生计算：八进制 / 符号表示 / chmod 命令 ----
     const octal = computed(() =>
       WHO.map(({ key }) =>
         BITS.reduce((sum, bit) => (perms.value[key][bit.key] ? sum + bit.value : sum), 0)

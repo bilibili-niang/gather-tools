@@ -27,6 +27,7 @@ const ALGORITHM_OPTIONS: { label: string; value: HmacAlgorithm }[] = [
 export default defineComponent({
   name: 'ToolsHmacGenerator',
   setup() {
+    // ---- 输入状态：消息 / 密钥 / 算法 / 结果（watch 触发重算）----
     const { t } = useI18n()
     const message = ref('')
     const secret = ref('')
@@ -35,6 +36,7 @@ export default defineComponent({
     const error = ref('')
 
     let sequence = 0
+    // ---- 计算：异步 HMAC（带序号防竞态）+ watch 自动重算 ----
     const recompute = async () => {
       const ticket = ++sequence
       if (!message.value && !secret.value) {

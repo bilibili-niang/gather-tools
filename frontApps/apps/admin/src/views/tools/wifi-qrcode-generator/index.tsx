@@ -22,6 +22,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsWifiQrcodeGenerator',
   setup() {
+    // ---- 输入状态：WiFi 名称 / 密码 / 加密方式 / 隐藏 ----
     const { t } = useI18n()
     const ssid = ref('')
     const password = ref('')
@@ -47,6 +48,7 @@ export default defineComponent({
       }
     })
 
+    // ---- 二维码生成：watch payload 异步出图 + 下载 ----
     watch(payload, async (value) => {
       if (!value) {
         dataUrl.value = ''

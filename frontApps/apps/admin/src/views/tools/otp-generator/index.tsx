@@ -32,6 +32,7 @@ const ALGORITHM_OPTIONS = [
 export default defineComponent({
   name: 'ToolsOtpGenerator',
   setup() {
+    // ---- 输入状态：密钥 / 位数 / 算法 / 倒计时 ----
     const { t } = useI18n()
     const secret = ref('JBSWY3DPEHPK3PXP')
     const digits = ref<'6' | '8'>('6')
@@ -41,6 +42,7 @@ export default defineComponent({
     const error = ref('')
     let timer = 0
 
+    // ---- 倒计时：定时重算 OTP（TOTP 周期）+ 派生下拉选项 ----
     const tick = async () => {
       if (!secret.value.trim()) {
         code.value = ''

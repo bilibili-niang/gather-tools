@@ -20,12 +20,14 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsTextStatistics',
   setup() {
+    // ---- 输入状态：文本 + 清洗选项（去控制符/空格/重复行）----
     const { t } = useI18n()
     const input = ref('')
     const stripControl = ref(false)
     const stripSpaces = ref(false)
     const dedupeLines = ref(false)
 
+    // ---- 派生计算：文本清洗 / 统计 / 展示行 ----
     const cleaned = computed(() =>
       cleanText(input.value, {
         stripControl: stripControl.value,

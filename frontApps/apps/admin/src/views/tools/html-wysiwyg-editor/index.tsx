@@ -24,12 +24,14 @@ const exec = (command: string, value?: string) => {
 export default defineComponent({
   name: 'ToolsHtmlWysiwygEditor',
   setup() {
+    // ---- 编辑器状态：容器 / 富文本-源码模式 / HTML / 链接地址 ----
     const { t } = useI18n()
     const editorRef = ref<HTMLDivElement | null>(null)
     const mode = ref<'rich' | 'source'>('rich')
     const html = ref('')
     const linkUrl = ref('https://')
 
+    // ---- 编辑交互：内容同步 / 模式切换 / 插入链接 / 生命周期 ----
     const syncFromEditor = () => {
       if (editorRef.value) html.value = editorRef.value.innerHTML
     }

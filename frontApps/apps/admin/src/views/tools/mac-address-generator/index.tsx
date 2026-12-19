@@ -20,6 +20,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsMacAddressGenerator',
   setup() {
+    // ---- 输入状态：数量 / 前缀 / 大小写 / 分隔符 / 种子 ----
     const { t } = useI18n()
     const count = ref(5)
     const prefix = ref('')
@@ -27,6 +28,7 @@ export default defineComponent({
     const separator = ref<MacOptions['separator']>(':')
     const seed = ref(0)
 
+    // ---- 派生计算：参数校验 / MAC 生成 / 拼接输出 ----
     const error = computed(() => {
       try {
         generateMacAddresses({ count: 1, prefix: prefix.value, upperCase: false, separator: ':' })

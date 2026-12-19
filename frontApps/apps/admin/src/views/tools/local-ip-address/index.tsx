@@ -25,11 +25,13 @@ interface CandidateInfo {
 export default defineComponent({
   name: 'ToolsLocalIpAddress',
   setup() {
+    // ---- 探测状态：候选地址 / 运行中 / 错误 ----
     const { t } = useI18n()
     const candidates = ref<CandidateInfo[]>([])
     const running = ref(false)
     const error = ref('')
 
+    // ---- 地址探测：WebRTC/接口多源收集候选 IP（去重写入）----
     const detect = () => {
       error.value = ''
       candidates.value = []

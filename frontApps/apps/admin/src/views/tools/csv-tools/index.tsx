@@ -31,6 +31,7 @@ const ENCODINGS = [
 export default defineComponent({
   name: 'ToolsCsvTools',
   setup() {
+    // ---- 输入状态：Tab / CSV 文本 / 转码与切片选项 ----
     const { t } = useI18n()
     const activeTab = ref('preview')
 
@@ -56,6 +57,7 @@ export default defineComponent({
     })
 
     // —— Tab 2：编码转换（源 GBK 系 → UTF-8）—— //
+    // ---- 编码转换：读文件 → 按源编码解码 → 转 UTF-8 ----
     const sourceEncoding = ref('gbk')
     const converted = ref('')
     const convertError = ref('')

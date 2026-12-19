@@ -31,11 +31,13 @@ interface CheckResult {
 export default defineComponent({
   name: 'ToolsPdfSignatureChecker',
   setup() {
+    // ---- 检查状态：结果 / 错误 / 忙碌态 ----
     const { t } = useI18n()
     const result = ref<CheckResult | null>(null)
     const error = ref('')
     const busy = ref(false)
 
+    // ---- 检查流程：读 PDF 解析签名字段 → 结论判定 ----
     const handleFile = async (event: Event) => {
       const input = event.target as HTMLInputElement
       const file = input.files?.[0]

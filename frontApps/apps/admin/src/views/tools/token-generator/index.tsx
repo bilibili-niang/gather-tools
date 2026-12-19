@@ -20,12 +20,14 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsTokenGenerator',
   setup() {
+    // ---- 输入状态：长度 / 数量 / 字符集 / 随机种子 ----
     const { t } = useI18n()
     const length = ref(32)
     const count = ref(5)
     const charset = ref<TokenCharset>({ digits: true, lowercase: true, uppercase: true, symbols: false })
     const seed = ref(0)
 
+    // ---- 派生计算：参数校验 / 令牌生成 / 拼接输出 ----
     const error = computed(() => {
       try {
         buildTokenAlphabet(charset.value)
