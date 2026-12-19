@@ -38,11 +38,13 @@ export default defineComponent({
   name: 'ToolsUuidGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：UUID 版本/生成数量/时间种子 ----
     const version = ref<UuidVersion>('v4')
     const count = ref(5)
     /** 刷新种子：自增强制 computed 重算（v4 每次随机） */
     const seed = ref(0)
 
+    // ---- 派生计算：按版本/数量/种子生成 UUID 列表 + 拼接文本 ----
     const items = computed<string[]>(() => {
       void seed.value
       if (version.value === 'nil') return [NIL_UUID]

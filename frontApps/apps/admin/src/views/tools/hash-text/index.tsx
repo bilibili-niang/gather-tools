@@ -38,11 +38,13 @@ export default defineComponent({
   name: 'ToolsHashText',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：待哈希文本 + 各算法结果行 + 并发序号 ----
     const input = ref('')
     const rows = ref<HashRow[]>([...EMPTY_ROWS])
     const loading = ref(false)
 
     let sequence = 0
+    // ---- 派生计算：监听输入并行计算各算法哈希（序号防竞态）----
     watch(input, async (text) => {
       const ticket = ++sequence
       if (!text) {

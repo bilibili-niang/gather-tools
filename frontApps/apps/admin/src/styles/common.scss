@@ -82,4 +82,7 @@ body {
   --market-down: #52c41a;  /* 跌 / 利空（antd green-6） */
   --market-flat: #8c8c8c;  /* 平盘 / 低影响 / 中性（antd gray-6） */
   --market-warn: #fa8c16;  /* 中影响（antd orange-5） */
+
+  /* 影视匹配弹窗（手动匹配 / 重新匹配）统一宽度；两弹窗同宽，取值集中此处调整 */
+  --share-modal-matching-width: 90vw;
 }

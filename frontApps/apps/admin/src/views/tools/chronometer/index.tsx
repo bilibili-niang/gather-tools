@@ -28,12 +28,14 @@ export default defineComponent({
   name: 'ToolsChronometer',
   setup() {
     const { t } = useI18n()
+    // ---- 计时状态：已用时/运行态/计次列表 + 计时器句柄 ----
     const elapsed = ref(0)
     const running = ref(false)
     const laps = ref<string[]>([])
     let startAt = 0
     let timer = 0
 
+    // ---- 计时交互：计时循环 + 启停/计次/重置 ----
     const tick = () => {
       elapsed.value = performance.now() - startAt
     }

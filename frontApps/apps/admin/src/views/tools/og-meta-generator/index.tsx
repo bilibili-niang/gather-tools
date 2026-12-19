@@ -22,6 +22,7 @@ export default defineComponent({
   name: 'ToolsOgMetaGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：OG 元信息各字段（标题/描述/链接/图片/站点/类型/Twitter 卡片）----
     const title = ref('攒点工具箱')
     const description = ref('109 个在线小工具：转换、计算、加密、文本一站搞定')
     const url = ref('https://zandian.fight4beauty.com/tools')
@@ -30,6 +31,7 @@ export default defineComponent({
     const type = ref('website')
     const twitterCard = ref(true)
 
+    // ---- 派生计算：按表单字段拼接 OG/Twitter meta 标签文本 ----
     const output = computed(() =>
       buildOgMeta({
         title: title.value,

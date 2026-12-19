@@ -28,6 +28,7 @@ export default defineComponent({
   name: 'ToolsPercentageCalculator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：计算模式 + 两个操作数 ----
     const mode = ref<Mode>('of')
     const a = ref<number>(200)
     const b = ref<number>(15)
@@ -37,6 +38,7 @@ export default defineComponent({
       mode.value === 'of' ? t('tools.ui.pctSecondValue') : mode.value === 'what' ? t('tools.ui.pctSecondTotal') : t('tools.ui.pctSecondNew')
     ))
 
+    // ---- 派生计算：按模式计算百分比结果 + 动态标签 ----
     const result = computed<string>(() => {
       if (!Number.isFinite(a.value) || !Number.isFinite(b.value)) return '—'
       if (mode.value === 'of') return `${percentageOf(a.value, b.value)}`

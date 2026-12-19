@@ -20,10 +20,12 @@ export default defineComponent({
   name: 'ToolsLifeCalculator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：出生日期/预期寿命/性别 ----
     const birth = ref('1998-06-15')
     const expectancy = ref(78)
     const gender = ref<'male' | 'female'>('male')
 
+    // ---- 派生计算：人生进度结果 + 明细行 ----
     const result = computed(() => {
       try {
         return { ok: true as const, data: calculateLife(birth.value, expectancy.value, gender.value) }

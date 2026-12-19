@@ -20,10 +20,12 @@ export default defineComponent({
   name: 'ToolsEtaCalculator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：已完成数/已用小时/总数 ----
     const doneCount = ref(3)
     const spentHours = ref(1.5)
     const totalCount = ref(10)
 
+    // ---- 派生计算：ETA 结果 + 明细行 ----
     const result = computed(() => {
       try {
         return {

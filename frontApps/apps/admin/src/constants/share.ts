@@ -9,10 +9,10 @@ import type { WsTaskEventPhase } from '@zandian/contracts'
 export const SHARE_MODAL_WIDTH = {
   /** 资源详情（海报 + 信息 + 资源树） */
   DETAIL: 920,
-  /** 手动匹配影视信息（左树右操作两栏：视口单位满铺） */
-  TMDB_MANUAL_MATCH: '92vw',
-  /** 作品卡右键重新匹配（单列三步表单 + 候选网格；12-12 加宽至 880 容纳 3 列卡片） */
-  WORK_REMATCH: 'min(880px, 94vw)',
+  /** 手动匹配影视信息（左树右操作两栏；宽度由 CSS 变量 --share-modal-matching-width 约束） */
+  TMDB_MANUAL_MATCH: 'var(--share-modal-matching-width)',
+  /** 作品卡右键重新匹配（单列三步表单 + 候选网格；与手动匹配同宽，同受 CSS 变量约束） */
+  WORK_REMATCH: 'var(--share-modal-matching-width)',
   /** 批量重匹配逐条确认（队列进度 + 候选网格 + 翻页操作，比单条更宽） */
   BATCH_REVIEW: 'min(920px, 94vw)',
   /** 下架等单一确认类小弹窗 */

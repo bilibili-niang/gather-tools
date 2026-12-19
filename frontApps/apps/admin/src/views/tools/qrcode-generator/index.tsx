@@ -21,12 +21,14 @@ export default defineComponent({
   name: 'ToolsQrcodeGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 二维码输入：文本/尺寸/边距 + 生成结果与错误态 ----
     const text = ref('https://zandian.fight4beauty.com/tools')
     const size = ref(280)
     const margin = ref(2)
     const dataUrl = ref('')
     const error = ref('')
 
+    // ---- 派生计算：二维码重绘（监听输入变化）+ 下载 ----
     const regenerate = async () => {
       if (!text.value.trim()) {
         dataUrl.value = ''

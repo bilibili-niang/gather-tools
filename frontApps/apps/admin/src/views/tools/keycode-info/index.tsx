@@ -30,9 +30,11 @@ export default defineComponent({
   name: 'ToolsKeycodeInfo',
   setup() {
     const { t } = useI18n()
+    // ---- 监听状态：当前按键快照 + 历史记录 ----
     const snapshot = ref<KeyEventSnapshot | null>(null)
     const history = ref<KeyEventSnapshot[]>([])
 
+    // ---- 按键监听：捕获事件快照并写入历史 + 挂载/卸载 ----
     const handler = (event: KeyboardEvent) => {
       // 页面有输入框聚焦时仍捕获（本页核心就是按键展示）
       const next: KeyEventSnapshot = {

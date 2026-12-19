@@ -23,6 +23,7 @@ export default defineComponent({
   name: 'ToolsEncryption',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：加密/解密模式 + 明文 + 密钥 ----
     const mode = ref<Mode>('encrypt')
     const text = ref('')
     const secret = ref('')
@@ -30,6 +31,7 @@ export default defineComponent({
     const error = ref('')
     const busy = ref(false)
 
+    // ---- 加解密执行：按模式处理文本（异步）+ 输出/错误态 ----
     const run = async () => {
       error.value = ''
       output.value = ''

@@ -24,6 +24,7 @@ export default defineComponent({
   name: 'ToolsColorConverter',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：色值文本 + 解析错误态 ----
     const text = ref('#4f6ef7')
     const error = ref('')
 
@@ -44,6 +45,7 @@ export default defineComponent({
       }
     })
 
+    // ---- 派生计算：色值解析（响应式）+ 各格式结果行 + 取色器绑定值 ----
     const rows = computed(() => {
       if (!parsed.value) return []
       return [

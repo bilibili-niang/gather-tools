@@ -34,10 +34,12 @@ export default defineComponent({
   name: 'ToolsBip39Generator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：助记词强度 + 生成结果 + 错误态 ----
     const strength = ref<Strength>(128)
     const mnemonic = ref('')
     const error = ref('')
 
+    // ---- 派生计算：按强度生成助记词 ----
     const generate = () => {
       try {
         mnemonic.value = generateMnemonic(wordlist, strength.value)
