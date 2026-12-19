@@ -40,6 +40,7 @@ export default defineComponent({
     records: { type: Array as PropType<MarketQuoteRow[]>, default: () => [] }
   },
   setup(props) {
+    // ---- 图表状态：容器 / 图表类型 / K 线标的 / ECharts 实例 ----
     const el = ref<HTMLDivElement | null>(null)
     const chartType = ref<ChartType>('line')
     const candleSymbol = ref<string>('')
@@ -48,6 +49,7 @@ export default defineComponent({
     // 容器宽度变化（双列↔纵排、窗口拖动）后画布不会自动重排，ResizeObserver 驱动 resize
     let ro: ResizeObserver | null = null
 
+    // ---- 图表渲染：折线/K 线切换 + 数据映射（ResizeObserver 自适应）----
     const render = () => {
       if (!chart) return
       const theme = getChartThemePalette()

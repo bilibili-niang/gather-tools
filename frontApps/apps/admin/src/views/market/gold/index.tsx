@@ -55,6 +55,7 @@ const withTabTitle = (node: VNode, title: string): VNode => {
 export default defineComponent({
   name: 'MarketGold',
   setup() {
+    // ---- 页面状态：行情 / 数据源 / 历史 K 线 / 趋势点 / 加载态 ----
     const quotes = ref<GoldQuoteRow[]>([])
     const tradeDate = ref<string | null>(null)
     const loading = ref(false)
@@ -66,6 +67,7 @@ export default defineComponent({
     const granularity = ref<GoldGranularity>('day')
     const historyLoading = ref(false)
 
+    // ---- 数据加载：行情 / 数据源 / 历史 K 线（loadAll 并行 + WS 订阅）----
     const loadQuotes = async () => {
       loading.value = true
       try {
@@ -138,6 +140,7 @@ export default defineComponent({
       unsubGold = null
     })
 
+    // ---- 交互：数据源/粒度切换 + 手动拉取（带防重入 pulling 锁）----
     const handleSourceChange = (v: string) => {
       activeSource.value = v
       void loadHistory()
@@ -194,6 +197,7 @@ export default defineComponent({
     const toneOf = (v: number | null) => (v === null || v === 0 ? 'flat' : v > 0 ? 'up' : 'down')
 
     // 三张表的列定义在 setup 顶层固定引用（config 对象随列表长期存活，避免每次渲染重建抖动）
+    // ---- 表格列与 Tab 配置：行情 / 预警 / 资讯 ----
     const quoteColumns = [
       { dataIndex: 'sourceId', title: bridgeT('market.detail.events.gold.colVariety'), width: 110 },
       { dataIndex: 'productName', title: bridgeT('market.detail.events.gold.colProduct'), minWidth: 130, customRender: ({ record }: { record: GoldQuoteRow }) => (

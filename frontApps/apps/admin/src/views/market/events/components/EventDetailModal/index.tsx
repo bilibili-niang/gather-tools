@@ -53,11 +53,13 @@ export default defineComponent({
     onClose: { type: Function as PropType<() => void>, required: false },
   },
   setup(props) {
+    // ---- 详情状态：加载态 / 失败态 / 跳转运行页 ----
     const router = useRouter();
     const detail = ref<EventImpactDetail | null>(null);
     const loading = ref(true);
     const failed = ref(false);
 
+    // ---- 数据加载：按事件 id 拉影响详情（含失败态）----
     const load = async () => {
       loading.value = true;
       failed.value = false;
@@ -72,6 +74,7 @@ export default defineComponent({
     onMounted(load);
 
     /** F 区：跳工作流运行详情（先关弹窗再跳，避免路由切换后弹层残留） */
+    // ---- 跳转：查看关联运行实例 ----
     const goRun = () => {
       const runId = detail.value?.impact.sourceRunId;
       if (!runId) return;

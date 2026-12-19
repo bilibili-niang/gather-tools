@@ -39,6 +39,7 @@ const TYPE_TAG_COLOR: Record<string, string> = {
 export default defineComponent({
   name: 'MarketSymbols',
   setup() {
+    // ---- 订阅状态：当前方向 / 订阅快照 / 加载保存态 / 脏标记 ----
     const { t } = useI18n();
     const activeKey = ref<string>(MARKET_DIRECTIONS[0].key)
     const subscription = ref<MarketSubscription | null>(null)
@@ -50,6 +51,7 @@ export default defineComponent({
       () => subscription.value?.directions.find(d => d.key === activeKey.value) ?? null
     )
 
+    // ---- 数据加载：按方向拉订阅快照 ----
     const load = async () => {
       loading.value = true
       try {
@@ -64,6 +66,7 @@ export default defineComponent({
     }
     onMounted(() => void load())
 
+    // ---- 标的编辑：增删/勾选（脏标记驱动保存按钮）+ 添加弹窗 ----
     const markDirty = () => {
       dirty.value = true
     }
