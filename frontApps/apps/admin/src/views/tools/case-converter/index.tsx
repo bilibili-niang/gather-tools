@@ -21,9 +21,11 @@ export default defineComponent({
   name: 'ToolsCaseConverter',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：待转换文本 + 目标命名风格 ----
     const input = ref('hello world example')
     const mode = ref<CaseMode>('camel')
 
+    // ---- 派生计算：单种风格转换 + 全部风格一览 ----
     const single = computed(() => {
       if (!input.value.trim()) return ''
       try {

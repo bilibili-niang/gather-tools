@@ -26,9 +26,11 @@ export default defineComponent({
   name: 'ToolsJsonDiff',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：左右两侧待比对 JSON 文本 ----
     const left = ref('')
     const right = ref('')
 
+    // ---- 派生计算：JSON 深度差异比对结果 ----
     const result = computed(() => {
       if (!left.value.trim() && !right.value.trim()) return null
       try {

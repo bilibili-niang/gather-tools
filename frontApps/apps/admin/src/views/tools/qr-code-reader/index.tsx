@@ -21,10 +21,12 @@ export default defineComponent({
   name: 'ToolsQrCodeReader',
   setup() {
     const { t } = useI18n()
+    // ---- 解码状态：识别结果 + 错误态 + 图片预览地址 ----
     const result = ref('')
     const error = ref('')
     const imageUrl = ref('')
 
+    // ---- 解码交互：读取图片文件并识别二维码 ----
     const handleFile = (event: Event) => {
       const input = event.target as HTMLInputElement
       const file = input.files?.[0]

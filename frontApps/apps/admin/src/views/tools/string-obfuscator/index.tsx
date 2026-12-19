@@ -23,10 +23,12 @@ export default defineComponent({
   name: 'ToolsStringObfuscator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：混淆/还原模式 + 文本 + 插入间隔 ----
     const mode = ref<Mode>('obfuscate')
     const input = ref('')
     const everyNth = ref(1)
 
+    // ---- 派生计算：混淆/还原结果 + 零宽字符检测 ----
     const output = computed(() => {
       if (!input.value) return ''
       if (mode.value === 'strip') return stripZeroWidth(input.value)

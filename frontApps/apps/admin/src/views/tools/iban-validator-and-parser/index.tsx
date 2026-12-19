@@ -20,8 +20,10 @@ export default defineComponent({
   name: 'ToolsIbanValidatorAndParser',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：待校验解析的 IBAN 账号 ----
     const input = ref('DE89 3704 0044 0532 0130 00')
 
+    // ---- 派生计算：IBAN 校验与结构解析 ----
     const result = computed(() => {
       if (!input.value.trim()) return null
       return validateIban(input.value)

@@ -21,11 +21,13 @@ export default defineComponent({
   name: 'ToolsEmailNormalizer',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：邮箱列表 + 归一化选项（小写/去重/排序）----
     const input = ref('"Zhang San" <Zhang@Example.com>, zhang@example.com; LI@Example.com')
     const toLowerCase = ref(true)
     const dedupe = ref(true)
     const sort = ref(false)
 
+    // ---- 派生计算：邮箱提取/归一化结果 + 拼接文本 ----
     const result = computed(() =>
       normalizeEmails(input.value, {
         toLowerCase: toLowerCase.value,

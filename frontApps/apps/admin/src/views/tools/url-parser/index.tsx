@@ -25,8 +25,10 @@ export default defineComponent({
   name: 'ToolsUrlParser',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：待解析 URL ----
     const input = ref('https://user:pass@example.com:8080/path/page?name=zandian&tab=tools#section-1')
 
+    // ---- 派生计算：URL 各组成部分解析 ----
     const parsed = computed(() => {
       if (!input.value.trim()) return { ok: true as const, rows: [] as UrlRow[] }
       try {

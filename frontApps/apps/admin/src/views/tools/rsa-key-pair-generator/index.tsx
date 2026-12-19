@@ -21,11 +21,13 @@ export default defineComponent({
   name: 'ToolsRsaKeyPairGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：密钥位数 + 密钥对结果 + 生成中/错误态 ----
     const bits = ref<2048 | 3072 | 4096>(2048)
     const keyPair = ref<RsaKeyPair | null>(null)
     const busy = ref(false)
     const error = ref('')
 
+    // ---- 密钥生成：按位数异步生成 RSA 密钥对 ----
     const generate = async () => {
       busy.value = true
       error.value = ''

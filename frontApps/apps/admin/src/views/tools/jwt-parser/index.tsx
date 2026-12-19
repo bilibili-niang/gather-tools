@@ -21,8 +21,10 @@ export default defineComponent({
   name: 'ToolsJwtParser',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：待解析 JWT 令牌 ----
     const token = ref('')
 
+    // ---- 派生计算：JWT 头部/Payload 解码 ----
     const parsed = computed(() => {
       if (!token.value.trim()) return null
       try {

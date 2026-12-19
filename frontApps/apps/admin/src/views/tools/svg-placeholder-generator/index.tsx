@@ -22,12 +22,14 @@ export default defineComponent({
   name: 'ToolsSvgPlaceholderGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：占位图尺寸/文本/背景色/文字色 ----
     const width = ref(400)
     const height = ref(240)
     const text = ref('')
     const bgColor = ref('#e8ebf5')
     const textColor = ref('#4f6ef7')
 
+    // ---- 派生计算：SVG 文本生成 + DataURL 转换 + 下载 ----
     const svg = computed(() => buildSvgPlaceholder({ width: width.value, height: height.value, text: text.value, bgColor: bgColor.value, textColor: textColor.value }))
     const dataUrl = computed(() => svgToDataUrl(svg.value))
 

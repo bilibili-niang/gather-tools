@@ -24,10 +24,12 @@ export default defineComponent({
   name: 'ToolsCrontabGenerator',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：cron 表达式 + 字段拆分 + 校验状态 ----
     const expr = ref('0 9 * * 1-5')
 
     const fields = computed(() => expr.value.trim().split(/\s+/))
 
+    // ---- 派生计算：表达式校验状态 + 预设模板套用 ----
     const status = computed(() => {
       if (!expr.value.trim()) return { state: 'empty' as const }
       if (!validateCronExpression(expr.value)) {

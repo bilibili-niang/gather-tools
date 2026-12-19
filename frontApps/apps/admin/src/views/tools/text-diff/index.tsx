@@ -20,9 +20,11 @@ export default defineComponent({
   name: 'ToolsTextDiff',
   setup() {
     const { t } = useI18n()
+    // ---- 输入状态：左右两侧待比对文本 ----
     const left = ref('')
     const right = ref('')
 
+    // ---- 派生计算：文本逐行差异比对结果 ----
     const result = computed(() => {
       if (!left.value && !right.value) return null
       try {
