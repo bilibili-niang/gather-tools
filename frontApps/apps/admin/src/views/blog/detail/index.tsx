@@ -81,6 +81,7 @@ interface TocItem {
 export default defineComponent({
   name: "BlogDetail",
   setup() {
+    // ---- 路由 / 登录态 / 文章与加载状态 ----
     const { t } = useI18n();
     const route = useRoute();
     const router = useRouter();
@@ -129,6 +130,7 @@ export default defineComponent({
     const related = ref<Array<{ id: string; title: string; readCount: number; publishedAt: string | null }>>([]);
     const commentCount = ref(0);
 
+    // ---- 派生计算 / 编辑入口 / 登录拦截 ----
     // 编辑入口：仅作者本人可见（归属校验后端强制，这里只做显隐）
     const isAuthor = computed(
       () => !!article.value?.authorId && article.value.authorId === authStore.userInfo?.id,
@@ -250,6 +252,7 @@ export default defineComponent({
       await copyText(window.location.href, t('blog.detail.linkCopied'));
     };
 
+    // ---- 数据加载：正文详情 + 相关文章增强 ----
     const fetchDetail = async () => {
       loading.value = true;
       loadError.value = false;
@@ -289,6 +292,7 @@ export default defineComponent({
       if (rel?.isSuccess()) related.value = rel.getData() ?? [];
     };
 
+    // ---- 生命周期：首屏加载 + 滚动监听 ----
     onMounted(() => {
       void fetchDetail();
       pageRef.value?.addEventListener("scroll", onPageScroll, { passive: true });
@@ -297,6 +301,7 @@ export default defineComponent({
       pageRef.value?.removeEventListener("scroll", onPageScroll);
     });
 
+    // ---- 跳转辅助 / 渲染片段 / 主渲染 ----
     const goList = () => router.push("/blog");
     const goAuthorArticles = () => {
       void router.push({ path: "/blog", query: article.value?.authorName ? { keyword: article.value.authorName } : {} });

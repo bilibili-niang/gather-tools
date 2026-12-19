@@ -28,6 +28,7 @@ export default defineComponent({
   },
   emits: ["countChange"],
   setup(props, { emit }) {
+    // ---- 登录态 / 评论列表状态 ----
     const { t } = useI18n()
     const authStore = useAuthStore();
     const isLogin = () => !!authStore.userInfo?.id;
@@ -40,6 +41,7 @@ export default defineComponent({
     const loading = ref(false);
     const inited = ref(false);
 
+    // ---- 发表框 / 回复草稿状态 ----
     const draft = ref("");
     const sending = ref(false);
     /** 回复目标（顶层 id + 展示名）；null=发顶层 */
@@ -47,6 +49,7 @@ export default defineComponent({
     const replyDraft = ref("");
     const replySending = ref(false);
 
+    // ---- 数据加载：评论分页（reset=重头加载，否则追加下一页） ----
     const load = async (reset: boolean) => {
       if (loading.value) return;
       loading.value = true;
@@ -73,6 +76,7 @@ export default defineComponent({
     };
     void load(true);
 
+    // ---- 交互：排序切换 / 登录拦截 / 发表 / 回复 / 点赞 ----
     const switchSort = (key: SortKey) => {
       if (sort.value === key) return;
       sort.value = key;
@@ -167,6 +171,7 @@ export default defineComponent({
       });
     };
 
+    // ---- 渲染辅助 / 主渲染 ----
     const fmtTime = (iso: string) => formatDate(iso, "YYYY-MM-DD HH:mm");
 
     return () => (

@@ -73,6 +73,7 @@ export default defineComponent({
     /** 当前生效的 tab key（sort 或分类），供吸顶 tab 高亮 */
     const activeTabKey = computed(() => (activeCategory.value ? `cat:${activeCategory.value}` : activeSort.value))
 
+    // ---- 数据加载：文章流分页（reset=重头加载，否则追加下一页） ----
     const loadPage = async (reset: boolean) => {
       if (loading.value) return
       loading.value = true
@@ -123,6 +124,7 @@ export default defineComponent({
       if (scrollBottom < 400) void loadPage(false)
     }
 
+    // ---- 交互：tab 切换 / 标签 / 搜索 / 打开详情 ----
     const switchTab = (key: string) => {
       if (activeTabKey.value === key && !activeTagId.value && !keywordActive.value) return
       if (key.startsWith('cat:')) {
@@ -156,6 +158,7 @@ export default defineComponent({
       router.push(`/blog/detail/${id}`)
     }
 
+    // ---- 生命周期：首屏加载 + 右侧栏辅助数据 + 滚动监听 ----
     onMounted(async () => {
       void loadPage(true)
       // 滚动监听属于列表核心交互，必须在 await 之前绑定：辅助接口失败/挂起时
@@ -168,6 +171,7 @@ export default defineComponent({
     })
     onBeforeUnmount(() => pageRef.value?.removeEventListener('scroll', onPageScroll))
 
+    // ---- 渲染辅助 / 主渲染 ----
     /** 卡片 meta 行：作者 · 时间 · 分类 · 标签 · 阅读 · 点赞 · 评论 */
     const renderMeta = (item: BlogArticleSummary) => (
       <div class="blog-card__meta">
