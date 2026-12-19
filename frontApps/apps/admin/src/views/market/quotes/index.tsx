@@ -31,6 +31,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'MarketQuotes',
   setup() {
+    // ---- 状态：方向 / 源 / 日期筛选 + 翻页复位标志 ----
     const { t } = useI18n();
     const activeKey = ref<string>(MARKET_DIRECTIONS[0].key)
     const sourceFilter = ref<string>('')
@@ -41,6 +42,7 @@ export default defineComponent({
     /** Tab/来源/日期变化后下一次请求回第一页（onInterceptRequest 消费后复位） */
     let resetPage = false
 
+    // ---- 列表：方向/源/日期闭包注入 + 列定义，dataRef 供图表与跨源对比消费 ----
     const { Table, refresh, dataRef } = useSearchTable({
       key: 'market-quotes-list',
       requestURL: '/api/market/quote/daily',
@@ -140,6 +142,7 @@ export default defineComponent({
       })
     })
 
+    // ---- 交互：方向/源/日期变化 → 复位首页并刷新 ----
     const handleTabChange = (key: string) => {
       activeKey.value = key
       sourceFilter.value = ''
@@ -160,6 +163,7 @@ export default defineComponent({
       refresh()
     }
 
+    // ---- 主渲染：方向 Tab / 筛选条 / 图表（全景池除外）/ 表格 / 跨源对比 ----
     return () => (
       <div class="ice-market-quotes">
         <Tabs v-model:activeKey={activeKey.value} onChange={handleTabChange}>

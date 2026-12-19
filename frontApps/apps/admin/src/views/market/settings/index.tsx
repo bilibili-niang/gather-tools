@@ -22,6 +22,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'MarketSettings',
   setup() {
+    // ---- 状态：订阅配置表单 / 今日 LLM 用量 / 加载与保存态 ----
     const { t } = useI18n();
     const loading = ref(false)
     const saving = ref(false)
@@ -34,6 +35,7 @@ export default defineComponent({
       directions: []
     })
 
+    // ---- 配置加载：订阅配置 + 今日 LLM 用量（两路独立） ----
     const load = async () => {
       loading.value = true
       try {
@@ -56,6 +58,7 @@ export default defineComponent({
       })
     })
 
+    // ---- 交互：默认源开关（含主源回退） / 整对象保存 ----
     const toggleSource = (key: string, on: boolean) => {
       const set = new Set(form.sources)
       if (on) set.add(key)
@@ -78,6 +81,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 主渲染：LLM 用量 / 金额与收件人 / 数据源 / 方向开关 / 保存 ----
     return () => (
       <div class="ice-market-settings">
         {llmUsage.value && (

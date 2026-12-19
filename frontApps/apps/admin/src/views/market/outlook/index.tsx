@@ -25,6 +25,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'MarketOutlook',
   setup() {
+    // ---- 状态：方向 Tab / 研判列表 / 命中统计 / 聚合桶 / 分页 / 展开集 ----
     const { t } = useI18n();
     const activeKey = ref<string>(MARKET_DIRECTIONS[0].key)
     const records = ref<MarketOutlookRow[]>([])
@@ -37,6 +38,7 @@ export default defineComponent({
     const total = ref(0)
     const expanded = ref<Set<number>>(new Set())
 
+    // ---- 数据加载：列表 + 命中统计 + 分档聚合三路并行 ----
     const load = async () => {
       loading.value = true
       try {
@@ -67,6 +69,7 @@ export default defineComponent({
     }
     onMounted(() => void load())
 
+    // ---- 交互：方向切换 / 翻页 / 理由展开 ----
     const handleTabChange = (key: string) => {
       activeKey.value = key
       current.value = 1
@@ -86,6 +89,7 @@ export default defineComponent({
       expanded.value = next
     }
 
+    // ---- 渲染辅助：实际涨跌色 / 单条研判卡片 ----
     const actualClass = (v: number | null) =>
       v === null || v === undefined || v === 0
         ? 'ice-market-outlook__actual'
@@ -142,6 +146,7 @@ export default defineComponent({
       )
     }
 
+    // ---- 主渲染：方向 Tab / 命中统计 / 命中曲线 / 分档桶 / 时间线 / 分页 ----
     return () => (
       <div class="ice-market-outlook">
         <Tabs v-model:activeKey={activeKey.value} onChange={handleTabChange}>
