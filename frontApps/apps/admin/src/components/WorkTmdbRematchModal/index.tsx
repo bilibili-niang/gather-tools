@@ -14,22 +14,26 @@
  *
  * 方案：.docs/12-07/重匹配弹窗交互重构方案.md
  */
-import { computed, defineComponent, ref, type PropType } from "vue";
-import { Button, Checkbox, Input, message, Radio, Tag } from "@pkg/ui";
+import { computed, defineComponent, nextTick, onMounted, ref, watch, type PropType } from "vue";
+import { Button, Checkbox, Input, message, Radio, Spin, Tag } from "@pkg/ui";
 import { bridgeT } from "@pkg/utils";
+import { FileTree } from "@pkg/core";
 import {
+  adminGetShareDetail,
   adminMetaRebind,
   adminTmdbSearchAll,
   adminWorkTmdbIdentify,
   type MetaSearchAllResult,
   type RebindEdgePatch,
   type SearchableMetaSource,
+  type ShareItem,
   type ShareItemCard,
   type TmdbSearchItem,
   type WorkTmdbIdentifyResult,
 } from "@/api/share";
 import { META_SOURCE_OPTIONS } from "@/constants/share";
 import { metaResultKeyOf } from "@/components/TmdbManualMatchModal/components/MetaResultList";
+import CurrentMatchPanel from "@/components/TmdbManualMatchModal/components/CurrentMatchPanel";
 import RematchResultGrid from "./components/RematchResultGrid";
 import "./index.scss";
 
@@ -145,6 +149,38 @@ export default defineComponent({
     const showCustom = ref(false);
     const showAdvanced = ref(false);
     const showEvidence = ref(false);
+
+    // ---- 当前匹配 + 文件树（对齐手动匹配弹窗）：打开拉管理端详情，边操作原地刷新 ----
+    const detail = ref<ShareItem | null>(null);
+    const detailLoading = ref(false);
+    const detailError = ref(false);
+    const loadDetail = async () => {
+      detailLoading.value = true;
+      detailError.value = false;
+      try {
+        const res = await adminGetShareDetail(props.work.shareId);
+        if (res?.isSuccess()) {
+          detail.value = res.getData();
+        } else {
+          detailError.value = true;
+        }
+      } catch {
+        detailError.value = true;
+      } finally {
+        detailLoading.value = false;
+      }
+    };
+    onMounted(() => {
+      void loadDetail();
+    });
+
+    const treeRef = ref<any>(null);
+    const treeData = computed(() => detail.value?.fileTree?.tree ?? null);
+    const treeTruncated = computed(() => detail.value?.fileTree?.truncated === true);
+    watch(treeData, async () => {
+      await nextTick();
+      treeRef.value?.collapseAll?.();
+    });
 
     // 默认搜索词用作品卡标题；AI 识别是可选辅助，不跑也能搜。
     query.value = props.work.title || "";
@@ -376,8 +412,22 @@ export default defineComponent({
         </div>
 
         <div class="work-rematch__body">
-          {/* 步骤 1：找到作品。搜索是主操作，AI 识别降级为辅助入口 */}
-          <section class="work-rematch__step">
+          <div class="work-rematch__main">
+            {/* 当前匹配：对齐手动匹配，展示资源已挂载作品边，可解除/设主/移除 */}
+            <CurrentMatchPanel
+              shareId={effectiveShareId.value}
+              detail={detail.value}
+              detailLoading={detailLoading.value}
+              detailError={detailError.value}
+              onChanged={() => {
+                void loadDetail();
+                props.onSuccess?.();
+              }}
+              onReload={() => void loadDetail()}
+            />
+
+            {/* 步骤 1：找到作品。搜索是主操作，AI 识别降级为辅助入口 */}
+            <section class="work-rematch__step">
             <div class="work-rematch__step-head">
               <span class="work-rematch__step-index">1</span>
               <span>{bridgeT("shareAdmin.rematch.stepFind", "找到作品")}</span>
@@ -599,6 +649,44 @@ export default defineComponent({
               </div>
             )}
           </section>
+          </div>
+
+          {/* 左栏：资源文件树（匹配依据；与手动匹配弹窗同布局） */}
+          <aside class="work-rematch__tree">
+            <div class="work-rematch__tree-head">
+              <span class="work-rematch__tree-title">
+                {bridgeT("shareAdmin.matchModal.fileTree", "资源文件树")}
+              </span>
+              {treeData.value && (
+                <div class="work-rematch__tree-actions">
+                  <Button size="small" type="text" onClick={() => treeRef.value?.expandAll?.()}>
+                    {bridgeT("shareAdmin.matchModal.expand", "展开")}
+                  </Button>
+                  <Button size="small" type="text" onClick={() => treeRef.value?.collapseAll?.()}>
+                    {bridgeT("shareAdmin.matchModal.collapse", "收起")}
+                  </Button>
+                </div>
+              )}
+            </div>
+            {detailLoading.value ? (
+              <div class="work-rematch__tree-empty">
+                <Spin />
+              </div>
+            ) : treeData.value ? (
+              <div class="work-rematch__tree-scroll">
+                <FileTree ref={treeRef} node={treeData.value} />
+              </div>
+            ) : (
+              <div class="work-rematch__tree-empty">
+                {bridgeT("shareAdmin.matchModal.treeEmpty", "暂无文件树")}
+              </div>
+            )}
+            {treeTruncated.value && (
+              <div class="work-rematch__tree-truncated">
+                {bridgeT("shareAdmin.matchModal.treeTruncated", "文件树已截断")}
+              </div>
+            )}
+          </aside>
         </div>
 
         <div class="work-rematch__footer">

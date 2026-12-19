@@ -66,6 +66,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'AdminShareItems',
   setup() {
+    // ---- 组合式 API / 窄屏适配（列显示与弹窗宽度按视口收敛）----
     const { t } = useI18n()
     const modalHost = useModalHost();
     // 移动端视口（标题列固定左侧 + 收窄用；matchMedia 监听横竖屏/拉窗切换）
@@ -77,6 +78,7 @@ export default defineComponent({
     onBeforeUnmount(() => mobileMq.removeEventListener('change', handleMobileMqChange))
 
     // ========== 显示/隐藏切换（调 status 接口后刷新；非破坏性操作无需二次确认） ==========
+    // ---- 行操作：启停 / 删除 / 合并 / 编辑 / 查看关联边 ----
     const handleToggleStatus = async (record: ShareItemAdminRow) => {
       const next = record.status === ITEM_STATUS.SHOW ? ITEM_STATUS.HIDDEN : ITEM_STATUS.SHOW
       // 成功/失败提示由 api 层 reqToast 统一处理（已显示/已隐藏）；失败返回 null，跳过刷新
@@ -208,6 +210,7 @@ export default defineComponent({
     // ========== 多选批量 TMDB 刮削（.docs/09-29/条目批量TMDB刮削需求.md） ==========
     // selectedRowKeys 引用外部 ref；rowSelection 在函数式 table() 内每次渲染调用
     // makeRowSelection() 取最新值（§17.3，与 list 页同源）
+    // ---- 批量作业：选中行 + 信息补全 / LLM 匹配两条异步任务（useShareAsyncJob）----
     const { selectedRowKeys, makeRowSelection, clearSelection } = useRowSelection()
 
     const itemEnrichJob = useShareAsyncJob<ItemEnrichProgress, ItemEnrichFinished>({
@@ -285,6 +288,7 @@ export default defineComponent({
     }
 
     // toolbar 渲染函数插槽（选中计数/按钮禁用态随 ref 响应更新）
+    // ---- 工具栏渲染 / 表格装配（useSearchTable 列定义 + 批量操作列）----
     const renderToolbar = () => (
       <div class="admin-share-items-batch-bar">
         {selectedRowKeys.value.length > 0 && (

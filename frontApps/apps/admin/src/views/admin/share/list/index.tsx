@@ -52,6 +52,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "AdminShareList",
   setup() {
+    // ---- 组合式 API / 资源标签选项（供表格列筛选下拉）----
     const { t } = useI18n();
     const store = useShareStore();
 
@@ -74,6 +75,7 @@ export default defineComponent({
     };
     onMounted(loadResourceTags);
 
+    // ---- 行操作：恢复 / 彻底删除 ----
     const handleRestore = async (record: any) => {
       await adminRestoreShare(record.id);
       refresh();
@@ -110,6 +112,7 @@ export default defineComponent({
     // 资源详情弹窗（2026-11-24 抽 composables/useShareDetail，条目成员资源弹窗同源复用）；
     // 「检测此链接」仍走本页 useShareJobs 异步任务（WS 进度）；onLinkCheck 闭包引用
     // 后文声明的 jobs，与原 handleViewDetail 同模式（调用时才求值，晚绑定）
+    // ---- 共享编排：详情弹窗 / 表格刷新 / 异步作业 / 批量操作 / 窄屏适配 ----
     const { openShareDetail } = useShareDetail({
       onLinkCheck: (shareId) => jobs.handleLinkCheck({ id: shareId }),
     });
@@ -140,6 +143,7 @@ export default defineComponent({
     });
 
     // 批量入口（工具条按钮；原内联于 setup，现消费 jobs 的 start 包装）
+    // ---- 批量入口：树操作 / 查重 / 补全 / 重匹配（选中行驱动）----
     const handleTreeSelected = () => {
       const ids = selectedRowKeys.value;
       if (!ids.length || !assertBatchLimit(ids, 500, t("shareAdmin.verb.refresh"))) return;
@@ -198,6 +202,7 @@ export default defineComponent({
 
     // toolbar 用函数式插槽（渲染时才求值，选中计数随 ref 响应更新）；
     // rowSelection 传普通对象，selectedRowKeys 引用外部 ref（antd-vue 内部兼容 Ref 读取）
+    // ---- 工具栏渲染 / 表格装配（列筛选选项 + useSearchTable）----
     const renderToolbar = () => (
       <div class="admin-share-batch-bar">
         <Button onClick={jobs.handleExcelImport}>{t('shareAdmin.toolbar.excelImport')}</Button>

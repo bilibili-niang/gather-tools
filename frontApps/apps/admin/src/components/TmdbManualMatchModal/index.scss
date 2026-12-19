@@ -8,11 +8,25 @@
  *   模块级 JS 直注迁回本文件（2026-10-13 曾为对抗 HMR 半更新直注，已按样式规范收敛）
  */
 
-/* 弹窗高度/滚动骨架完全交给基础层（packages/ui modal）：
-   `.ice-modal-content` 取视口高度预算，`.ice-modal-body` 是唯一滚动区；
-   本组件只做自然流排版，不再叠加组件层定高 / 内滚，避免嵌套 flex 把内容
-   顶出弹窗、把底部操作条挤到可视区之外。底部操作条 sticky 粘底常驻。 */
+/* 弹窗定高骨架（2026-12-19）：wrapper 把 content/body 锁到 92vh，
+   body 不再承担整长滚动——双栏各自内滚，底部操作条固定退出滚动区。
+   根节点吃满 body 剩余高度，内部用 flex 把结果列表 / 树栏压成独立滚动容器。 */
+.tmdb-manual-match-modal-wrapper {
+  .ice-modal-content {
+    height: 92vh;
+    max-height: 92vh;
+  }
+
+  .ice-modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 .tmdb-manual-match-modal {
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ice-spacing-lg);
@@ -21,8 +35,10 @@
 
 /* 两栏主体：左=资源文件树（匹配依据），右=当前匹配+搜索操作区。
    视觉左右用 row-reverse 翻转，DOM 保持操作区在前——窄视口堆叠时操作区仍居首。
-   两栏按内容自然高度并排，整栏随 .ice-modal-body 统一滚动。 */
+   两栏 flex 吃满剩余高度，内部各自独立内滚，整栏不再随内容撑高。 */
 .tmdb-manual-match-modal__body {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: row-reverse;
   align-items: stretch;
@@ -32,6 +48,7 @@
 .tmdb-manual-match-modal__main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ice-spacing-lg);
@@ -39,8 +56,9 @@
 
 /* 右栏：资源文件树 */
 .tmdb-manual-match-modal__tree {
-  width: 28vw;
+  width: 300px;
   flex-shrink: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ice-spacing-sm);
@@ -68,9 +86,13 @@
   gap: 2px;
 }
 
-/* 树按内容自然高度展开，不做独立内滚——整栏随 .ice-modal-body 统一滚动；
-   侧栏窄容器内压缩树的行内边距，避免深层级横向溢出 */
+/* 树独立内滚：吃满树栏剩余高度，深层级横向不溢出（行内边距在侧栏窄容器压缩） */
 .tmdb-manual-match-modal__tree-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
   .file-tree__row {
     gap: var(--ice-spacing-xs);
     padding: 2px 4px;
@@ -108,8 +130,17 @@
   white-space: nowrap;
 }
 
-/* 窄视口（弹窗宽度吃紧时）上下堆叠：高度交还内容流，恢复固定滚动上限 */
+/* 窄视口（弹窗宽度吃紧时）上下堆叠：高度交还内容流，body 恢复统一滚动；
+   树栏 / 结果列表压到 300px 内滚，避免整屏被单个长列表顶穿 */
 @media (max-width: 1200px) {
+  .tmdb-manual-match-modal-wrapper .ice-modal-body {
+    overflow-y: auto;
+  }
+
+  .tmdb-manual-match-modal {
+    height: auto;
+  }
+
   .tmdb-manual-match-modal__body {
     flex-direction: column;
     flex: none;
@@ -127,6 +158,7 @@
   .tmdb-manual-match-modal__main > .meta-result-list {
     max-height: 300px;
     flex: none;
+    overflow-y: auto;
   }
 }
 
@@ -327,6 +359,15 @@
   justify-content: flex-start;
 }
 
+/* 搜索结果列表：占据主区剩余高度，独立内滚；固定块（当前匹配/模式/搜索/Tag）不参与滚动 */
+.tmdb-manual-match-modal__main > .meta-result-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline-end: 2px;
+}
+
 .tmdb-manual-match-modal__search {
   display: flex;
   gap: var(--ice-spacing-sm);
@@ -350,6 +391,11 @@
 }
 
 .tmdb-manual-match-modal__custom-form {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline-end: 2px;
   display: flex;
   flex-direction: column;
   gap: var(--ice-spacing-md);
@@ -378,12 +424,10 @@
   }
 }
 
-/* 底部操作区整体粘在弹窗唯一滚动区（.ice-modal-body）底部：
-   树/匹配列表再多，开关条与确认按钮也常驻可见 */
+/* 底部操作区固定在弹窗 content 底部：定高骨架下退出滚动区，不参与双栏滚动；
+   开关条与确认按钮常驻可见，无需 sticky 定位 */
 .tmdb-manual-match-modal__action-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ice-spacing-md);

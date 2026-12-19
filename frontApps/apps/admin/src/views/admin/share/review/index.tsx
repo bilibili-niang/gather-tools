@@ -66,6 +66,7 @@ const DIMENSIONS: DimensionConfig[] = [
 export default defineComponent({
   name: 'AdminShareReview',
   setup() {
+    // ---- 组合式 API / 审核维度与汇总统计 ----
     const { t } = useI18n()
     const dimension = ref<ShareReviewDimension>('invalid')
     const summary = ref<ShareReviewSummary | null>(null)
@@ -79,6 +80,7 @@ export default defineComponent({
     onMounted(refreshSummary)
 
     // ========== 多选（§17.3：table 函数式，rowSelection 经 makeRowSelection 引用外部 ref） ==========
+    // ---- 表格装配（useSearchTable：按维度查列表）+ 选中行 ----
     const { selectedRowKeys, makeRowSelection, clearSelection } = useRowSelection()
 
     const { Table, refresh } = useSearchTable({
@@ -175,6 +177,7 @@ export default defineComponent({
     })
 
     // ========== 复检（useShareAsyncJob：link-check 精确 ids + WS 进度 + 安全超时） ==========
+    // ---- 批量作业：复核链接 / 彻底删除 + 维度切换 ----
     const recheckJob = useShareAsyncJob<LinkCheckProgress['summary'], LinkCheckSummary>({
       msgKey: 'admin-share-review-recheck',
       emptyMessage: t('shareAdmin.review.recheckEmpty'),
@@ -267,6 +270,7 @@ export default defineComponent({
       clearSelection()
     }
 
+    // ---- 渲染辅助：汇总卡片 / 主渲染 ----
     const renderSummaryCards = () => (
       <div class="admin-share-review-cards">
         {DIMENSIONS.map(d => (

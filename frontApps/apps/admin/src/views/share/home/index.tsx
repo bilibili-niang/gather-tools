@@ -714,6 +714,7 @@ export default defineComponent({
       modal = useModal({
         title: t("shareAdmin.actions.rematchTmdb"),
         width: SHARE_MODAL_WIDTH.WORK_REMATCH,
+        rootClassName: "work-rematch-modal-wrapper",
         centered: true,
         content: () => (
           <WorkTmdbRematchModal

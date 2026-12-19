@@ -1,8 +1,23 @@
-// 作品卡右键「重新匹配 TMDB」弹窗（2026-07 交互重构；2026-12-09 布局改版）
+// 作品卡右键「重新匹配 TMDB」弹窗（2026-07 交互重构；2026-12-09 布局改版；2026-12-19 定高双栏对齐手动匹配）
 // 所有颜色/间距/圆角/字号走主题变量，禁止硬编码；类名写全，禁 &__ 缩写。
-// 2026-12-09：去组件层高度限制与内滚——滚动只发生在 .ice-modal-body（弹窗唯一滚动区），
-// footer 用 sticky 粘底常驻；结果区内滚由 RematchResultGrid 网格 + 渐进披露替代。
+// 定高骨架：wrapper 把 content/body 锁到 92vh；主体双栏各自内滚，
+// 底部操作条固定退出滚动区，footer 不再依赖 sticky。
+.work-rematch-modal-wrapper {
+  .ice-modal-content {
+    height: 92vh;
+    max-height: 92vh;
+  }
+
+  .ice-modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 .work-rematch {
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing) * 3);
@@ -28,9 +43,84 @@
 }
 
 .work-rematch__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: calc(var(--spacing) * 3);
+}
+
+.work-rematch__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing) * 4);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline-end: 2px;
+}
+
+/* 左栏：资源文件树（与手动匹配弹窗同视觉） */
+.work-rematch__tree {
+  width: 300px;
+  flex-shrink: 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 1.5);
+  background: var(--ice-color-bg-200);
+  border-radius: var(--radius-md);
+}
+
+.work-rematch__tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.work-rematch__tree-title {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.work-rematch__tree-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.work-rematch__tree-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  .file-tree__row {
+    gap: var(--ice-spacing-xs);
+    padding: 2px 4px;
+  }
+}
+
+.work-rematch__tree-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 0 calc(var(--spacing) * 3);
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+.work-rematch__tree-truncated {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
 }
 
 .work-rematch__step {
@@ -268,10 +358,8 @@
 }
 
 .work-rematch__footer {
-  // 粘在弹窗唯一滚动区（.ice-modal-body）底部：结果再多，操作按钮也常驻可见
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
+  // 固定在弹窗 content 底部：定高骨架下退出滚动区，操作按钮常驻可见
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -291,6 +379,35 @@
   display: flex;
   gap: calc(var(--spacing) * 2);
   margin-inline-start: auto;
+}
+
+/* 窄视口上下堆叠：高度交还内容流，body 恢复统一滚动，树栏压到 300px 内滚 */
+@media (max-width: 1200px) {
+  .work-rematch-modal-wrapper .ice-modal-body {
+    overflow-y: auto;
+  }
+
+  .work-rematch {
+    height: auto;
+  }
+
+  .work-rematch__body {
+    flex-direction: column;
+    flex: none;
+  }
+
+  .work-rematch__main {
+    overflow-y: visible;
+  }
+
+  .work-rematch__tree {
+    width: auto;
+  }
+
+  .work-rematch__tree-scroll {
+    max-height: 300px;
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 540px) {
