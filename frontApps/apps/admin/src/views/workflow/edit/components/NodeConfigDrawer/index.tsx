@@ -22,6 +22,7 @@ export default defineComponent({
   emits: ["close", "save"],
   setup(props, { emit }) {
     const { t } = useI18n();
+    // ---- 节点配置草稿：随选中节点 watch 回填，按字段描述器渲染表单 ----
     const draft = ref<Record<string, any>>({});
     const nodeName = ref("");
 
@@ -35,6 +36,7 @@ export default defineComponent({
       { immediate: true }
     );
 
+    // ---- 派生：字段描述器 / 可见字段 / 表单赋值 ----
     const descriptor = computed(() => props.descriptors.find(d => d.type === props.node?.type) || null);
 
     /** showIf 过滤：条件字段显隐 */
@@ -49,6 +51,7 @@ export default defineComponent({
       draft.value[key] = value;
     };
 
+    // ---- 保存：回写草稿字段并通知父组件 ----
     const save = () => {
       if (!props.node) return;
       for (const field of visibleFields.value) {

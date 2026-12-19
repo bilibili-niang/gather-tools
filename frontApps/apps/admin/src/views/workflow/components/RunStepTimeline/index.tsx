@@ -43,6 +43,7 @@ export default defineComponent({
     archived: { type: Boolean, default: false }
   },
   setup(props) {
+    // ---- 展开态 / 步骤派生（展开行显示输入输出详情）----
     const { t } = useI18n();
     const expandedKey = ref<string | null>(null);
     const toggle = (key: string) => {

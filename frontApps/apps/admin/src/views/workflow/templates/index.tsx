@@ -68,6 +68,7 @@ const toFormValue = (row: EmailTemplateRow): EmailTemplateFormValue => ({
 export default defineComponent({
   name: "WorkflowTemplates",
   setup() {
+    // ---- CRUD 编排：新建/编辑表单弹窗 + 列表刷新句柄（useCrud）----
     let tableRefresh: (() => void) | null = null;
 
     // useCrud 必须先于 useSearchTable 声明（toolbar / 操作列闭包引用 onCreate / onUpdate）
@@ -136,6 +137,7 @@ export default defineComponent({
       onUpdateSuccess: () => refresh()
     });
 
+    // ---- 行操作：删除 / 邮件 HTML 预览弹窗 ----
     const handleDelete = (row: EmailTemplateRow) => {
       // commonDelete：确认 + 提示 + 刷新统一（原 res?.success 在 ResponseChain 上恒 undefined，
       // 成功提示与刷新从未生效，一并修复）
@@ -171,6 +173,7 @@ export default defineComponent({
       });
     };
 
+    // ---- 表格装配 / 主渲染 ----
     const { Table, refresh } = useSearchTable({
       key: "workflow-email-template-list",
       className: "workflow-templates",

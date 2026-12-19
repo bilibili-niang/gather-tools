@@ -17,6 +17,7 @@ export default defineComponent({
   },
   emits: ["close", "openRun"],
   setup(props, { emit }) {
+    // ---- 运行历史状态：列表 / 加载态 / 当前展开的运行 id ----
     const { t } = useI18n();
     const rows = ref<WorkflowRunRow[]>([]);
     const loading = ref(false);
@@ -25,6 +26,7 @@ export default defineComponent({
     // 内嵌 WorkflowRunModal 后创建会取到更大值，父子叠层天然正确
     const maskZIndex = useAppStore().getGlobalModalZIndex();
 
+    // ---- 数据加载：按 definitionId 拉运行历史（definitionId 变化即重载）----
     const load = async () => {
       if (!props.definitionId) return;
       loading.value = true;
