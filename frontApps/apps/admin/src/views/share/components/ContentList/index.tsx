@@ -360,11 +360,13 @@ export default defineComponent({
     highlightFid: { type: String as PropType<string | null>, default: null },
   },
   setup(props) {
+    // ---- 清单派生：文件树 → 清单项 / 全量统计 ----
     const showRawTree = ref(false);
 
     const items = computed(() => (props.tree ? buildItems(props.tree, props.works ?? []) : []));
     const stats = computed(() => countAll(items.value));
 
+    // ---- 折叠态：移动端首次进入默认折叠深层目录（桌面全展开，用户手动状态保持）----
     // 移动端首屏默认折叠根层以下目录：大剧集树全展开动辄数千 px（实测 95 项 6137px），
     // 手机上无论小窗内滚还是拉长页都难浏览；折叠后按季下钻两击到达。桌面宽屏保持全展开。
     // 仅初始化判定一次，不做断点监听——用户手动展开的状态在切换选中资源后保持
@@ -381,6 +383,7 @@ export default defineComponent({
     }
     const collapsed = ref<Set<string>>(initialCollapsed);
 
+    // ---- 播放历史高亮：按 fid 展开祖先目录并滚动定位（watch items/fid）----
     // 播放历史高亮（2026-10-19）：按 fid 找到当前集行，展开其全部祖先目录并滚动到可见。
     // items 异步构建完成后再执行一次即可（fid 变化仅来自重新进入页面）
     const locateHighlight = (list: ContentItem[], fid: string): ContentItem[] | null => {

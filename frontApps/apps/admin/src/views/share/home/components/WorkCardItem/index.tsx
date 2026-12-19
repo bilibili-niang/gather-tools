@@ -23,11 +23,13 @@ export default defineComponent({
     const { t } = useI18n();
     const router = useRouter();
 
+    // ---- 派生：TMDB 海报 URL ----
     const posterUrl = computed(() =>
       // tmdbImageUrl 标注返回 string | null，入参非空时恒返回串；?? "" 收窄为 PosterCard image 的 string 形
       (props.work.posterPath ? tmdbImageUrl(props.work.posterPath) : "") ?? "",
     );
 
+    // ---- 交互：进入影片详情（workId 优先，历史卡兜底资源详情）----
     const open = () => {
       // 作品身份 workId（share_work.id，不可变）为详情页唯一标识（2026-12-10），
       // 不再用派生的 groupKey（重匹配 t:→e: 会漂移）。缺 workId 的历史卡兜底资源详情。
@@ -35,6 +37,7 @@ export default defineComponent({
       else void router.push(`/share/detail/${props.work.id}`);
     };
 
+    // ---- 交互：重匹配右键菜单（桌面右键 / 触屏长按 / 键盘 Shift+F10 共用入口）----
     // 重匹配菜单：桌面右键 / 触屏长按（浏览器映射为 contextmenu）/ 键盘 Shift+F10 三条路径共用。
     // 菜单是唯一入口——不再在 hover 层塞重复按钮；权限在入口守卫，无权限时连 preventDefault 都不做，
     // 保留浏览器原生菜单。useContextMenu 内部按 pageX/pageY 定位，键盘路径用卡片下沿坐标。

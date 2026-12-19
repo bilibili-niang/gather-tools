@@ -18,6 +18,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 表单状态 / 长度校验（说明 10~500 字，联系方式 ≤100）----
     const form = reactive({ reason: "", contact: "" });
     const submitting = ref(false);
     const submitted = ref(false);
@@ -34,6 +35,7 @@ export default defineComponent({
         !submitting.value,
     );
 
+    // ---- 提交：构造侵权投诉请求（失败 toast 由 api 层统一，表单留存可重试）----
     const submit = async () => {
       if (!canSubmit.value || submitting.value) return;
       submitting.value = true;
@@ -52,6 +54,7 @@ export default defineComponent({
       }
     };
 
+    // ---- 渲染辅助：确认态 / 投诉表单两分支 ----
     const close = () => props.onClose?.();
 
     return () => (

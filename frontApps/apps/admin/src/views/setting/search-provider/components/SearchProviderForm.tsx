@@ -1,3 +1,8 @@
+/**
+ * 搜索接口表单（新增/编辑共用，弹窗内容层）
+ * 四类 provider（SerpAPI / 博查 / DuckDuckGo / TG 频道）按 type 切换配置区；
+ * 编辑态回填 provider.config 并锁定 type 下拉（内置类型只读）。容器/遮罩由 Manager 的 useModal 提供。
+ */
 import { defineComponent, ref, watch, computed } from 'vue'
 import { useI18n } from "vue-i18n";
 import { Button, Input, Select, Switch, message } from '@pkg/ui'
@@ -34,6 +39,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 基础字段状态：名称 / 类型 / 开关 / 默认 / 优先级 / 加载态 ----
     const name = ref('')
     // 编辑模式 watch 会回填 provider.type（SearchProviderType 全量 7 值，含 bing/uapi 等非本表单可选类型），ref 放宽到全量联合
     const type = ref<SearchProviderType>('serpapi')
@@ -43,6 +49,7 @@ export default defineComponent({
     const loading = ref(false)
     const isBuiltIn = computed(() => !!props.provider?.isBuiltIn)
 
+    // ---- 四类 provider 配置草稿（按 type 只提交对应一组）----
     // SerpAPI 配置
     const serpApiKey = ref('')
     const serpEndpoint = ref('https://serpapi.com/search.json')
@@ -106,7 +113,7 @@ export default defineComponent({
       { label: 'TG 网盘频道搜索（内置）', value: 'tgChannel', disabled: true }
     ]
 
-    // 初始化表单数据
+    // ---- 编辑回填：watch provider 按 type 恢复各配置草稿（immediate 首跑）----
     watch(() => props.provider, (provider) => {
       if (provider) {
         name.value = provider.name
@@ -140,6 +147,7 @@ export default defineComponent({
       }
     }, { immediate: true })
 
+    // ---- 提交：按 type 校验并组装 config，回调父组件（内置 type 由 Manager 去掉）----
     const handleSubmit = async () => {
       if (!name.value.trim()) {
         message.warning('请输入名称')
@@ -208,6 +216,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 主渲染：通用字段 + 按 type 切换的配置区 + 底部操作 ----
     return () => (
       // 弹窗容器（遮罩/标题/关闭）由 Manager 的 useModal 提供，本组件只渲染表单内容层
       <div class="search-provider-modal-form">

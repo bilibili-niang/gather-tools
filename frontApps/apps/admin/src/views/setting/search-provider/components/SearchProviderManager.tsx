@@ -1,3 +1,7 @@
+/**
+ * 搜索接口管理面板（pan-crawl 设置页）
+ * 列表 + 启用/默认/测试/编辑/删除操作；新增/编辑统一走 useModal 命令式弹窗承载 SearchProviderForm。
+ */
 import { defineComponent, ref, onMounted } from 'vue'
 import { useI18n } from "vue-i18n";
 import { Button, message, Switch, Tag, Tooltip } from '@pkg/ui'
@@ -22,6 +26,7 @@ export default defineComponent({
   name: 'SearchProviderManager',
   setup() {
     const { t } = useI18n();
+    // ---- 面板状态：列表 / 加载态 / 正在测试的接口 id ----
     const store = usePanCrawlStore()
     const providers = ref<SearchProviderConfig[]>([])
     const loading = ref(false)
@@ -59,6 +64,7 @@ export default defineComponent({
       await fetchProviders()
     }
 
+    // ---- 行操作：启用切换 / 连通性测试（测试态由 testingId 驱动按钮 loading）----
     const handleToggle = async (id: string, isEnabled: boolean) => {
       await toggleSearchProvider(id, isEnabled)
       await fetchProviders()
@@ -82,6 +88,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 表单提交：新增 / 编辑（内置 provider 去 type 后更新）----
     const submitForm = async (data: AddSearchProviderParams, editing: SearchProviderConfig | null) => {
       if (editing) {
         // 内置 provider 不允许改 type，但后端已校验，这里再过滤一次
@@ -96,6 +103,7 @@ export default defineComponent({
       await fetchProviders()
     }
 
+    // ---- 弹窗：useModal 承载 SearchProviderForm（提交成功后关闭并刷新列表）----
     // 表单弹窗统一走 useModal 命令式体系（ESC/遮罩关闭/焦点管理由 Modal 提供，§17.10）
     const openFormModal = (provider: SearchProviderConfig | null) => {
       let modal: { close?: () => void } | null = null

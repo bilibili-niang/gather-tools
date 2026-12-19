@@ -35,6 +35,7 @@ const takeFreshPrefetch = (key: string): Promise<any> | null => {
  * 登录用户附带播放记录：打开前查上次进度（seek 恢复），播放中心跳上报（B 站式继续观看）。
  */
 export function useQuarkPlay() {
+  // ---- 当前播放弹窗句柄（命令式弹窗，内容在关闭时销毁播放器）----
   let playModal: { close?: () => void } | null = null;
 
   /** hover/pointerdown 预取：提前发起 play-url 请求（同键 TTL 内幂等复用） */
@@ -50,6 +51,7 @@ export function useQuarkPlay() {
     return promise;
   };
 
+  // ---- 预取 → 播放：hover 预取地址复用，登录用户并行查上次进度，命令式弹窗承载播放器 ----
   const openPlayModal = async (
     shareId: string,
     item: { fid: string | null; name: string },

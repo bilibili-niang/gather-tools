@@ -40,6 +40,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 播放器状态 / 容器引用 / 编码格式提示 ----
     const containerRef = ref<HTMLDivElement | null>(null);
     const error = ref("");
     const formatHint = detectUnsupportedFormat(props.name);
@@ -47,6 +48,7 @@ export default defineComponent({
     let usingProxy = false;
     let seekRestored = false;
 
+    // ---- 复制外部播放链接：无法解码的封装给外部播放器用 ----
     const copyExternalUrl = async () => {
       try {
         await navigator.clipboard.writeText(props.proxyUrl);
@@ -80,6 +82,7 @@ export default defineComponent({
       reportNow(video);
     };
 
+    // ---- 初始化播放器：Artplayer 配置 + loadeddata 进度恢复 + error 直连降级代理 ----
     onMounted(() => {
       if (!containerRef.value) return;
       art = new Artplayer({

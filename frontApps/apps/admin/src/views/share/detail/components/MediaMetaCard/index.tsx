@@ -18,6 +18,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 派生展示文案：年份 / 影视类型 / 数据来源 ----
     const releaseLabel = computed(() => {
       if (props.tmdbMeta?.year) return String(props.tmdbMeta.year);
       if (props.tmdbMeta?.releaseDate) return props.tmdbMeta.releaseDate;

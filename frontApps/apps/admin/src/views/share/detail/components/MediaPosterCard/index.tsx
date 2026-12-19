@@ -19,6 +19,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 海报地址与空态派生：加载失败 / 未匹配 / 无海报三态 ----
     const posterLoadFailed = ref(false);
 
     watch(

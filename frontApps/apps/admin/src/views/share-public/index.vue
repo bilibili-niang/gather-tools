@@ -71,6 +71,7 @@ import { useSeoMeta } from '@/composables/useSeoMeta'
 import { useLocale } from '@/composables/useLocale'
 import { withLocalePrefix } from '@/locales/localeUrl'
 
+// ---- 数据类型 / 链接状态文案映射 ----
 interface SharePublicData {
   id: string
   title: string
@@ -109,11 +110,13 @@ useSeoMeta(() => ({
   type: 'website',
   siteName: t('seo.siteName')
 }))
+// ---- 页面状态：数据 / 平台名 / 加载与错误态 ----
 const data = ref<SharePublicData>({} as SharePublicData)
 const platformLabel = computed(() => PLATFORM_LABELS[data.value?.platform] || data.value?.platform || '')
 const loading = ref(true)
 const errorMsg = ref('')
 
+// ---- 数据加载：hash 格式校验 → 拉取公开分享（错误分态展示）----
 async function load() {
   const urlHash = String(route.params.urlHash || '')
   if (!/^[a-f0-9]{64}$/.test(urlHash)) {
@@ -137,6 +140,7 @@ async function load() {
   }
 }
 
+// ---- 辅助：时间格式化（北京时间）/ 带反馈复制 / 返回首页 ----
 function formatTime(t: string): string {
   // 统一走 @pkg/core formatDate：北京时间输出（原 toLocaleString 为浏览器时区 + 斜杠格式）
   return formatDate(t) || t

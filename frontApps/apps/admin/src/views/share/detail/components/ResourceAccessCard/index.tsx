@@ -20,11 +20,13 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    // ---- 复制反馈态：链接/提取码复制后 1.6s 内显示「已复制」 ----
     const copiedField = ref<"link" | "code" | null>(null);
     let resetTimer: number | undefined;
 
     onBeforeUnmount(() => window.clearTimeout(resetTimer));
 
+    // ---- 复制处理：调用父组件复制回调成功后短暂点亮对应字段 ----
     const copy = async (value: string, field: "link" | "code") => {
       const ok = await props.onCopy(value);
       if (!ok) return;
