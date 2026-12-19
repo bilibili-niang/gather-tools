@@ -24,10 +24,12 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsBaseConverter',
   setup() {
+    // ---- 状态：输入值 / 源与目标进制 ----
     const { t } = useI18n()
     const input = ref('255')
     const fromRadix = ref(10)
     const toRadix = ref(16)
+    // ---- 派生：进制选项 / 校验 / 各进制结果 / 目标值 ----
     const radixOptions = computed(() =>
       Array.from({ length: 35 }, (_, i) => ({
         label: t('tools.ui.baseRadixOption', { radix: i + 2 }),

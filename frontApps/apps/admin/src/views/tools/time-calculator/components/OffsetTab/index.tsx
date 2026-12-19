@@ -31,6 +31,7 @@ const isOffsetUnit = (v: unknown): v is OffsetUnit =>
 export default defineComponent({
   name: 'ToolsOffsetTab',
   setup() {
+    // ---- 状态：基准时间 / 加减方向 / 单位 / 数值（初值来自 URL query） ----
     const { t } = useI18n()
     const route = useRoute()
     const router = useRouter()
@@ -60,6 +61,7 @@ export default defineComponent({
         .catch(() => {})
     })
 
+    // ---- 派生：单位选项 / 偏移结果 / 结果文本 ----
     const base = computed(() => dayjs(baseStr.value))
     const inputValid = computed(() => base.value.isValid())
     const result = computed(() =>

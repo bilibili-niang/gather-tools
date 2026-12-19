@@ -33,6 +33,7 @@ const COMMON_CURRENCIES = [
 export default defineComponent({
   name: 'ToolsCurrencyConverter',
   setup() {
+    // ---- 状态：金额 / 源与目标币种 / 汇率 / 加载与错误态 ----
     const { t, locale } = useI18n()
     const amount = ref(100)
     const from = ref('CNY')
@@ -41,6 +42,7 @@ export default defineComponent({
     const loading = ref(false)
     const error = ref('')
 
+    // ---- 汇率拉取（本地兜底 + 在线 API） ----
     const fetchRates = async () => {
       loading.value = true
       error.value = ''
@@ -58,6 +60,7 @@ export default defineComponent({
 
     onMounted(fetchRates)
 
+    // ---- 派生：汇率 / 换算结果 ----
     const rate = computed(() => {
       if (!payload.value) return null
       if (to.value === payload.value.base) return 1

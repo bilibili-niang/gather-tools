@@ -41,11 +41,13 @@ const SEPARATOR_OPTIONS = [
 export default defineComponent({
   name: 'ToolsListConverter',
   setup() {
+    // ---- 状态：原始列表 / 转换选项 ----
     const { t } = useI18n()
     const input = ref('banana\napple\n cherry\napple\n')
     const options = ref<ListTransformOptions>({ ...DEFAULT_LIST_OPTIONS })
     const withLabels = (opts: Array<{ key: string; value: string }>) => opts.map((o) => ({ label: t(o.key), value: o.value }))
 
+    // ---- 派生：按选项转换后的输出 ----
     const output = computed(() => {
       if (!input.value.trim()) return ''
       return transformList(input.value, options.value)

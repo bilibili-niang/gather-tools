@@ -27,12 +27,14 @@ interface LoadedFile {
 export default defineComponent({
   name: 'ToolsBase64FileConverter',
   setup() {
+    // ---- 状态：已加载文件 / 解码输入 / 解码结果 / 错误态 ----
     const { t } = useI18n()
     const loaded = ref<LoadedFile | null>(null)
     const error = ref('')
     const decodeInput = ref('')
     const decodedInfo = ref<{ name: string; url: string } | null>(null)
 
+    // ---- 交互：选文件 / 构建 DataURL / 尝试解码 ----
     const handleFile = (event: Event) => {
       const input = event.target as HTMLInputElement
       const file = input.files?.[0]

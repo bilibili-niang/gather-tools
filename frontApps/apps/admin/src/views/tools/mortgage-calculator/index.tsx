@@ -22,6 +22,7 @@ const money = (v: number): string =>
 export default defineComponent({
   name: 'ToolsMortgageCalculator',
   setup() {
+    // ---- 状态：还款方式 / 商贷与公积金金额 / 年限 / 利率 ----
     const { t } = useI18n()
     const mode = ref<RepaymentMode>('equal-payment')
     const commercialAmount = ref(100)
@@ -31,6 +32,7 @@ export default defineComponent({
     const commercialRate = ref<number>(LATEST_LPR.commercial)
     const fundRate = ref<number>(LATEST_LPR.fundFirst)
 
+    // ---- 派生：还款汇总 + 逐月明细 ----
     const summary = computed(() => {
       if (commercialAmount.value + fundAmount.value <= 0) return null
       if (years.value <= 0) return null

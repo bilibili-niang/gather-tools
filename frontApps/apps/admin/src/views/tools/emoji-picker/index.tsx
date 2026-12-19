@@ -20,11 +20,13 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsEmojiPicker',
   setup() {
+    // ---- 状态：搜索词 / 当前分组 / 选中项 ----
     const { t } = useI18n()
     const query = ref('')
     const activeGroup = ref('')
     const selected = ref<EmojiEntry | null>(null)
 
+    // ---- 派生：分组 / 过滤结果 / 码点详情 ----
     const groups = computed(() => [
       { key: '', label: '' },
       ...EMOJI_GROUPS.map((g) => ({ key: g.group, label: t(g.group) }))

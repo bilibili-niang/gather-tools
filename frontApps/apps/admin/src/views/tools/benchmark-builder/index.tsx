@@ -36,12 +36,14 @@ const toSample = (g: EditableGroup): BenchSample => ({
 export default defineComponent({
   name: 'ToolsBenchmarkBuilder',
   setup() {
+    // ---- 状态：可编辑分组 ----
     const { t } = useI18n()
     const groups = ref<EditableGroup[]>([
       { id: 1, name: t('tools.ui.benchGroupDefault', { letter: 'A' }), valuesText: '12.5 13.1 12.8' },
       { id: 2, name: t('tools.ui.benchGroupDefault', { letter: 'B' }), valuesText: '18.2 17.9 18.5' }
     ])
 
+    // ---- 派生：统计排名 + 最快组；交互：增删组 ----
     const stats = computed(() => computeBenchmark(groups.value.map(toSample)))
     const fastest = computed(() => stats.value[0]?.group ?? '')
 

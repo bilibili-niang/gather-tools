@@ -31,6 +31,7 @@ const toDayjs = (v: string) => dayjs(v)
 export default defineComponent({
   name: 'ToolsDiffTab',
   setup() {
+    // ---- 状态：起止时间 / 工作日口径（初值来自 URL query） ----
     const { t } = useI18n()
     const route = useRoute()
     const router = useRouter()
@@ -39,6 +40,7 @@ export default defineComponent({
     const endStr = ref(normalizeQueryDate(route.query.end) ?? defaultStamp(0))
     const mode = ref<WorkdayMode>(route.query.mode === 'weekday' ? 'weekday' : 'tiaoxiu')
 
+    // ---- URL 双向同步：状态进 URL（刷新/分享不丢）+ 外部导航回填 ----
     // FR-A7：状态进 URL，刷新/分享不丢
     watch([startStr, endStr, mode], () => {
       router
@@ -60,6 +62,7 @@ export default defineComponent({
       }
     )
 
+    // ---- 派生：时间差结果 + 节假日提示 ----
     const start = computed(() => toDayjs(startStr.value))
     const end = computed(() => toDayjs(endStr.value))
     const inputValid = computed(() => start.value.isValid() && end.value.isValid())
@@ -73,6 +76,7 @@ export default defineComponent({
         : t('tools.ui.timeHolidayNoteDefault')
     )
 
+    // ---- 渲染：输入区 + 结果 / 工作日明细 / 节假日清单 ----
     return () => {
       const r = result.value
       return (

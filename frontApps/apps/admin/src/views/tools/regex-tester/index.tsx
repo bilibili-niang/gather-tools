@@ -38,11 +38,13 @@ interface MatchItem {
 export default defineComponent({
   name: 'ToolsRegexTester',
   setup() {
+    // ---- 状态：表达式 / flags / 测试文本 ----
     const { t } = useI18n()
     const pattern = ref('\\d+')
     const activeFlags = ref<string[]>(['g'])
     const text = ref('订单 2026 号，共 3 件，合计 99.5 元。')
 
+    // ---- 派生：编译正则 → 匹配列表 → 高亮分段 ----
     const compiled = computed<{ ok: true; regex: RegExp } | { ok: false; message: string }>(() => {
       if (!pattern.value.trim()) return { ok: false, message: '' }
       try {
@@ -90,12 +92,14 @@ export default defineComponent({
       return parts
     })
 
+    // ---- 交互：flags 勾选 ----
     const toggleFlag = (key: string, checked: boolean) => {
       activeFlags.value = checked
         ? [...new Set([...activeFlags.value, key])]
         : activeFlags.value.filter((f) => f !== key)
     }
 
+    // ---- 渲染：表达式/flags 输入 + 匹配结果 + 高亮预览 ----
     return () => (
       <ToolPageShell title={t('tools.item.regex-tester.title')} description={t('tools.item.regex-tester.desc')}>
         <div class="tool-plain__panel">

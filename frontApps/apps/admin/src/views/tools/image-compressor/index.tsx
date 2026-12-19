@@ -29,6 +29,7 @@ interface CompressResult {
 export default defineComponent({
   name: 'ToolsImageCompressor',
   setup() {
+    // ---- 状态：压缩参数 / 源图 / 结果 / 忙碌态 ----
     const { t } = useI18n()
     const quality = ref(0.8)
     const maxWidth = ref(0) // 0 = 原尺寸
@@ -38,6 +39,7 @@ export default defineComponent({
 
     let sourceImage: HTMLImageElement | null = null
 
+    // ---- 交互：压缩 / 选文件 / 下载 ----
     const compress = () => {
       if (!sourceImage || !source.value) return
       const image = sourceImage
@@ -105,6 +107,7 @@ export default defineComponent({
       )
     }
 
+    // ---- 渲染：参数区 + 原图/结果对比 + 下载 ----
     return () => (
       <ToolPageShell title={t('tools.item.image-compressor.title')} description={t('tools.item.image-compressor.desc')}>
         <div class="tool-plain__panel">

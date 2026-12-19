@@ -20,6 +20,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsCameraRecorder',
   setup() {
+    // ---- 状态：媒体/录制器句柄 + 运行状态 + 结果 URL ----
     const { t } = useI18n()
     const videoRef = ref<HTMLVideoElement | null>(null)
     const streamRef = ref<MediaStream | null>(null)
@@ -57,6 +58,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 交互：启停流 / 拍照 / 录制切换 / 下载 ----
     const stop = () => {
       if (recorderRef.value?.state === 'recording') recorderRef.value.stop()
       streamRef.value?.getTracks().forEach((track) => track.stop())
@@ -120,6 +122,7 @@ export default defineComponent({
       if (videoUrl.value) URL.revokeObjectURL(videoUrl.value)
     })
 
+    // ---- 渲染：预览区 + 拍照/录制控制 + 结果下载 ----
     return () => (
       <ToolPageShell title={t('tools.item.camera-recorder.title')} description={t('tools.item.camera-recorder.desc')}>
         <div class="tool-plain__panel">

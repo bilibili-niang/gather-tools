@@ -23,6 +23,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsIpv4SubnetCalculator',
   setup() {
+    // ---- 状态：CIDR 输入 / 错误 / 解析与子网结果 ----
     const { t } = useI18n()
     const input = ref('192.168.1.1/24')
     const error = ref('')
@@ -55,6 +56,7 @@ export default defineComponent({
       }
     })
 
+    // ---- 派生：地址行 + 子网平移 ----
     const rows = computed(() => {
       if (!info.value) return []
       const s = info.value

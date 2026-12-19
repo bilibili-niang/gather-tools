@@ -14,12 +14,14 @@ export default defineComponent({
     groupKey: { type: String as () => UnitGroup['key'], required: true }
   },
   setup(props) {
+    // ---- 状态：单位组 / 输入值 / 源与目标单位 ----
     const { t } = useI18n()
     const group = computed<UnitGroup>(() => UNIT_GROUPS[props.groupKey])
     const valueText = ref('1')
     const fromKey = ref(group.value.units[Math.floor(group.value.units.length / 2)].key)
     const toKey = ref(group.value.units[group.value.units.length - 1].key)
 
+    // ---- 派生：单位选项 / 数值 / 换算结果 ----
     const options = computed(() => group.value.units.map((u) => ({ label: t(u.nameKey), value: u.key })))
     const numericValue = computed(() => Number(valueText.value))
 

@@ -20,6 +20,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'ToolsBcrypt',
   setup() {
+    // ---- 状态：哈希 Tab（明文/轮数/结果）+ 校验 Tab（输入/结果）----
     const { t } = useI18n()
     const activeTab = ref('hash')
     const password = ref('')
