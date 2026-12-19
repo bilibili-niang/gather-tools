@@ -51,6 +51,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "ShareDetail",
   setup() {
+    // ---- 组合式 API / 路由与 store（shareId 驱动详情加载）----
     const { t } = useI18n();
     const route = useRoute();
     const router = useRouter();
@@ -66,6 +67,7 @@ export default defineComponent({
     // C 端路由（requiresAuth=false）不走鉴权守卫的角色初始化，分流前先确保角色已加载
     const permissionStore = usePermissionStore();
     const authStore = useAuthStore();
+    // ---- 详情加载：按 shareId 拉详情（含 404 / 加载态收口）----
     const loadDetail = async () => {
       loading.value = true;
       notFound.value = false;
@@ -147,6 +149,7 @@ export default defineComponent({
     });
 
     // 成功只给按钮内联反馈（ResourceAccessCard 内部），失败才全局提示
+    // ---- 交互：复制链接 / 打开网盘 / 侵权投诉弹窗 ----
     const copyText = async (value: string): Promise<boolean> => {
       const ok = await writeClipboard(value);
       if (!ok) message.error(t("sharePublic.detail.copyFail"));
@@ -176,6 +179,7 @@ export default defineComponent({
 
     // 播放历史续看横幅（2026-10-19）：历史页点入带 fid/t/fn query——
     // 顶部独立横幅展示上次进度，「继续播放」以该 fid 拉起播放器（进度恢复走弹窗内 getPlayProgress）
+    // ---- 续播：从 query 读 fid/进度 → 展示「继续观看」条 ----
     const resumeFid = computed(() => (route.query.fid as string) || "");
     const resumePosition = computed(() => Number(route.query.t) || 0);
     const resumeName = computed(() => {
@@ -195,6 +199,7 @@ export default defineComponent({
     };
 
     // 文件树在线播放（夸克 cookie 链路）：与作品页共用 composable
+    // ---- 在线播放：指定文件 / 续播入口（复用 useQuarkPlay）----
     const { openPlayModal, prefetchPlayUrl } = useQuarkPlay();
     const handlePlayFile = (item: { fid: string | null; name: string }) => {
       const share = detail.value;

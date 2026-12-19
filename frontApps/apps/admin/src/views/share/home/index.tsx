@@ -190,6 +190,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "ShareHome",
   setup() {
+    // ---- 组合式 API / URL query 解析（深链分享：筛选条件可写进 URL）----
     const { t } = useI18n();
     const route = useRoute();
     const router = useRouter();
@@ -215,6 +216,7 @@ export default defineComponent({
       yearRange: readQueryString("year"),
       tagId: readQueryString("tag"),
     };
+    // ---- 筛选状态：关键词 / 平台 / 排序 / 窄屏标记（初值来自 URL query）----
     const permissionStore = usePermissionStore();
     const keyword = ref(urlFilters.keyword);
     const selectedPlatform = ref(urlFilters.platform);
@@ -282,6 +284,7 @@ export default defineComponent({
 
     // 标签筛选下拉（单选；空值=不过滤）。首项空值选项承载「全部标签」文案：
     // Select 初始值为 ""，没有匹配选项时显示空白而非 placeholder，与其他筛选下拉同模式
+    // ---- 筛选项派生：标签 / 排序 / 类型 / 国家 / 年份区间 的选项与切换 ----
     const TAG_OPTIONS = computed(() => [
       { label: "全部标签", labelKey: "sharePublic.homeList.allTags", value: "" },
       ...tagList.value.map((tag) => ({ label: tag.name, labelKey: "", value: tag.id })),
@@ -359,6 +362,7 @@ export default defineComponent({
       document.querySelector<HTMLElement>(".main-layout__page-only");
 
     // 作品聚合列表（唯一视图）
+    // ---- 列表数据状态：作品 / 总数 / 页码 / 加载态 / 快照标记 ----
     const works = ref<ShareItemCard[]>([]);
     const worksTotal = ref(0);
     const worksPage = ref(1);
@@ -402,6 +406,7 @@ export default defineComponent({
       void router.replace({ query });
     };
 
+    // ---- 列表加载：构造 query → 分页拉取 → 写回 URL；SSR 水合校验 + 快照恢复 ----
     const loadWorks = async (page = 1) => {
       worksLoading.value = true;
       try {
@@ -614,6 +619,7 @@ export default defineComponent({
       await loadWorks(pageToLoad);
     });
 
+    // ---- 筛选交互：搜索 / 各条件切换 / 分页 / 清空（统一重置页码并重载）----
     const handleSearch = async () => {
       await loadWorks(1);
     };
@@ -694,6 +700,7 @@ export default defineComponent({
     };
 
     // 首查加载骨架：与卡片网格同 3:4 比例的呼吸占位块
+    // ---- 渲染辅助：骨架屏 / 重匹配入口 / 主渲染 ----
     const SKELETON_COUNT = 12;
     const renderSkeletons = () =>
       Array.from({ length: SKELETON_COUNT }, (_, i) => (

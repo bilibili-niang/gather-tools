@@ -64,6 +64,7 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "ShareWork",
   setup() {
+    // ---- 组合式 API / 路由身份解析（key 可为 workId 或历史 shareId）----
     const { t } = useI18n();
     const route = useRoute();
     const router = useRouter();
@@ -93,6 +94,7 @@ export default defineComponent({
     // 管理员走管理端口径版本列表（下架/无树成员可见、版本行带 status），离线卡在网格内可见可管理；
     // legacyTmdbId 深链无管理端镜像，维持公开口径（选中资源的操作组走管理端详情兜底，不受影响）。
     // silent（管理员操作后刷新）：失败保留现数据不翻 404，加载态不闪烁
+    // ---- 作品加载：按路由 key 拉版本列表（含已浏览标记 / 权限判定）----
     const loadWork = async (opts?: { silent?: boolean }) => {
       if (!opts?.silent) {
         loading.value = true;
@@ -171,6 +173,7 @@ export default defineComponent({
     });
 
     // 选中式版本卡（0924）：点击选中而非跳转，默认选第一个（内容体积最大）；下方展示明细 + 文件树
+    // ---- 选中版本派生：当前版本 / 关联影视信息 / 文件树（预取 + 请求序号防竞态）----
     const selectedId = ref("");
     const selectedVersion = computed(
       () =>
@@ -259,6 +262,7 @@ export default defineComponent({
     );
 
     // 文件树在线播放（夸克 cookie 链路）：与详情页共用 composable
+    // ---- 在线播放：首集/指定文件播放 + 地址预取（复用 useQuarkPlay）----
     const { openPlayModal, prefetchPlayUrl } = useQuarkPlay();
     // work 联合口径安全取 title：仅 item 化口径（ItemVersions 系）携带 title，
     // 影片键口径（WorkVersions）无该字段（运行时 undefined → null，回落 record.title）
@@ -355,6 +359,7 @@ export default defineComponent({
     // 管理员操作后的刷新（skill 刷新语义）：管理端详情优先更新选中明细，随后静默重拉
     // 管理端口径版本列表（下架卡仍留在网格，仅徽章/降透明度变化，选中不跳走）；
     // 详情拉取失败（已删除等）回退重拉列表，选中自动落回首个在线版本
+    // ---- 明细操作：刷新选中资源 / 重匹配 TMDB（右键菜单 + 弹窗）----
     const refreshSelected = async () => {
       const id = selectedVersion.value?.id;
       if (!id) return;
@@ -435,6 +440,7 @@ export default defineComponent({
       );
     };
 
+    // ---- 渲染辅助 / 主渲染 ----
     const goBack = () => {
       if (window.history.length > 1) router.back();
       else void router.push("/share/home");
