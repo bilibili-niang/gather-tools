@@ -26,7 +26,8 @@ export const routeMeta: RouteMeta = {
   title: '侵权投诉',
   order: 60,
   requiresAuth: true,
-  role: 'admin'
+  role: 'admin',
+  fillHeight: true
 }
 
 /** 批量单次上限（与资源列表批量操作同口径） */

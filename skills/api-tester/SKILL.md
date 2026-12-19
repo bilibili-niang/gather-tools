@@ -24,6 +24,7 @@ description: API 接口测试。REST 端点测试、响应验证、认证流程�
 - Headers（Content-Type、Authorization、Blade-Auth）
 - Body（JSON / FormData）
 - 预期状态码和响应结构
+- 公开文档中只保留字段名、类型和占位符，不贴真实账号、口令、token、内部地址或响应中的个人信息
 
 ### 2. 发送请求
 
@@ -39,7 +40,7 @@ curl -s -w "\nHTTP Status: %{http_code}\nTime: %{time_total}s\n" \
   -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" \
-  -d '{"userName":"test","password":"123456"}' \
+  -d '{"userName":"<本地测试账号>","password":"<本地测试密码>"}' \
   "http://localhost:30033/api/user/login"
 ```
 
@@ -99,4 +100,4 @@ Body: 合法 JSON，含 token
 - Admin 后端：`http://localhost:30033`（`.env` 默认；`.env.development` = 3279）
 - Swagger 文档：`http://localhost:30033/swagger-html`
 - 双 Token 机制：`Authorization`（Basic + JWT）+ `Blade-Auth`（纯 JWT）
-- 测试账号：admin / 123456
+- 测试账号：`<本地测试账号>` / `<本地测试密码>`；真实口令不写入公开文档

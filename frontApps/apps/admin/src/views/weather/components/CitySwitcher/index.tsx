@@ -1,3 +1,9 @@
+/**
+ * 城市切换按钮组
+ * 上游使用：views/weather/index.tsx
+ * 职责：渲染可选城市标签，并回传当前选中城市
+ * Props：cities、activeCityName、onSelect
+ */
 import { defineComponent } from 'vue'
 import { Button } from '@pkg/ui'
 import './index.scss'

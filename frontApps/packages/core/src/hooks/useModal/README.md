@@ -5,9 +5,9 @@
 
 ## 位置
 
-- 源码入口: [index.tsx](/R:/frontAndBehind/admin/packages/core/src/hooks/useModal/index.tsx)
-- 样式文件: [style.scss](/R:/frontAndBehind/admin/packages/core/src/hooks/useModal/style.scss)
-- 公共导出: [lib.ts](/R:/frontAndBehind/admin/packages/core/lib.ts)
+- 源码入口: [index.tsx](../../../../../../frontApps/packages/core/src/hooks/useModal/index.tsx)
+- 样式文件: [style.scss](../../../../../../frontApps/packages/core/src/hooks/useModal/style.scss)
+- 公共导出: [lib.ts](../../../../../../frontApps/packages/core/lib.ts)
 
 ## 这个 hook 做什么
 
@@ -23,9 +23,9 @@
 
 仓库里的实际调用很多，下面这些比较有代表性：
 
-- [admin/packages/core/src/hooks/useSchemaFormModal/index.tsx](/R:/frontAndBehind/admin/packages/core/src/hooks/useSchemaFormModal/index.tsx)
-- [admin/packages/core/src/views/log/index.tsx](/R:/frontAndBehind/admin/packages/core/src/views/log/index.tsx)
-- [admin/apps/admin/src/composables/authFlow.tsx](/R:/frontAndBehind/admin/apps/admin/src/composables/authFlow.tsx)
+- [packages/core/src/hooks/useSchemaFormModal/index.tsx](../../../../../../frontApps/packages/core/src/hooks/useSchemaFormModal/index.tsx)
+- [packages/core/src/views/account/index.tsx](../../../../../../frontApps/packages/core/src/views/account/index.tsx)
+- [apps/admin/src/composables/authFlow.tsx](../../../../../../frontApps/apps/admin/src/composables/authFlow.tsx)
 
 ## `useModal(options)`
 

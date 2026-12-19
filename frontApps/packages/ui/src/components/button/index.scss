@@ -130,6 +130,14 @@
   box-shadow: none;
   color: var(--ice-color-danger);
 
+  // danger 基类的 span{color:white} 是为实心红底按钮设计的；
+  // text/link 变体底色透明（透出卡片浅底），白字压浅底几乎看不清。
+  // 让 span 继承按钮各状态 color（danger / danger-active / disabled），
+  // 一处覆盖即可让所有状态的文字都跟随，无需硬编码新颜色。
+  span {
+    color: inherit;
+  }
+
   &:not(:disabled):hover {
     background: color-mix(in srgb, var(--ice-color-danger) 12%, transparent);
     border-color: transparent;

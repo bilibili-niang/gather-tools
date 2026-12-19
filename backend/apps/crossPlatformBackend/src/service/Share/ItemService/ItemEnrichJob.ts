@@ -10,7 +10,7 @@
  */
 
 import { tmdbMetaService } from '../TmdbMetaService'
-import { cleanSearchQuery } from '@/service/Share/ItemAutoMatchService/cleanTitle'
+import { normalizeMatchQuery } from '@/service/Share/ItemAutoMatchService/cleanTitle'
 import { isBlindspotNotFound, isRecoverableNotFound } from '@/service/Share/shared/recoverableNotFound'
 import ShareItem from '@/schema/share/ShareItem'
 import { info as logInfo, error as logError } from '@/config/log4j'
@@ -51,8 +51,11 @@ export function cjkPrimarySegment(q: string): string {
 export function deriveTitleVariants(title: string): string[] {
   // 2026-12-07 未识别治理：原题常带技术词/站点水印/HTML 实体（「钢琴家 HDR」
   // 「冲锋车 Two Thumbs Up 2015 -AilMWeb」），原样搜 TMDB 必空。先过强清洗作为首选变体。
-  const cleaned = cleanSearchQuery(title)
+  const normalized = normalizeMatchQuery(title)
+  const cleaned = normalized.query
+  const prefixVariant = normalized.prefixVariant
   const variants: string[] = cleaned && cleaned !== title.trim() ? [cleaned, title] : [title]
+  if (prefixVariant && !variants.includes(prefixVariant)) variants.push(prefixVariant)
   const t = title.trim()
   const stripped = t
     .replace(/\s*(第[0-9一二三四五六七八九十]{1,3}\s*[-~—至]\s*[0-9一二三四五六七八九十]{1,3})?[季部]\s*(完结|全[0-9一二三四五六七八九十]{1,4})?$/g, '')
@@ -101,7 +104,7 @@ export default class ItemEnrichJob extends SequentialItemJob<ItemEnrichJobState>
     for (const row of rows) {
       const ok = isRecoverableNotFound(row.title) || (includeBlindspot && isBlindspotNotFound(row.title))
       if (!ok) continue
-      out.push({ id: String(row.id), title: row.title, cleanedTitle: cleanSearchQuery(row.title) })
+      out.push({ id: String(row.id), title: row.title, cleanedTitle: normalizeMatchQuery(row.title).query })
       if (out.length >= end) break
     }
     // 运维分批重刮需要翻过长尾里已处理的失败条目，按可恢复结果集分页（不是按原始 notFound 分页）

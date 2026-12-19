@@ -1,3 +1,10 @@
+/**
+ * 权限点管理页
+ * 路由：/permission/list
+ * 职责：装配权限点管理权限码与前端权限清单，实际界面由 @pkg/core PermissionListPage 提供
+ * 上游组件：@pkg/core PermissionListPage
+ * 权限码：PERMISSION_CODES.PERMISSION_LIST
+ */
 import { defineComponent } from 'vue'
 import type { RouteMeta } from '@/router/routeMeta'
 import { PERMISSION_CODES } from '@zandian/contracts'

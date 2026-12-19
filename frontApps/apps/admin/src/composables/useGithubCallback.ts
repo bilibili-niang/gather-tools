@@ -30,7 +30,7 @@ const clearUrlParam = (key: string) => {
 }
 
 /** GitHub 登录回调（github_ticket）。exchange 必须打到与 GitHub 回调同一后端实例
- *  （ticket 在该进程内存里），本地开发经 GITHUB_OAUTH_BASE 直连生产后端 */
+ * （ticket 在该进程内存里）；本地开发留空走同源 /api，由 Vite proxy 转到本地后端 */
 const handleGithubTicket = (ticket: string) => {
   clearUrlParam('github_ticket')
   request<{ token: string; userInfo: UserInfo }>({

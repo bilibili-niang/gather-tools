@@ -1,3 +1,9 @@
+/**
+ * 搜索闸门配置页
+ * 路由：/setting/search-gates
+ * 职责：控制公开搜索的文件树门槛、上架状态门槛与资源来源白名单
+ * 数据源：搜索闸门配置读取、保存接口
+ */
 import { defineComponent, ref, onMounted } from 'vue'
 import { useI18n } from "vue-i18n";
 import { Button, Checkbox, message, Modal, Switch, Tag } from '@pkg/ui'
@@ -16,6 +22,7 @@ export const routeMeta: RouteMeta = {
   role: 'admin'
 }
 
+// ---- 常量与枚举：公开搜索允许的资源来源类型 ----
 const SOURCE_TYPE_OPTIONS: Array<{ value: ShareSearchGates['sourceTypes'][number]; label: string; desc: string }> = [
   { value: 'crawl', label: '爬取（crawl）', desc: 'PanCrawl 任务爬取入库的资源' },
   { value: 'import', label: '批量导入（import）', desc: 'Excel 批量备份收录的资源' },
@@ -26,6 +33,7 @@ export default defineComponent({
   name: 'SearchGatesSetting',
   setup() {
     const { t } = useI18n();
+    // ---- 页面状态：加载、保存、配置状态与三项闸门开关 ----
     const loading = ref(true)
     const saving = ref(false)
     const configured = ref(false)
@@ -34,6 +42,7 @@ export default defineComponent({
     const requireOnline = ref(true)
     const selectedSourceTypes = ref<ShareSearchGates['sourceTypes']>(['crawl', 'import'])
 
+    // ---- 配置读取与保存 ----
     const fetchConfig = async () => {
       loading.value = true
       try {
@@ -86,6 +95,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 保存前确认：放开上架状态门槛属于高危操作 ----
     const handleSave = () => {
       if (!requireOnline.value) {
         Modal.confirm({
@@ -101,6 +111,7 @@ export default defineComponent({
       void doSave()
     }
 
+    // ---- 单个闸门开关行渲染 ----
     const renderGateRow = (options: {
       key: 'requireHasTree' | 'requireOnline'
       title: string

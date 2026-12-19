@@ -1,6 +1,6 @@
 ---
 name: bug-investigation
-description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 bug"/"复现"/"为什么报错"/"诡异"/"间歇性" after 静态分析失败. 借鉴 TRAE-debugger: 假设→插桩→复现→分析→修复→验证,生成 debug-<sessionId>.md。
+description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 bug"/"复现"/"为什么报错"/"诡异"/"间歇性" after 静态分析失败. 借鉴 TRAE-debugger: 假设→插桩→复现→分析→修复→验证,生成公开入库前已脱敏的 debug-<调查编号>.md。
 ---
 
 # bug-investigation（复杂 bug 调查）
@@ -21,7 +21,19 @@ description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 
 ## Source of truth
 
 - AGENTS.md §7-§9（前后端核心规则）
+- `skills/docs-convention`（公开仓库隐私红线）
 - `skills/implementation-guide`
+
+## 公开仓库脱敏要求
+
+调查记录一旦进入 `.docs/` 或 `skills/`，即视为公开材料。粘贴控制台、网络请求、后端日志、堆栈、截图前必须先脱敏：
+
+- 移除 `Authorization`、`Cookie`、`Set-Cookie`、`Blade-Auth`、业务 token、ticket、state；
+- 隐藏用户 ID、手机号、邮箱、真实姓名、私人账号和上传资料；
+- 不贴真实服务器 IP、内部域名、SSH 地址、部署目录、数据库连接串；
+- 截图隐藏浏览器地址栏、账号头像、用户资料和敏感弹窗；
+- 只保留错误类型、状态码、接口路径、操作步骤和必要技术结论；
+- 含生产账号、备份、审计、密钥前缀的原始日志只留本地，不入库。
 
 ## 6 步调查法（借鉴 TRAE-debugger）
 
@@ -52,6 +64,7 @@ description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 
   - 数据量（条数）
   - 视口尺寸
   - 操作路径
+  - 不记录账号、token、内部地址等敏感复现信息
 - **可重复 100%** 才好修
 
 ### Step 4. 分析（Analyze）
@@ -94,16 +107,16 @@ description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 
 | 桌面端 | Electron DevTools |
 | 后端 | Node Inspector / 进程日志 |
 
-## 记录：debug-<sessionId>.md
+## 记录：debug-<调查编号>.md
 
-调查过程沉淀为文档：
+调查过程沉淀为公开入库前已脱敏的文档：
 
 ```markdown
 # Bug 调查：<标题>
 
-> SessionId: <生成>
+> 调查编号: <脱敏编号>
 > 日期: YYYY-MM-DD
-> 报告人: <谁报的>
+> 报告人: <角色或 AI 助手>
 
 ## 现象
 
@@ -157,7 +170,8 @@ description: 复杂 bug 的系统化调查流程。Invoke when 用户说"这个 
 - [ ] 修复改最小代码
 - [ ] 验证不触发 + 无回归
 - [ ] 加防回归测试
-- [ ] 写 `debug-<sessionId>.md`
+- [ ] 日志、请求头、截图和代码 diff 已脱敏
+- [ ] 写 `debug-<调查编号>.md`
 
 ## 真实范例
 

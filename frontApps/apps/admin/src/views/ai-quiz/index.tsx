@@ -26,6 +26,7 @@ export const routeMeta: RouteMeta = {
   order: 60,
   requiresAuth: true,
   role: "admin",
+  fillHeight: true,
 };
 
 const STATUS_FILTERS = AI_QUIZ_STATUS_OPTIONS.map((o) => ({ key: o.value, label: o.label }));

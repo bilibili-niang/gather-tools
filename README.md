@@ -27,7 +27,7 @@
 | `frontApps/` | Vue 3 + Vite 前端 Monorepo（C 端 + 管理端 + CodeScope） |
 | `mini-app/` | Taro 小程序（H5 / 微信端） |
 
-> 独立产品线 `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），不随仓库提交。
+> 独立产品线 `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`<本地私有目录>/`），不随仓库提交。
 
 ---
 
@@ -123,8 +123,7 @@ pnpm adminMini:build:h5       # 小程序 H5 构建
 |------|------|
 | Admin 后端 API | http://localhost:30033 |
 | Swagger 文档 | http://localhost:30033/swagger-html |
-| Admin 前端 | http://localhost:3300 |
-| Admin 前端 | http://localhost:3300 |
+| Admin 前端 | http://localhost:3300/pkg-admin/（dev 带 base 前缀） |
 
 ### 环境变量
 
@@ -138,13 +137,13 @@ pnpm adminMini:build:h5       # 小程序 H5 构建
 
 ```
 浏览器 → https://www.fight4beauty.com   （Vercel / CF Pages，前端静态）
-       → https://play.fight4beauty.com  （CF 灰云 DNS-only → <SERVER-IP>:443 首尔新机 → nginx → 127.0.0.1:30033）
+       → https://play.fight4beauty.com  （公开生产域，经 CDN/DNS 指向生产后端）
 ```
 
 - **前端**：Vercel + Cloudflare Pages 双通道自动部署（push `main`；详见 AGENTS.md §6）
-- **后端**：webhook 链路（push `main` → 首尔新机 `<SERVER-IP>:9000` webhook → git pull → 容器内 pnpm install → 重启容器，详见 AGENTS.md §6）；GitHub Actions 已停用仅遗留
-- **WS 推送**：`wss://play.fight4beauty.com/ws/realtime` 走 DNS-only 直连（零函数、无 30s 超时限制）
-- **旧 CF Tunnel 链路已废弃**：`api.fight4beauty.com` 当前 502（新机未装 cloudflared），无需保留 `/etc/cloudflared/config.yml`；服务器/数据库详情见 `.docs/服务器信息.md`
+- **后端**：webhook 自动部署链路（push `main` → git pull → 容器内 pnpm install → 重启容器；服务器地址、webhook 路径和部署目录见本地私有台账）；GitHub Actions 已停用仅遗留
+- **WS 推送**：`wss://play.fight4beauty.com/ws/realtime` 走生产域直连（零函数、无 30s 超时限制）
+- **旧 CF Tunnel 链路已废弃**：`api.fight4beauty.com` 当前 502；服务器/数据库详情见本地私有运维台账，不入库
 
 ---
 
@@ -165,10 +164,10 @@ pnpm adminMini:build:h5       # 小程序 H5 构建
 
 | 账号 | 密码 | 说明 |
 |------|------|------|
-| `admin` | `123456` | 本地管理员 |
-| `guest` | `123456` | 本地普通用户 |
+| `admin` | `<本地测试密码>` | 本地管理员；真实口令不写入公开文档 |
+| `guest` | `<本地测试密码>` | 本地普通用户；真实口令不写入公开文档 |
 
 ---
 
-**维护者**：Icestone
-**最后更新**：2026-10-27
+**维护者**：`<项目维护者>`
+**最后更新**：2026-12-17

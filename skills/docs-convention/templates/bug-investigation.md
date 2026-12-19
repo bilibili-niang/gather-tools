@@ -1,7 +1,9 @@
 # <Bug 标题>调查报告
+> 公开仓库脱敏：禁止填写真实凭据、账号密码、服务器 IP、内部域名、个人信息、Cookie/Token、敏感日志或截图。
+> 作者/负责人使用角色或占位符，不写真实姓名。
 
 > 日期：YYYY-MM-DD
-> 调查人：<姓名>
+> 调查人：<角色或 AI 助手>
 > Bug 编号 / Issue：<链接>（如适用）
 > 状态：调查中 / 已定位 / 已修复 / 无法复现 / 外部原因
 
@@ -67,7 +69,7 @@
 
 **根因**：<一句话总结根本原因>
 
-- 根因文件：[path/to/file.ts](file:///Z:/frontAndBehind/path/to/file.ts#L行号)
+- 根因文件：[path/to/file.ts](path/to/file.ts#L行号)
 - 触发条件：...
 - 为什么之前没暴露：...
 
@@ -82,7 +84,7 @@
 
 ### 修复内容
 
-- 文件：[path/to/file.ts](file:///Z:/frontAndBehind/path/to/file.ts#L行号-L行号)
+- 文件：[path/to/file.ts](path/to/file.ts#L行号-L行号)
 - 改动说明：
 
 ### 修复验证

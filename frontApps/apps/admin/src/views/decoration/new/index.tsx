@@ -1,3 +1,9 @@
+/**
+ * 新建装修页面路由元信息
+ * 路由：/decoration/new
+ * 职责：声明纯界面模式与菜单隐藏状态；实际组件由 router/auto.ts 从 @pkg/decoration 懒加载承接
+ * 承接组件：@pkg/decoration/page-new
+ */
 import type { RouteMeta } from '@/router/routeMeta'
 import { ROUTE_META_PURE } from '@pkg/core'
 

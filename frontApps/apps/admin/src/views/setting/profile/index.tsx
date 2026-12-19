@@ -1,3 +1,9 @@
+/**
+ * 账号设置页
+ * 路由：/setting/profile
+ * 职责：个人信息、头像、密码修改与 GitHub 账号绑定状态管理
+ * 数据源：账号详情、账号更新、修改密码、GitHub 绑定状态等接口
+ */
 import { defineComponent, onMounted, reactive, ref } from 'vue'
 import { useI18n } from "vue-i18n";
 import type { RouteMeta } from '@/router/routeMeta'

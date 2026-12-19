@@ -164,8 +164,8 @@ controller/
 
 ### ✅ 好例
 
-- [backend/apps/crossPlatformBackend/src/controller/User/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/controller/User/index.ts) — 完整 Controller 示例
-- [backend/apps/crossPlatformBackend/src/controller/Role/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/controller/Role/index.ts) — 角色管理 Controller
+- [backend/apps/crossPlatformBackend/src/controller/User/index.ts](../../backend/apps/crossPlatformBackend/src/controller/User/index.ts) — 完整 Controller 示例
+- [backend/apps/crossPlatformBackend/src/controller/Role/index.ts](../../backend/apps/crossPlatformBackend/src/controller/Role/index.ts) — 角色管理 Controller
 
 ### ❌ 反例
 

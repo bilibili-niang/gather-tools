@@ -112,6 +112,41 @@ import { useSearchTable, useTableAction } from '@pkg/core'
 import Button from '@pkg/ui/src/components/button/index.tsx'
 ```
 
+## 可检索注释（Must Follow）
+
+文件头必须记录页面/组件中文名、路由或菜单入口、职责、上游组件与数据源：
+
+```tsx
+/**
+ * 账号管理页面
+ * 路由：/permission/account
+ * 职责：账号列表、新增、编辑、启用/停用、删除
+ * 上游组件：@pkg/core AccountPage
+ * 数据源：/api/user/list
+ */
+```
+
+长文件按区块补分区注释，便于从页面元素反查代码：
+
+```tsx
+// ---- 常量与枚举 ----
+// ---- 页面状态 ----
+// ---- 工具函数 ----
+// ---- 筛选条件 ----
+// ---- 表格列定义 ----
+// ---- 操作按钮 ----
+// ---- 渲染区块 ----
+```
+
+关键 JSX 区块同时保留可见标签与 i18n key：
+
+```tsx
+{/* 新增账号按钮｜i18n: perm.account.add */}
+```
+
+- 组件名必须语义化，禁止 `componentName`、空 `emits: ['']` 这类占位写法。
+- 注释是检索锚点和意图说明，不逐行翻译代码；不写凭据、个人信息或服务器情报。
+
 ## 样式规范
 
 - 用 `class + scss`，**禁止** `style={{...}}` 内联样式
@@ -137,6 +172,9 @@ import Button from '@pkg/ui/src/components/button/index.tsx'
 - [ ] props 用声明式 API（避免 [key: string]: any）
 - [ ] 从公共包导入（不引路径）
 - [ ] 样式用 CSS 变量（不硬编码）
+- [ ] 文件头包含中文名、路由/入口、职责、上游组件或数据源
+- [ ] 长文件有关键分区注释，关键区块标注可见标签与 i18n key
+- [ ] 组件名语义化，无占位组件名或空 emits
 - [ ] 公共组件有 README + 单测
 
 ## 真实范例
@@ -145,9 +183,9 @@ import Button from '@pkg/ui/src/components/button/index.tsx'
 
 参考真实组件：
 
-- [packages/ui/src/components/menu/index.tsx](file:///Z:/frontAndBehind/frontApps/packages/ui/src/components/menu/index.tsx) — 基础 UI 组件
-- [packages/core/src/components/search-table/table.tsx](file:///Z:/frontAndBehind/frontApps/packages/core/src/components/search-table/table.tsx) — 业务通用组件
-- [packages/core/src/components/search-table/filter.tsx](file:///Z:/frontAndBehind/frontApps/packages/core/src/components/search-table/filter.tsx) — 业务通用组件
+- [packages/ui/src/components/menu/index.tsx](../../frontApps/packages/ui/src/components/menu/index.tsx) — 基础 UI 组件
+- [packages/core/src/components/search-table/table.tsx](../../frontApps/packages/core/src/components/search-table/table.tsx) — 业务通用组件
+- [packages/core/src/components/search-table/filter.tsx](../../frontApps/packages/core/src/components/search-table/filter.tsx) — 业务通用组件
 
 ### ❌ 反例
 

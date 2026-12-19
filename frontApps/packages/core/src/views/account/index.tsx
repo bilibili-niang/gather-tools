@@ -1,4 +1,10 @@
-// 账号页面的管理
+/**
+ * 账号管理业务页面
+ * 所属业务：权限 / 账号管理
+ * 上游使用：apps/admin/src/views/permission/account/index.tsx
+ * 数据源：/api/user/list
+ * 操作接口：账号创建、删除、启用 / 停用
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSearchTable, useTableAction } from '../../components/search-table'
@@ -9,16 +15,15 @@ import { $accountCreate, $accountDelete, $accountUpdateStatus } from '../../api'
 import { commonDelete } from '@pkg/utils'
 
 export default defineComponent({
-  name: 'componentName',
-  props: {},
-  emits: [''],
-  setup(props, { emit }) {
+  name: 'AccountPage',
+  setup() {
     const { t } = useI18n()
     const {
       Table
       , refresh
     } = useSearchTable({
       requestURL: '/api/user/list',
+      // 新增账号按钮｜i18n: perm.account.add
       toolbar: () => <Button
         type="primary"
         onClick={() => {
@@ -26,6 +31,7 @@ export default defineComponent({
             return $accountCreate(data)
           }, refresh)
         }}>{t('perm.account.add')}</Button>,
+      // 筛选条件：账号名称｜i18n: perm.field.userName
       filter: () => ({
         list: [
           {
@@ -36,6 +42,7 @@ export default defineComponent({
           }
         ]
       }),
+      // 表格列定义：账号名称（perm.field.userName）、账号（perm.field.account）、状态（perm.field.status）、操作（perm.field.actions）
       table: () => ({
         columns: [
           {
@@ -64,6 +71,7 @@ export default defineComponent({
           },
           {
             title: t('perm.field.actions'),
+            // 操作按钮：编辑（perm.action.edit）、停用（perm.status.disable）、启用（perm.status.enable）、删除（perm.action.delete）；管理员账号禁用操作
             customRender: ({ record }) => {
               // 双轨收敛（2026-11-19 §8.3）：isAdmin 列已删，由装配的 roles 派生
               const isAdmin = (record.roles || []).some(

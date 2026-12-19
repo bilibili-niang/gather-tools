@@ -24,6 +24,7 @@ import { detailOnlyLogger } from '@/config/log4j'
 import { createShareMetaEnrichEventKey } from '@/realtime/eventKey'
 import { SequentialItemJob, type JobState } from '../shared/SequentialItemJob'
 import { isBookLikeTitle, cleanBookQuery } from './bookTitle'
+import { normalizeMatchQuery } from '@/service/Share/ItemAutoMatchService/cleanTitle'
 
 // 书籍形态判定/查询清洗的纯函数实现在独立模块（零 DB/网络依赖）；
 // 存量脚本可直接 import '@/service/Share/MetaEnrichService/bookTitle' 轻量路径，
@@ -252,10 +253,10 @@ export default class MetaEnrichService extends SequentialItemJob<MetaEnrichJobSt
     tree: FileTreeNode | null,
     kind: TreeKind
   ): Promise<{ outcome: 'matched' | 'not_found'; source: SearchableMetaSource | null; metaTitle: string | null; reason: string }> {
-    const cleanTitle = (title || '').trim()
+    const query = normalizeMatchQuery(title).query || (title || '').trim()
     // ① 影视树：树×TMDB 别名池置信匹配（最强信号，优先于一切标题搜索）
     if (kind !== 'book') {
-      const matched = await matchTitle({ tree, realTitle: null, fallbackTitle: cleanTitle }).catch(() => null)
+      const matched = await matchTitle({ tree, realTitle: null, fallbackTitle: query }).catch(() => null)
       if (matched?.matched && matched.meta) {
         await this.writeBack(id, matched.meta)
         return { outcome: 'matched', source: 'tmdb', metaTitle: matched.meta.title, reason: '树×别名池置信匹配' }
@@ -266,7 +267,7 @@ export default class MetaEnrichService extends SequentialItemJob<MetaEnrichJobSt
     // TMDB 标题搜索走 enrichByTitle（进程内 LRU + tmdb_meta_cache 持久缓存 + 首选相似度守卫，
     // 优于裸 provider.search）；notFound 形态返回视为未命中继续链
     if (kind !== 'book') {
-      const tmdbMeta = await tmdbMetaService.enrichByTitle(cleanTitle)
+      const tmdbMeta = await tmdbMetaService.enrichByTitle(query)
       if (!tmdbMeta.notFound) {
         await this.writeBack(id, tmdbMeta)
         return { outcome: 'matched', source: 'tmdb', metaTitle: tmdbMeta.title, reason: 'TMDB 标题搜索命中' }
@@ -275,13 +276,14 @@ export default class MetaEnrichService extends SequentialItemJob<MetaEnrichJobSt
 
     const chain: SearchableMetaSource[] = []
     if (kind === 'book') chain.push('googlebooks', 'douban')
-    if (kind !== 'book' && hasJapaneseSignal(tree, cleanTitle)) chain.push('bangumi')
+    if (kind !== 'book' && hasJapaneseSignal(tree, query)) chain.push('bangumi')
     if (kind !== 'book') chain.push('douban') // 豆瓣影视：中文片名/演员/语言覆盖最好（2026-12-10 接入真 ID + 详情）
     if (kind !== 'book') chain.push('youku')
+    if (kind !== 'book') chain.push('hongguo') // 红果短剧：国内短剧标题覆盖兜底
 
     for (const source of chain) {
       try {
-        const meta = await this.searchAndFetch(source, cleanTitle, 'film')
+        const meta = await this.searchAndFetch(source, query, 'film')
         if (meta) {
           await this.writeBack(id, meta)
           return { outcome: 'matched', source, metaTitle: meta.title, reason: `${source} 命中` }
@@ -293,7 +295,7 @@ export default class MetaEnrichService extends SequentialItemJob<MetaEnrichJobSt
     }
 
     // ③ 全源查无 → notFound 占位（防反复空查，语义与 enrichByTitle 一致）
-    const notFoundMeta = this.buildNotFoundMeta(cleanTitle, kind)
+    const notFoundMeta = this.buildNotFoundMeta(query, kind)
     await this.writeBack(id, notFoundMeta)
     return { outcome: 'not_found', source: null, metaTitle: null, reason: NOT_FOUND_RETRY_NOTE }
   }
@@ -313,8 +315,22 @@ export default class MetaEnrichService extends SequentialItemJob<MetaEnrichJobSt
     source: SearchableMetaSource | null
   }> {
     if (!isBookLikeTitle(keyword) && classifyTree(tree) !== 'book') {
-      const meta = await tmdbMetaService.enrichByTitle(keyword)
-      return { meta, route: 'tmdb', source: meta.notFound ? null : 'tmdb' }
+      const tmdbMeta = await tmdbMetaService.enrichByTitle(keyword)
+      if (!tmdbMeta.notFound) return { meta: tmdbMeta, route: 'tmdb', source: 'tmdb' }
+
+      const query = normalizeMatchQuery(keyword).query
+      for (const source of ['douban', 'youku', 'hongguo'] as const) {
+        try {
+          const meta = await this.searchAndFetch(source, query, 'film')
+          if (meta) {
+            detailOnlyLogger.trace(`${this.logTag} 入库影视多源命中: ${source} query=${query}`)
+            return { meta, route: 'tmdb', source }
+          }
+        } catch (err: any) {
+          detailOnlyLogger.warn(`${this.logTag} 入库影视源 ${source} 异常跳过: ${err?.message?.slice(0, 80)}`)
+        }
+      }
+      return { meta: tmdbMeta, route: 'tmdb', source: null }
     }
 
     const query = cleanBookQuery(keyword)

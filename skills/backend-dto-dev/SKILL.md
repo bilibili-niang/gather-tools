@@ -197,7 +197,7 @@ class UserController {
 
 ### ✅ 好例
 
-- [backend/apps/crossPlatformBackend/src/controller/Role/type.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/controller/Role/type.ts) — 完整的 DTO 定义
+- [backend/apps/crossPlatformBackend/src/controller/Role/type.ts](../../backend/apps/crossPlatformBackend/src/controller/Role/type.ts) — 完整的 DTO 定义
 
 ### ❌ 反例
 

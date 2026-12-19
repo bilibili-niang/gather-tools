@@ -677,8 +677,8 @@ import { DoodleDecorations } from '@pkg/ui'
 ## 真实范例
 
 ### ✅ 好例
-- [packages/ui/src/components/menu/index.scss](file:///Z:/frontAndBehind/frontApps/packages/ui/src/components/menu/index.scss) — CSS 变量选中态
-- [packages/ui/src/styles/settings.scss](file:///Z:/frontAndBehind/frontApps/packages/ui/src/styles/settings.scss) — 变量定义
+- [packages/ui/src/components/menu/index.scss](../../frontApps/packages/ui/src/components/menu/index.scss) — CSS 变量选中态
+- [packages/ui/src/styles/settings.scss](../../frontApps/packages/ui/src/styles/settings.scss) — 变量定义
 
 ### ❌ 反例
 

@@ -1,3 +1,9 @@
+/**
+ * 导航管理路由元信息
+ * 路由：/decoration/list
+ * 职责：声明菜单标题、角色与缓存语义；实际组件由 router/auto.ts 从 @pkg/decoration 懒加载承接
+ * 承接组件：@pkg/decoration/navigation-list
+ */
 import type { RouteMeta } from '@/router/routeMeta'
 
 // 装修域页面路由组件改由 router/auto.ts 的 nativeLazyComponents 提供（同 systempage/list 说明）。

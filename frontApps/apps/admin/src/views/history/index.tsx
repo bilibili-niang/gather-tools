@@ -5,6 +5,8 @@
  * 进度改"还剩 X%"驱动力视角；骨架屏加载态；整卡可点（删除钮阻止冒泡）；单条删除 / 清空。
  * 竞品对标：B 站/YouTube 日期分组、爱奇艺剩余时长文案、腾讯视频未完成区分。
  * 路由 meta 走默认登录守卫（未登录自动弹登录框）。
+ * 子组件：LandingHeader
+ * 数据源：播放历史、未完成播放记录等接口
  */
 import { computed, defineComponent, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";

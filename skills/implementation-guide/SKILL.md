@@ -70,7 +70,7 @@ description: 编码前的强制 7 步开发流程。Invoke when 用户说"开发
 | `frontApps/apps/admin` | `pnpm adminFront:typecheck` + `pnpm adminFront:lint` |
 | `frontApps/packages/ui` 或 `core` | `pnpm adminFront:typecheck` + 引用方 build |
 | `backend/apps/crossPlatformBackend` | `pnpm adminBackend:typecheck`；测试走 `tsx --test <路径>` |
-| 文档 / skill / AGENTS.md | 肉眼检查 + 至少 1 次工具扫描 |
+| 文档 / skill / AGENTS.md | 肉眼检查 + 至少 1 次工具扫描；确认无凭据、个人信息、服务器情报、敏感日志或截图 |
 
 ### Step 7. 提交
 
@@ -86,6 +86,8 @@ description: 编码前的强制 7 步开发流程。Invoke when 用户说"开发
 - [ ] 列出了影响面（含跨包/数据库）
 - [ ] 严格按 skill 规则编码
 - [ ] 跑了对应目录的自测命令
+- [ ] 页面/组件文件头、分区注释和关键 JSX 检索锚点齐全
+- [ ] 文档、注释、截图和提交信息已脱敏，无凭据或个人信息
 - [ ] 用 `code-review-checklist` 过了一遍
 - [ ] 用 `commit-message` 生成了 commit 信息
 

@@ -121,8 +121,8 @@ import { MyButton } from '@pkg/ui' // 或 @pkg/core
 
 - **基础 UI**：`.opencode/skills/css-variable-reference` 涉及的 `ice-` 前缀组件
 - **业务通用**：`@pkg/core` 下的 `useSearchTable` 组件：
-  - [packages/core/src/components/search-table/table.tsx](file:///Z:/frontAndBehind/frontApps/packages/core/src/components/search-table/table.tsx)
-  - [packages/core/src/components/search-table/filter.tsx](file:///Z:/frontAndBehind/frontApps/packages/core/src/components/search-table/filter.tsx)
+  - [packages/core/src/components/search-table/table.tsx](../../frontApps/packages/core/src/components/search-table/table.tsx)
+  - [packages/core/src/components/search-table/filter.tsx](../../frontApps/packages/core/src/components/search-table/filter.tsx)
 
 ### ❌ 反例
 

@@ -13,7 +13,7 @@ import { Op } from 'sequelize'
 import ShareItem from '@/schema/share/ShareItem'
 import { metaMatchService } from '@/service/Share/MetaMatchService'
 import { shareItemService } from '@/service/Share/ItemService'
-import { cleanTitle } from './cleanTitle'
+import { cleanTitle, normalizeMatchQuery } from './cleanTitle'
 import { detailOnlyLogger } from '@/config/log4j'
 
 import type { ItemKind } from '@/schema/share/ShareItem'
@@ -94,8 +94,8 @@ function acceptable(q: string, itemYear: number | null, cand: SearchCandidate): 
 
 /** 源优先级（kind → 依次验收的候选源；2026-10-09 书籍接豆瓣——中文书覆盖天花板，bangumi 补漫画/轻小说） */
 const SOURCE_ORDER: Record<string, string[]> = {
-  movie: ['tmdb', 'douban', 'youku', 'bangumi'],
-  tv: ['tmdb', 'douban', 'youku', 'bangumi'],
+  movie: ['tmdb', 'douban', 'youku', 'bangumi', 'hongguo'],
+  tv: ['tmdb', 'douban', 'youku', 'bangumi', 'hongguo'],
   book: ['douban', 'googlebooks', 'bangumi'],
   game: ['game']
 }
@@ -104,10 +104,21 @@ export class ItemAutoMatchService {
   /** 搜索源整体不可达（本轮中断信号：WAN 抖动/代理故障是分钟级窗口，ride through 后下轮再来） */
   private static readonly SOURCES_DOWN = 'SOURCES_DOWN'
 
-  /** 查询词序列：清洗主词 → 首 CJK 段 → 英文段 → 首英文词（去重、过门槛） */
+  /** 查询词序列：清洗主词 → 净化查询词/剥前缀变体 → 首 CJK 段 → 英文段 → 首英文词（去重、过门槛） */
   private buildQueries(item: { title: string }): string[] {
     const c = cleanTitle(item.title)
-    return [...new Set([c.main, firstCjkSeg(c.main), c.english, firstLatinWord(c.main)])].filter(queryValid)
+    const n = normalizeMatchQuery(item.title)
+    return [
+      ...new Set([
+        c.main,
+        n.query,
+        n.prefixVariant,
+        firstCjkSeg(c.main),
+        firstCjkSeg(n.query),
+        c.english,
+        firstLatinWord(c.main)
+      ])
+    ].filter((q): q is string => Boolean(q) && queryValid(q))
   }
 
   private async searchAll(q: string): Promise<Record<string, { results: SearchCandidate[]; ok: boolean }>> {
@@ -138,8 +149,16 @@ export class ItemAutoMatchService {
       if (!anyOk) throw new Error(ItemAutoMatchService.SOURCES_DOWN)
       for (const src of SOURCE_ORDER[item.kind] ?? []) {
         for (const cand of results[src]?.results ?? []) {
-          if (item.kind === 'movie' && cand.mediaType !== 'movie') continue
-          if (item.kind === 'tv' && cand.mediaType !== 'tv') continue
+          const typeMismatch =
+            (item.kind === 'movie' && cand.mediaType !== 'movie') ||
+            (item.kind === 'tv' && cand.mediaType !== 'tv')
+          // 未命中前的占位条目类型可能被写成 movie；跨类型候选只在标题精确等值时放行，
+          // 避免「电影占位 → 同名剧集」宽松互含误配。
+          if (typeMismatch) {
+            const nq = norm(q)
+            const exact = nq === norm(cand.title) || nq === norm(cand.originalTitle ?? '')
+            if (!exact) continue
+          }
           if (acceptable(q, c.year, cand)) {
             return { hit: true as const, query: q, cand }
           }
@@ -198,7 +217,8 @@ export class ItemAutoMatchService {
         posterPath: m.posterPath,
         overview: m.overview,
         voteAverage: m.voteAverage,
-        genres: m.genres
+        genres: m.genres,
+        kind: m.mediaType
       })
       return { hit: true, source: m.source, externalId: m.externalId, metaTitle: m.title }
     }

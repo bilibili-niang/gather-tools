@@ -1,3 +1,9 @@
+/**
+ * 搜索接口配置页
+ * 路由：/setting/search-provider
+ * 职责：管理网盘爬取使用的搜索供应商配置
+ * 子组件：SearchProviderManager
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from "vue-i18n";
 import type { RouteMeta } from '@/router/routeMeta'

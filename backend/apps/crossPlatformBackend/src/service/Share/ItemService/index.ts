@@ -569,6 +569,7 @@ export default class ShareItemService {
       overview?: string | null
       voteAverage?: number | null
       genres?: string[] | null
+      kind?: string
     }
   ): Promise<'upgraded' | 'noop'> {
     const row = await ShareItem.findByPk(tItemId)
@@ -576,7 +577,7 @@ export default class ShareItemService {
     const seasonNumber = Number(row.seasonNumber) > 0 ? Number(row.seasonNumber) : 0
     const targetId = await this.resolveItem({
       title: normTitle(match.title),
-      kind: String(row.kind),
+      kind: String(match.kind || row.kind),
       seasonNumber,
       externalSource: toExternalSource(match.externalSource),
       externalId: String(match.externalId),

@@ -135,6 +135,19 @@
 				&.view-transition-wrapper--fill {
 					flex: 1;
 					min-height: 0;
+					/* 锁高模式下表格填满卡片，底部留白只需呼吸量即可。
+					 * 默认卡片/表体/表格内层各有纵向 padding，叠加后表格末行到卡片底约 36px，
+					 * 在填满视口的列表页显得过空。仅在 --fill 下收窄，普通页面与 modal 不受影响。
+					 * 注：st-table 的 chrome 扣减为实测计算，padding 变化后限高会自动重算填满。 */
+					padding-bottom: calc(var(--spacing) * 2);
+
+					.st-body {
+						padding-bottom: var(--spacing);
+					}
+
+					.st-table-inner {
+						padding-bottom: 0;
+					}
 				}
 
 				/* 整页布局下重置卡片视觉，等价于切换到 .ice-surface-card--ghost；

@@ -141,9 +141,9 @@ import { ElButton } from 'element-plus'
 ## 真实范例
 
 ### ✅ 好例
-- [packages/ui/src/index.ts](file:///Z:/frontAndBehind/frontApps/packages/ui/src/index.ts) — 包导出
-- [packages/core/src/index.ts](file:///Z:/frontAndBehind/frontApps/packages/core/src/index.ts) — 包导出
-- [packages/styles/src/variables/index.scss](file:///Z:/frontAndBehind/frontApps/packages/styles/src/variables/index.scss) — SCSS 暴露
+- [packages/ui/src/index.ts](../../frontApps/packages/ui/src/index.ts) — 包导出
+- [packages/core/lib.ts](../../frontApps/packages/core/lib.ts) — 包导出
+- [packages/styles/src/variables/index.scss](../../frontApps/packages/styles/src/variables/index.scss) — SCSS 暴露
 
 ### ❌ 反例
 

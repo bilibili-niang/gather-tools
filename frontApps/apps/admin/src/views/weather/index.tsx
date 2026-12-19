@@ -1,3 +1,10 @@
+/**
+ * 实时天气预报页
+ * 路由：/weather
+ * 职责：定位或选择城市、加载预报、展开每日分时预览并跳转天气详情
+ * 子组件：LandingHeader、WeatherHero、CitySwitcher、WeatherDayCard
+ * 数据源：fetchWeatherForecast、CHINA_CITIES、DEFAULT_LOCATION
+ */
 import { computed, defineComponent, onMounted, ref, watch } from 'vue'
 import { useI18n } from "vue-i18n";
 import { useRouter } from 'vue-router'
@@ -31,6 +38,8 @@ export default defineComponent({
     const expandedDate = ref<string | null>(null)
     const isSwitchingCity = ref(false)
 
+    // ---- 页面状态：加载、错误、天气数据、当前城市、展开日期与城市切换态 ----
+
     const { observeElements } = useScrollAnimation()
     const { animate } = useGsapList('.weather-day-card', {
       duration: 0.55,
@@ -38,8 +47,10 @@ export default defineComponent({
       ease: 'power2.out'
     })
 
+    // ---- 派生天气数据 ----
     const todayWeather = computed(() => weatherData.value?.daily?.[0] || null)
 
+    // ---- 定位结果与内置城市匹配 ----
     const findNearestCity = (latitude: number, longitude: number) => {
       const distance = (cityLat: number, cityLng: number) => {
         const dx = cityLat - latitude
@@ -76,6 +87,7 @@ export default defineComponent({
       })
     }
 
+    // ---- 天气数据读取 ----
     const loadWeather = async (latitude: number, longitude: number, isSwitch = false) => {
       loading.value = true
       if (!isSwitch) {
@@ -97,6 +109,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 城市切换与重试 ----
     const switchCity = async (city: (typeof CHINA_CITIES)[number]) => {
       if (selectedCity.value.name === city.name) return
       selectedCity.value = city
@@ -116,6 +129,7 @@ export default defineComponent({
       expandedDate.value = expandedDate.value === date ? null : date
     }
 
+    // ---- 跳转单日天气详情 ----
     const goToDetail = (date: string) => {
       router.push({
         path: '/weather/detail',
@@ -141,6 +155,7 @@ export default defineComponent({
       }
     )
 
+    // ---- 渲染区块：首屏、城市切换、加载/错误态、每日天气卡片 ----
     return () => (
       <div class="weather-page">
         <LandingHeader />

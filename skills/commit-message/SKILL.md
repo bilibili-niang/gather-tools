@@ -1,6 +1,6 @@
 ---
 name: commit-message
-description: 生成 conventional commit 提交信息。Invoke when 用户说"提交"/"commit"/"生成 commit 信息"/"提交信息". 输出 message 草稿,**不自动执行 git commit**。粒度建议按主题拆分,不堆叠多个不相关改动。
+description: 生成 conventional commit 提交信息。Invoke when 用户说"提交"/"commit"/"生成 commit 信息"/"提交信息". 输出 message 草稿,**不自动执行 git commit**。粒度建议按主题拆分,不堆叠多个不相关改动,且不携带凭据或个人信息。
 ---
 
 # commit-message（提交信息生成）
@@ -88,6 +88,7 @@ description: 生成 conventional commit 提交信息。Invoke when 用户说"提
 - [ ] scope 准确（具体到模块）
 - [ ] description ≤ 72 字符、祈使句
 - [ ] body 解释"为什么"（不解释"改了什么"）
+- [ ] 提交信息无凭据、账号、token、服务器地址、私人路径或个人信息
 - [ ] 按主题拆 commit（不堆叠）
 
 ## 真实范例
@@ -142,3 +143,5 @@ git commit -m "<message>"
 
 **不**自动执行 `git commit`。**不**自动 push。**不**自动 amend。
 只生成 message 草稿 + 文件列表，等用户手动执行。
+
+提交信息同样是公开仓库材料，禁止写入：密码、secret、token、API Key、服务器 IP、内部域名、SSH 地址、私人机器路径、账号口令、联系方式。需要说明环境时只写“开发环境”“生产环境”“本地回环示例”。

@@ -1,6 +1,6 @@
 ---
 name: requirement-review
-description: 审查需求文档的完整性与可实现性。Invoke when 用户提交需求文档 or 说"审查需求"/"需求评审". 检查清单: 背景目标、数据模型、API 契约、UI/UX、边界场景、依赖、风险、验收标准。
+description: 审查需求文档的完整性与可实现性。Invoke when 用户提交需求文档 or 说"审查需求"/"需求评审". 检查清单: 背景目标、数据模型、API 契约、UI/UX、边界场景、依赖、风险、验收标准、公开仓库隐私脱敏。
 ---
 
 # requirement-review（需求文档审查）
@@ -19,8 +19,9 @@ description: 审查需求文档的完整性与可实现性。Invoke when 用户�
 ## Source of truth
 
 - `skills/requirement-writing`（写作规范）
+- `skills/docs-convention`（公开仓库隐私红线）
 
-## 9 项必查（Must Check）
+## 必查项（Must Check）
 
 ### 1. 背景与目标
 
@@ -83,6 +84,14 @@ description: 审查需求文档的完整性与可实现性。Invoke when 用户�
 - [ ] 性能指标明确
 - [ ] 文档/测试/部署要求
 
+### 10. 隐私与公开化
+
+- [ ] 无真实账号、密码、token、API Key、secret、私钥
+- [ ] 无服务器 IP、内部域名、SSH 地址、部署目录、私人机器路径
+- [ ] 无手机号、邮箱、真实姓名、私人账号、私人仓库链接
+- [ ] 日志、请求头、截图已移除认证信息和用户资料
+- [ ] 示例配置只写环境变量名和占位符，不贴真实值
+
 ## 跨文档一致性
 
 - [ ] 与现有架构一致（不引入新的"轮子"）
@@ -119,7 +128,8 @@ description: 审查需求文档的完整性与可实现性。Invoke when 用户�
 
 ## Checklist
 
-- [ ] 9 项必查全部过
+- [ ] 必查项全部过
+- [ ] 隐私与公开化检查通过
 - [ ] 跨文档一致性确认
 - [ ] 可实现性确认
 - [ ] 风险等级评估

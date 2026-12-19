@@ -1,3 +1,10 @@
+/**
+ * 分享详情页
+ * 路由：/share/detail/:id
+ * 职责：单条网盘资源详情展示、访问入口、举报入口与管理员操作
+ * 子组件：MediaMetaCard、MediaPosterCard、ResourceAccessCard、ShareReportModal、ContentList、RelatedResources
+ * 数据源：分享详情、访问上报等分享域接口
+ */
 import { computed, defineAsyncComponent, defineComponent, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { Button, Empty, Icon, message } from "@pkg/ui";

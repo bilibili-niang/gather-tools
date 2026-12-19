@@ -1,6 +1,38 @@
 // AI 答题记录后台页（views/ai-quiz）专属样式
 // 完整类名 + CSS 变量，暗色模式自动适配（style-writing 规范）
 
+/* 布局高度机制照抄 share/items 先例（routeMeta.fillHeight + st-* 稳定化链）：
+ * 卡片锁到视口高后由根 div 提供确定高度，长数据走 SearchTable 表体内部滚动。
+ * 本页未传 className，链挂在根 div 上即可命中其内部 st-* 节点 */
+.ai-quiz-records {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
+}
+
 .ai-quiz-records__link {
   color: var(--ice-color-primary);
   cursor: pointer;

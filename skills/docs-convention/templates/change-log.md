@@ -1,7 +1,9 @@
 # <改动名称>改动记录
+> 公开仓库脱敏：禁止填写真实凭据、账号密码、服务器 IP、内部域名、个人信息、Cookie/Token、敏感日志或截图。
+> 作者/负责人使用角色或占位符，不写真实姓名。
 
 > 日期：YYYY-MM-DD
-> 作者：<姓名>
+> 作者：<角色或 AI 助手>
 > 关联需求：[<需求文档名>](./xxx需求.md)（如适用）
 > 关联任务 / Issue：<链接>（如适用）
 
@@ -24,13 +26,13 @@
 
 ### 3.1 <改动点 1>
 
-- 文件：[path/to/file.ts](file:///Z:/frontAndBehind/path/to/file.ts#L行号-L行号)
+- 文件：[path/to/file.ts](path/to/file.ts#L行号-L行号)
 - 改动前（简述）：
 - 改动后（简述）：
 
 ### 3.2 <改动点 2>
 
-- 文件：[path/to/file.ts](file:///Z:/frontAndBehind/path/to/file.ts#L行号-L行号)
+- 文件：[path/to/file.ts](path/to/file.ts#L行号-L行号)
 - 说明：
 
 ## 4. 改动作用

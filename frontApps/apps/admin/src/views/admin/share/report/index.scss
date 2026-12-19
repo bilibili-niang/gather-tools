@@ -1,6 +1,33 @@
 // 后台侵权投诉列表页样式
+/* 布局高度机制照抄 share/items 先例（routeMeta.fillHeight + st-* 稳定化链）：
+ * 卡片锁到视口高后由 st-wrapper 提供确定高度，长数据走 SearchTable 表体内部滚动 */
 .admin-share-report-list {
-  // useSearchTable 通用布局由 @pkg/core 提供，这里只补页面级微调
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
 }
 
 // ========== 批量处理条（与资源列表 admin-share-batch-bar 同构，2026-10-10） ==========

@@ -1,6 +1,6 @@
 ---
 name: docs-convention
-description: 项目所有文档类型（需求/设计/改动记录/bug 调查/实施记录）的存放规范与写法。Invoke when 写/审/查项目任何 .docs/ 下的文档,或用户说"写文档"/"改文档"/"补文档". 集中说明路径约定、命名、必填内容,具体类型加载对应 skill (requirement-writing/bug-investigation)。
+description: 项目所有文档类型（需求/设计/改动记录/bug 调查/实施记录）的存放规范与写法。Invoke when 写/审/查项目任何 .docs/ 下的文档,或用户说"写文档"/"改文档"/"补文档". 集中说明路径约定、命名、必填内容与公开仓库隐私脱敏,具体类型加载对应 skill (requirement-writing/bug-investigation)。
 ---
 
 # docs-convention（项目文档规范）
@@ -59,12 +59,12 @@ description: 项目所有文档类型（需求/设计/改动记录/bug 调查/�
 
 | 文档类型 | 触发场景 | 模板文件 | 对应 skill |
 |---------|---------|---------|-----------|
-| **需求文档** | 新功能/新页面/大改 | [templates/requirement.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/requirement.md) | `requirement-writing` |
-| **设计文档** | 涉及架构/技术选型/复杂逻辑 | [templates/design.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/design.md) | `docs-convention`（本 skill） |
-| **改动记录** | 改完代码后，留痕 | [templates/change-log.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/change-log.md) | `docs-convention`（本 skill） |
-| **bug 调查** | 复杂 bug 调查过程 | [templates/bug-investigation.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/bug-investigation.md) | `bug-investigation` |
-| **实施记录** | 阶段性实施（重构/迁移/上线） | [templates/implementation.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/implementation.md) | `docs-convention`（本 skill） |
-| **方案/调研** | 调研某项技术/库 | [templates/research.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/research.md) | `docs-convention`（本 skill） |
+| **需求文档** | 新功能/新页面/大改 | [templates/requirement.md](templates/requirement.md) | `requirement-writing` |
+| **设计文档** | 涉及架构/技术选型/复杂逻辑 | [templates/design.md](templates/design.md) | `docs-convention`（本 skill） |
+| **改动记录** | 改完代码后，留痕 | [templates/change-log.md](templates/change-log.md) | `docs-convention`（本 skill） |
+| **bug 调查** | 复杂 bug 调查过程 | [templates/bug-investigation.md](templates/bug-investigation.md) | `bug-investigation` |
+| **实施记录** | 阶段性实施（重构/迁移/上线） | [templates/implementation.md](templates/implementation.md) | `docs-convention`（本 skill） |
+| **方案/调研** | 调研某项技术/库 | [templates/research.md](templates/research.md) | `docs-convention`（本 skill） |
 
 ## 必填内容（所有文档通用）
 
@@ -77,6 +77,40 @@ description: 项目所有文档类型（需求/设计/改动记录/bug 调查/�
 - [ ] **关键内容**（按类型填章节）
 - [ ] **风险/影响面**（如有）
 - [ ] **后续行动**（下一步 todo 或链接）
+
+## 公开仓库文档隐私红线
+
+本仓库公开入库，所有 `.docs/`、`skills/`、README、代码注释、Swagger 描述和提交信息都按公开材料处理。写文档时必须先剥离敏感值，再入库。
+
+### 禁止写入
+
+| 类别 | 禁止内容 |
+|------|---------|
+| 凭据密钥 | 密码、secret、token、API Key、Access Key、私钥、JWT、HMAC 密钥、OAuth client secret |
+| 基础设施 | 真实服务器 IP、内部域名、SSH/RDP 地址、隧道地址、部署目录、云控制台链接、内部端口拓扑 |
+| 个人信息 | 真实姓名、手机号、邮箱、员工编号、私人账号、私人仓库链接、本机用户名 |
+| 生产运维数据 | 账号 hash、数据库 schema 审计、备份路径、密钥前缀、回滚点、生产探测结果、内部日志 |
+| 用户业务数据 | 简历、联系方式、聊天记录、上传文件、订单、搜索记录、真实账号资料 |
+| 调试敏感片段 | 带认证头的请求、完整 Cookie、Set-Cookie、业务 token、ticket、内部错误堆栈、数据库连接错误 |
+
+### 可以写入
+
+- 环境变量名、字段名、公开接口路径、已公开产品域名；
+- 本地回环示例：`localhost`、`127.0.0.1`、`<后端端口>`；
+- 占位符：`<本地测试账号>`、`<本地测试密码>`、`<示例 clientId>`；
+- 错误类型、功能范围、验收口径和可公开的架构关系。
+
+### 脱敏规则
+
+- 账号、口令、token、API Key 一律用占位符，不写真实值；
+- 日志、请求响应、网络记录必须移除 `Authorization`、`Cookie`、`Set-Cookie`、`Blade-Auth`、业务 token、ticket、state；
+- 截图需隐藏地址栏、账号、头像、手机号、邮箱和用户资料；
+- 代码块只贴结构、类型和路径，真实配置只保留在本地私有环境；
+- 密钥轮换、服务器审计、备份策略、生产探测等敏感运维材料只留本地，不生成可入库文档。
+
+### 作者与负责人
+
+公开文档头部不写真实姓名、手机号、邮箱。用角色或占位符，例如：`<管理员侧需求>`、`<AI 助手>`、`<本地测试账号>`。
 
 ## 文档生命周期
 
@@ -93,9 +127,9 @@ description: 项目所有文档类型（需求/设计/改动记录/bug 调查/�
 ## 文档互引规范
 
 - 用相对路径 + `#锚点` 引用同目录其他文档
-- 例：`详见 [角色管理功能设计.md](角色管理功能设计.md#架构图)`
-- 跨日期目录：`详见 [../06-10/旧方案.md](../06-10/旧方案.md)`
-- 引用代码：使用 `file:///...` 绝对路径
+- 例：`详见 角色管理功能设计.md#架构图`
+- 跨日期目录：`详见 ../06-10/旧方案.md`
+- 引用代码：使用仓库相对路径，或标注 `<repo-root>/<路径>`，不写本机绝对路径
 
 ## AI 工作流
 
@@ -110,7 +144,7 @@ description: 项目所有文档类型（需求/设计/改动记录/bug 调查/�
 
 ### 写改动记录（最常见）
 
-1. 用 [templates/change-log.md](file:///Z:/frontAndBehind/skills/docs-convention/templates/change-log.md)
+1. 用 [templates/change-log.md](templates/change-log.md)
 2. 必填：背景、改动文件、关键代码位置、改动作用、风险、验证方式
 3. **不需要**走 review
 
@@ -166,12 +200,15 @@ description: 项目所有文档类型（需求/设计/改动记录/bug 调查/�
 - [ ] 必填内容齐全（标题/日期/背景/结论/风险/后续）
 - [ ] 状态字段在头部 metadata
 - [ ] 文档间互引用了相对路径
+- [ ] 已检查无凭据、个人信息、服务器情报、敏感日志或截图
+- [ ] 账号、口令、token、内部地址均为占位符或本地回环示例
+- [ ] 敏感运维材料未入库
 - [ ] 写完走对应 review（如适用）
 
 ## 真实范例
 
-项目根 `.docs/06-15/` 下已存在的文档：
+项目根 `.docs/12-17/` 下已存在的文档：
 
-- [ai-rules-skills-重构方案.md](file:///Z:/frontAndBehind/.docs/06-15/ai-rules-skills-重构方案.md)
+- [GitHub双环境登录方案.md](../../.docs/12-17/GitHub双环境登录方案.md)
   - **符合**规范：日期子目录、中文名、背景/方案/风险齐全
-  - **缺失**：状态字段（建议加"已批准"）
+  - 入库前需确认无真实凭据、token、服务器情报或个人信息

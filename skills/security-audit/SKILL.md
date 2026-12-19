@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: 安全审计。代码漏洞扫描、敏感信息检测、依赖 CVE 检查、OWASP Top 10 审查。覆盖前后端。
+description: 安全审计。代码漏洞扫描、敏感信息检测、依赖 CVE 检查、OWASP Top 10 审查与公开产物脱敏复核。覆盖前后端。
 ---
 
 # 安全审计
@@ -42,8 +42,10 @@ grep -rn "secret.*=.*['\"]" --include="*.ts" --include="*.js" src/
 ```
 
 **本项目已知硬编码**（测试环境，生产需改）：
-- `backend/apps/crossPlatformBackend/.env.development` → `DATABASE_PASSWORD=123456`
-- `AGENTS.md` → 测试账号 admin/123456
+- `backend/apps/crossPlatformBackend/.env.development` → 本地开发数据库口令，真实值不写入公开文档
+- `AGENTS.md` → 本地测试账号口令示例，应统一改为占位符
+
+审计报告只记录风险类型、文件位置和修复方向，不贴出密码、secret、token、连接串或其他敏感值。
 
 ### 3. OWASP Top 10 审查
 
@@ -74,6 +76,8 @@ grep -rn "secret.*=.*['\"]" --include="*.ts" --include="*.js" src/
 - 是否有暴力破解防护（rateLimit 中间件已配置）
 
 ### 5. 输出格式
+
+公开审计报告不得泄露凭据、账号、token、服务器情报、个人信息或完整敏感日志；敏感值用占位符替代。
 
 ```
 安全审计报告

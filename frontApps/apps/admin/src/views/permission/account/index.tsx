@@ -1,3 +1,10 @@
+/**
+ * 账号管理页面
+ * 路由：/permission/account
+ * 职责：装配账号管理权限码与路由元信息，实际列表与操作界面由 @pkg/core AccountPage 提供
+ * 上游组件：@pkg/core AccountPage
+ * 权限码：PERMISSION_CODES.PERMISSION_ACCOUNT
+ */
 import { defineComponent } from 'vue'
 import type { RouteMeta } from '@/router/routeMeta'
 import { PERMISSION_CODES } from '@zandian/contracts'

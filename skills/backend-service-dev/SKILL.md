@@ -218,8 +218,8 @@ service/
 
 ### ✅ 好例
 
-- [backend/apps/crossPlatformBackend/src/service/UserService/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/service/UserService/index.ts) — 完整 Service 示例
-- [backend/apps/crossPlatformBackend/src/service/PermissionService/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/service/PermissionService/index.ts) — 复杂的权限 Service
+- [backend/apps/crossPlatformBackend/src/service/UserService/index.ts](../../backend/apps/crossPlatformBackend/src/service/UserService/index.ts) — 完整 Service 示例
+- [backend/apps/crossPlatformBackend/src/service/PermissionService/index.ts](../../backend/apps/crossPlatformBackend/src/service/PermissionService/index.ts) — 复杂的权限 Service
 
 ### ❌ 反例
 

@@ -1,6 +1,6 @@
 ---
 name: backend-swagger-doc
-description: Swagger API 文档编写规范。Invoke when 用户说"swagger"/"接口文档"/"tags分组"/"api文档". 覆盖: routeConfig tags/summary/description、@responses 响应类型、参数说明。
+description: Swagger API 文档编写规范。Invoke when 用户说"swagger"/"接口文档"/"tags分组"/"api文档". 覆盖: routeConfig tags/summary/description、@responses 响应类型、参数说明与公开仓库脱敏。
 ---
 
 # backend-swagger-doc（Swagger API 文档规范）
@@ -20,6 +20,17 @@ description: Swagger API 文档编写规范。Invoke when 用户说"swagger"/"�
 
 - `backend/apps/crossPlatformBackend/src/controller/` — 参考项目
 - `backend/apps/crossPlatformBackend/src/controller/User/index.ts` — 用户接口
+
+## 公开仓库脱敏要求
+
+Swagger 描述、参数说明和响应示例会随仓库公开，禁止写入：
+
+- 真实账号、密码、token、API Key、secret；
+- 内部服务器地址、数据库连接串、私人机器路径；
+- 测试账号口令组合、个人联系方式、用户资料；
+- 真实请求头中的认证值。
+
+示例只写字段名、类型、约束和公开接口路径；需要演示账号时使用 `<本地测试账号>`、`<本地测试密码>` 占位符。
 
 ## 核心概念
 
@@ -289,9 +300,10 @@ export { UserController }
 - [ ] tags 与 Controller 目录对应
 - [ ] summary 用简洁中文描述
 - [ ] 复杂接口补充 description
+- [ ] 文档无真实账号、口令、token、内部地址或个人信息
 - [ ] 接口访问 `/swagger-html` 验证显示效果
 
 ## 真实范例
 
-- [backend/apps/crossPlatformBackend/src/controller/User/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/controller/User/index.ts) — 完整 Swagger 文档
-- [backend/apps/crossPlatformBackend/src/controller/Role/index.ts](file:///Z:/notebook/apiTemp/backend/apps/crossPlatformBackend/src/controller/Role/index.ts) — 角色管理接口
+- [backend/apps/crossPlatformBackend/src/controller/User/index.ts](../../backend/apps/crossPlatformBackend/src/controller/User/index.ts) — 完整 Swagger 文档
+- [backend/apps/crossPlatformBackend/src/controller/Role/index.ts](../../backend/apps/crossPlatformBackend/src/controller/Role/index.ts) — 角色管理接口

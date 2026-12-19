@@ -98,9 +98,9 @@ http://localhost:30033/swagger-html
 
 仓库配置了 `.github/workflows/backend-deploy.yml`，push `main` 分支后自动执行：
 
-1. scp `backend/` 到服务器 `/opt/projects/frontAndBehind/backend`
+1. 将 `backend/` 同步到生产部署目录（目录见本地私有运维台账）
 2. 服务器执行 `pnpm install --frozen-lockfile=false`
-3. `docker restart admin-prod` 重启服务容器（Node 进程启动时加载代码，不重启容器则部署不生效）
+3. 重启 `admin-prod` 服务容器（Node 进程启动时加载代码，不重启容器则部署不生效）
 
 ## 常用命令
 

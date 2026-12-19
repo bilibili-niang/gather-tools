@@ -52,7 +52,12 @@ export default defineComponent({
     onMounted(() => {
       resize()
       resizeObserver.value = new ResizeObserver(resize)
-      resizeObserver.value.observe(containerRef.value!)
+      // 必须监听 host（st-table-inner）而非 containerRef（内层 st-table-area）：
+      // 内层 area 的高度由 heightRef 自己撑起，视口/布局变化时其尺寸恒定，
+      // Observer 收不到通知 → limit 卡死在首屏值（拖窗口/分屏后表格错位留白）。
+      // host 的高度由 flex 从视口派生，不受 heightRef 影响，监听它不会正反馈。
+      // 与 resize() 内 host 的定义保持一致。
+      resizeObserver.value.observe(containerRef.value?.parentElement ?? containerRef.value!)
     })
     onBeforeUnmount(() => {
       resizeObserver.value?.disconnect()

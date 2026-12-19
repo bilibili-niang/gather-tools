@@ -24,7 +24,8 @@ export const routeMeta: RouteMeta = {
   title: '市场新闻',
   order: 40,
   requiresAuth: true,
-  role: 'admin'
+  role: 'admin',
+  fillHeight: true
 }
 
 export default defineComponent({

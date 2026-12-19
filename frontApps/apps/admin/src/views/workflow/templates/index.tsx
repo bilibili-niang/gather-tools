@@ -20,7 +20,8 @@ export const routeMeta: RouteMeta = {
   title: "邮件模板库",
   order: 3,
   requiresAuth: true,
-  role: "admin"
+  role: "admin",
+  fillHeight: true
 };
 
 /** useCrud 表单值：variables 表单态为「名称|说明」行文本，提交/回显时与数组互转 */

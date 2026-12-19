@@ -1,8 +1,9 @@
 /**
- * Share Home - C 端首页（搜索 + 筛选 + 作品聚合列表）
- *
- * 仅作品聚合视图（同 tmdbId 聚合为作品卡，WorkCardItem 卡片视觉）；
- * 筛选/排序/搜索直接刷新作品列表
+ * 资源分享首页
+ * 路由：/share/home
+ * 职责：搜索、筛选、排序与作品聚合列表展示
+ * 子组件：WorkCardItem、LandingHeader、WorkTmdbRematchModal
+ * 数据源：作品列表、平台选项、标签选项等分享域接口
  */
 
 import {

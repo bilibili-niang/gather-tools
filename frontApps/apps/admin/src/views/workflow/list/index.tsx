@@ -28,7 +28,8 @@ export const routeMeta: RouteMeta = {
   order: 1,
   icon: "Workflow",
   requiresAuth: true,
-  role: "admin"
+  role: "admin",
+  fillHeight: true
 };
 
 export default defineComponent({

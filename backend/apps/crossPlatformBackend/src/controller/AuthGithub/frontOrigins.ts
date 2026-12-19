@@ -17,17 +17,31 @@ export const KNOWN_FRONT_ORIGINS: ReadonlySet<string> = new Set([
   'https://zandian.fight4beauty.com',
 ])
 
-/** GitHub OAuth 回调可接受的后端/前端代理域。旧 api 域隧道已废弃，不再作为兜底。 */
+/** GitHub OAuth 回调可接受的生产后端/前端代理域。旧 api 域隧道已废弃，不再作为兜底。 */
 export const KNOWN_CALLBACK_ORIGINS: ReadonlySet<string> = new Set([
   'https://www.fight4beauty.com',
   'https://zandian.fight4beauty.com',
   'https://play.fight4beauty.com',
 ])
 
+/** 本地开发回环地址。仅允许在开发链路生成本地回调，生产白名单不放宽。 */
+const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1'])
+const WEB_PROTOCOLS = new Set(['http:', 'https:'])
+
 /** 仅用于白名单校验的最小配置形状（避免 controller 全量配置类型依赖） */
 export interface FrontOriginConf {
   frontendBase: string
   callbackBase?: string
+}
+
+/** 判断 URL 是否为本机回环开发地址（localhost / 127.0.0.1，http/https）。 */
+export function isLocalOriginUrl(input: string | URL): boolean {
+  try {
+    const url = typeof input === 'string' ? new URL(input) : input
+    return WEB_PROTOCOLS.has(url.protocol) && LOCAL_HOSTNAMES.has(url.hostname)
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -42,33 +56,51 @@ export function resolveFrontOrigin(conf: FrontOriginConf, front?: unknown): stri
     const url = new URL(front)
     const origin = url.origin
     const baseOrigin = conf.frontendBase ? new URL(conf.frontendBase).origin : ''
-    if (KNOWN_FRONT_ORIGINS.has(origin) || origin === baseOrigin || url.hostname === 'localhost' || url.hostname === '127.0.0.1') return url.href
+    const isAllowed = KNOWN_FRONT_ORIGINS.has(origin) || origin === baseOrigin || isLocalOriginUrl(url)
+    return isAllowed ? url.href : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** 解析配置中的回调域。生产域始终放行；本地域只有显式 `allowLocal` 时放行。 */
+export function resolveCallbackOrigin(
+  raw?: string,
+  options: { allowLocal?: boolean } = {},
+): string | undefined {
+  if (!raw) return undefined
+  try {
+    const url = new URL(raw)
+    if (KNOWN_CALLBACK_ORIGINS.has(url.origin)) return url.origin
+    if (options.allowLocal && isLocalOriginUrl(url)) return url.origin
   } catch {
     return undefined
   }
   return undefined
 }
 
-/** 解析配置中的回调域，只允许已知生产域；非法配置回落后端直连域。 */
-export function resolveCallbackOrigin(raw?: string): string | undefined {
-  if (!raw) return undefined
+/** 校验保存配置的前端基址：必须是合法 http(s) 地址；本地回环仅在 `allowLocal` 时放行。 */
+export function isValidFrontendBase(raw: unknown, options: { allowLocal?: boolean } = {}): raw is string {
+  if (typeof raw !== 'string' || !raw.trim()) return false
   try {
-    const url = new URL(raw)
-    return KNOWN_CALLBACK_ORIGINS.has(url.origin) ? url.origin : undefined
+    const url = new URL(raw.trim())
+    if (!WEB_PROTOCOLS.has(url.protocol)) return false
+    if (isLocalOriginUrl(url)) return !!options.allowLocal
+    return url.hostname.includes('.')
   } catch {
-    return undefined
+    return false
   }
 }
 
 /**
  * 生成 GitHub OAuth 回调地址。优先复用白名单内的发起前端域（经同源代理回到后端），
- * 本地开发或未知来源回落配置 callbackBase，再兜底 play 直连域。
+ * 本地开发域同域回调；未知来源回落配置 callbackBase，再兜底 play 直连域。
  */
 export function resolveCallbackUrl(conf: FrontOriginConf, front?: unknown): string {
   const resolvedFront = resolveFrontOrigin(conf, front)
   if (resolvedFront) {
     const frontUrl = new URL(resolvedFront)
-    if (KNOWN_CALLBACK_ORIGINS.has(frontUrl.origin)) {
+    if (KNOWN_CALLBACK_ORIGINS.has(frontUrl.origin) || isLocalOriginUrl(frontUrl)) {
       return `${frontUrl.origin}/api/auth/github/callback`
     }
   }

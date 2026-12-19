@@ -1,3 +1,10 @@
+/**
+ * 天气首屏主视觉
+ * 上游使用：views/weather/index.tsx
+ * 职责：展示城市、当日天气描述、温度概览与对应天气场景动画
+ * 子组件：LottieScene
+ * Props：cityName、today、timezone
+ */
 import { computed, defineComponent } from 'vue'
 import { useI18n } from "vue-i18n";
 import WeatherIcon from '@/components/weather/WeatherIcon'

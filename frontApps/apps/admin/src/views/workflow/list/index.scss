@@ -1,5 +1,37 @@
+/* 布局高度机制照抄 share/items 先例（routeMeta.fillHeight + st-* 稳定化链）：
+ * 根 div（workflow-list-page）与 st-wrapper（workflow-list）同名不同层，
+ * 两层都要建立 flex/min-height:0 链，否则高度基准断在根 div。
+ * 卡片锁到视口高后，长数据走 SearchTable 表体内部滚动，不撑高整页 */
+.workflow-list-page,
 .workflow-list {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  min-height: 0;
+}
+
+.workflow-list {
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
 }
 
 /* 运行入参弹窗（useModal rootClassName=workflow-run-input-modal）内的 RunPanel footer 需要与表单拉开间距 */

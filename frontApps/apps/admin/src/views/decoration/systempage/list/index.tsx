@@ -1,3 +1,10 @@
+/**
+ * 系统页面管理路由元信息
+ * 路由：/decoration/systempage/list
+ * 职责：声明菜单标题、权限码与缓存语义；实际组件由 router/auto.ts 从 @pkg/decoration 懒加载承接
+ * 承接组件：@pkg/decoration/system-list
+ * 权限码：PERMISSION_CODES.DECORATION_SYSTEMPAGE_LIST
+ */
 import type { RouteMeta } from '@/router/routeMeta'
 import { PERMISSION_CODES } from '@zandian/contracts'
 import { ROUTE_META_PURE } from '@pkg/core'

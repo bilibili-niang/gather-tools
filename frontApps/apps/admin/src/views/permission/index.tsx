@@ -1,3 +1,9 @@
+/**
+ * 权限管理分组页
+ * 路由：/permission
+ * 职责：权限域父级路由容器，承载账号、角色、权限点等子页面
+ * 渲染：RouterView
+ */
 import { defineComponent } from 'vue'
 import { RouterView } from 'vue-router'
 

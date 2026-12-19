@@ -17,6 +17,7 @@ import {
   type LlmProviderConfig
 } from '@/api/llm-provider'
 import type { RouteMeta } from '@/router/routeMeta'
+import './index.scss'
 
 export const routeMeta: RouteMeta = {
   title: 'AI 供应商',
@@ -24,7 +25,8 @@ export const routeMeta: RouteMeta = {
   keywords: ['AI 供应商', 'LLM', '智谱', 'StepFun', '工作流'],
   order: 11,
   requiresAuth: true,
-  role: 'admin'
+  role: 'admin',
+  fillHeight: true
 }
 
 export default defineComponent({
@@ -95,6 +97,7 @@ export default defineComponent({
 
     const { Table, refresh } = useSearchTable({
       key: 'llm-provider-list',
+      className: 'llm-provider-list',
       requestURL: '/api/llm/providers',
       table: () => ({
         columns: [

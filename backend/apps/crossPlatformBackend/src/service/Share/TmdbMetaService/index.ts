@@ -19,9 +19,10 @@ import { metaCacheService, metaCacheKeys } from '@/service/Share/MetaCacheServic
 import { BusinessError } from '@behind/utils'
 import CronConfigRepository from '@/repository/CronConfigRepository'
 import ShareRepository from '@/repository/ShareRepository'
-import { metaMatchStatusOf, type TmdbCredits, type TmdbMetaColumn } from '@/schema/share/Share'
+import { metaMatchStatusOf, type TmdbMetaColumn } from '@/schema/share/Share'
 import { probeShare } from '@/service/Share/LinkCheck/panShareProber'
 import { cleanName, dice, matchTitle } from '@/service/PanCrawl/search/titleMatcher'
+import { normalizeMatchQuery } from '@/service/Share/ItemAutoMatchService/cleanTitle'
 import { LINK_STATUS, NOT_FOUND_RETRY_MS } from '@/config/shareEnums'
 import { createShareTmdbEnrichEventKey } from '@/realtime/eventKey'
 import { SequentialItemJob, type JobStart, type JobState } from '../shared/SequentialItemJob'
@@ -365,7 +366,7 @@ export default class TmdbMetaService extends SequentialItemJob<TmdbEnrichJobStat
    * 后续所有同词富化无限复用，且手动重富化也绕不开。默认 false 保持旧行为。
    */
   async enrichByTitle(rawTitle: string, force = false): Promise<TmdbMetaColumn> {
-    const title = cleanTitle(rawTitle)
+    const title = normalizeMatchQuery(rawTitle).query || cleanTitle(rawTitle)
     const notFound: TmdbMetaColumn = {
       tmdbId: 0,
       source: 'tmdb',

@@ -1,3 +1,9 @@
+/**
+ * 夸克播放配置页
+ * 路由：/setting/quark-play
+ * 职责：配置夸克网盘在线播放所需的登录态，并展示配置状态与更新时间
+ * 数据源：夸克播放配置读取、保存接口
+ */
 import { defineComponent, ref, onMounted } from "vue";
 import { Button, message } from "@pkg/ui";
 import { formatDate } from '@pkg/core';
@@ -19,6 +25,7 @@ export default defineComponent({
   name: "QuarkPlaySetting",
   setup() {
     const { t } = useI18n();
+    // ---- 页面状态：配置状态、预览、更新时间、加载与保存态、待保存 cookie ----
     const configured = ref(false);
     const cookiePreview = ref("");
     const updatedAt = ref<string | null>(null);
@@ -26,6 +33,7 @@ export default defineComponent({
     const saving = ref(false);
     const cookieInput = ref("");
 
+    // ---- 配置读取 ----
     const fetchConfig = async () => {
       loading.value = true;
       try {
@@ -43,6 +51,7 @@ export default defineComponent({
     };
     onMounted(fetchConfig);
 
+    // ---- 保存登录态配置 ----
     const handleSave = async () => {
       if (!cookieInput.value.trim()) {
         message.warning("请先粘贴夸克整串 cookie");

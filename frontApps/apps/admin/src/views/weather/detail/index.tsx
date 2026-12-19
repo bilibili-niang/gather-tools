@@ -1,3 +1,10 @@
+/**
+ * 城市天气详情页
+ * 路由：/weather/detail
+ * 职责：按日期、城市与经纬度加载单日预报，展示温度曲线、天气指标与逐小时时间线
+ * 子组件：WeatherIcon
+ * 数据源：fetchWeatherForecast 及天气格式化、天气码映射工具
+ */
 import { computed, defineComponent, nextTick, onMounted, ref } from 'vue'
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from 'vue-router'
@@ -30,11 +37,15 @@ export default defineComponent({
     const error = ref<string | null>(null)
     const weatherData = ref<WeatherResponse | null>(null)
     const selectedDay = ref<DailyWeather | null>(null)
+
+    // ---- 页面状态：加载、错误、天气数据与选中日期 ----
     const { observeElements } = useScrollAnimation()
 
+    // ---- 路由查询参数派生 ----
     const date = computed(() => (route.query.date as string) || '')
     const cityName = computed(() => (route.query.city as string) || DEFAULT_LOCATION.name)
 
+    // ---- 天气数据读取 ----
     const loadWeather = async () => {
       if (!date.value) {
         error.value = t('weather.error.missingDate')
@@ -62,6 +73,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 逐小时数据与温度区间派生 ----
     const hourlyData = computed<HourlyWeather[]>(() => {
       if (!weatherData.value || !date.value) return []
       return getHourlyByDate(weatherData.value.hourly, date.value)
@@ -70,6 +82,7 @@ export default defineComponent({
     const maxTemp = computed(() => Math.max(...hourlyData.value.map((item) => item.temperature), 0))
     const minTemp = computed(() => Math.min(...hourlyData.value.map((item) => item.temperature), 0))
 
+    // ---- 温度档位映射 ----
     const getTemperatureLevel = (temperature: number) => {
       if (temperature <= 5) {
         return { labelKey: 'weather.temp.cold', className: 'weather-temp-level--cold' }
@@ -94,6 +107,7 @@ export default defineComponent({
       loadWeather()
     })
 
+    // ---- 渲染区块：返回导航、加载/错误态、首屏、温度曲线、指标与逐小时时间线 ----
     return () => (
       <div class="weather-detail-page">
         <div class="weather-detail-page__shell">

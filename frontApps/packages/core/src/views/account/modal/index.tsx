@@ -1,3 +1,8 @@
+/**
+ * 账号新增/编辑弹窗
+ * 上游使用：packages/core/src/views/account/index.tsx
+ * 职责：定义账号名称、登录账号、密码等表单字段与校验规则
+ */
 import { useCrud } from '../../../../lib'
 import { coreT } from '../../../locale'
 

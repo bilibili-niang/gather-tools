@@ -1,3 +1,9 @@
+/**
+ * 分时天气预览面板
+ * 上游使用：views/weather/components/WeatherDayCard/index.tsx
+ * 职责：展示指定日期前若干小时的天气图标、温度与降水概率
+ * Props：hours
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from "vue-i18n";
 import WeatherIcon from '@/components/weather/WeatherIcon'

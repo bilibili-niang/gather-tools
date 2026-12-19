@@ -6,8 +6,36 @@
  * 间距/字号/圆角遵循项目现有页面（如 pan-crawl）的 px 惯例。
  */
 
+/* 布局高度机制照抄 share/items 先例（routeMeta.fillHeight + st-* 稳定化链）：
+ * 卡片锁到视口高后由页面根提供确定高度，长数据走 SearchTable 表体内部滚动 */
 .cron-job-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
   color: var(--color-text-base);
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
 }
 
 // ============ 任务表单弹层 ============

@@ -1,3 +1,10 @@
+/**
+ * 单日天气趋势卡片
+ * 上游使用：views/weather/index.tsx
+ * 职责：展示某日天气概况、温差与展开/收起操作，展开后挂载分时预览
+ * 子组件：HourlyPreview
+ * Props：day、expanded、previewHours、index、onToggle、onDetail
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from "vue-i18n";
 import { Button } from '@pkg/ui'

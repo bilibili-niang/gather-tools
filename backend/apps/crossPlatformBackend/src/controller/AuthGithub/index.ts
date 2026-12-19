@@ -20,7 +20,7 @@ import { jwtMust, roleMust } from '@/middleware'
 import { info, error as logError } from '@/config/log4j'
 import User from '@/schema/user/index'
 import CronConfigRepository from '@/repository/CronConfigRepository'
-import { resolveCallbackUrl, resolveCallbackOrigin, resolveFrontOrigin } from './frontOrigins'
+import { resolveCallbackUrl, resolveCallbackOrigin, resolveFrontOrigin, isValidFrontendBase } from './frontOrigins'
 
 const cronConfigRepo = new CronConfigRepository()
 
@@ -225,17 +225,19 @@ class AuthGithubController {
     const callbackBase = typeof body?.callbackBase === 'string' && body.callbackBase.trim()
       ? body.callbackBase.trim()
       : existing.callbackBase || DEFAULT_CALLBACK_BASE
-    const callbackOrigin = resolveCallbackOrigin(callbackBase)
+    // 本地回环地址只允许开发环境写入；生产进程仍只接受已知生产回调域。
+    const allowLocalOrigin = process.env.NODE_ENV !== 'production'
+    const callbackOrigin = resolveCallbackOrigin(callbackBase, { allowLocal: allowLocalOrigin })
     if (typeof clientId !== 'string' || !clientId.trim() || typeof clientSecret !== 'string' || !clientSecret.trim()) {
       ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'clientId 与 clientSecret 必填', data: null })
       return
     }
-    if (typeof frontendBase !== 'string' || !/^https?:\/\/.+\..+/.test(frontendBase)) {
-      ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'frontendBase 必须是合法的 http(s) 地址', data: null })
+    if (!isValidFrontendBase(frontendBase, { allowLocal: allowLocalOrigin })) {
+      ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'frontendBase 必须是合法的 http(s) 地址，本地开发仅允许 localhost/127.0.0.1', data: null })
       return
     }
     if (!callbackOrigin) {
-      ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'callbackBase 必须是已知生产回调域', data: null })
+      ctx.body = ctxBody({ success: false, code: ResponseCode.INTERNAL_ERROR, msg: 'callbackBase 必须是已知生产回调域，开发环境可使用本地回环地址', data: null })
       return
     }
     await cronConfigRepo.setJson(CONFIG_KEY, {

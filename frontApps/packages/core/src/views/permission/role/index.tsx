@@ -1,3 +1,10 @@
+/**
+ * 角色管理业务页面
+ * 上游使用：apps/admin/src/views/permission/role/index.tsx
+ * 职责：角色列表、新增、编辑、分配权限与删除
+ * 数据源：/api/role/list
+ * 子流程：角色弹窗、角色权限分配弹窗
+ */
 import {
   defineComponent
 } from 'vue'
@@ -27,6 +34,7 @@ export default defineComponent({
       refresh
     } = useSearchTable({
       requestURL: "/api/role/list",
+      // 新增角色按钮｜i18n: perm.role.add
       toolbar: () => (
         <Button
           type="primary"
@@ -40,6 +48,7 @@ export default defineComponent({
           {t('perm.role.add')}
         </Button>
       ),
+      // 表格列定义：角色名（perm.field.roleName）、展示名（perm.field.displayName）、描述（perm.field.description）、状态（perm.field.status）、默认（perm.field.isDefault）、创建时间（perm.field.createdAt）、操作（perm.field.actions）
       table: () => ({
         columns: [
           {
@@ -91,6 +100,7 @@ export default defineComponent({
             title: t('perm.field.actions'),
             width: 260,
             fixed: 'right',
+            // 操作按钮：编辑（perm.action.edit）、分配权限（perm.role.assign）、删除（perm.action.delete）
             customRender: ({record}) => {
               return useTableAction({
                 list: [

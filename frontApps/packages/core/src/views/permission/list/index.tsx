@@ -1,3 +1,10 @@
+/**
+ * 权限点管理业务页面
+ * 上游使用：apps/admin/src/views/permission/list/index.tsx
+ * 职责：权限码查询、类型/状态筛选、启停、手工补码与前端清单同步
+ * 数据源：/api/permission/list
+ * Props：构建期内联的前端权限清单 manifest
+ */
 import { defineComponent, ref, type PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSearchTable, useTableAction } from '../../../components/search-table'
@@ -88,6 +95,7 @@ export default defineComponent({
           </Button>
         </>
       ),
+      // 筛选条件：权限码（perm.field.code）、模块（perm.field.module）、类型（perm.field.type）、状态（perm.field.status）
       filter: () => ({
         list: [
           { key: 'code', label: t('perm.field.code'), type: 'input', fixed: true, config: { placeholder: t('perm.field.codePh') } },
@@ -96,6 +104,7 @@ export default defineComponent({
           { key: 'status', label: t('perm.field.status'), type: 'select', config: { options: withLabels(STATUS_OPTIONS, t), placeholder: t('perm.common.all') } }
         ]
       }),
+      // 表格列定义：权限码、名称、模块、类型、来源、状态、备注、操作
       table: () => ({
         columns: [
           {
@@ -149,6 +158,7 @@ export default defineComponent({
             title: t('perm.field.actions'),
             width: 100,
             fixed: 'right',
+            // 操作按钮：启用/停用（perm.status.on / perm.status.off）
             customRender: ({ record }) => {
               return useTableAction({
                 list: [

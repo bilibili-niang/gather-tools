@@ -6,8 +6,36 @@
   }
 }
 
+/* 布局高度机制照抄 share/items 先例（routeMeta.fillHeight + st-* 稳定化链）：
+ * 卡片锁到视口高后由页面根提供确定高度，长数据走 SearchTable 表体内部滚动，
+ * 不再把整个组件（及父容器）撑高产生页面级滚动条 */
 .workflow-runs {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  min-height: 0;
+
+  .st-container {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .st-table-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+
+  .st-table-area .st-table-area {
+    overflow-y: auto;
+  }
 
   &__link {
     color: var(--ice-color-primary);

@@ -1,3 +1,9 @@
+/**
+ * 系统设置分组兜底页
+ * 路由：/setting
+ * 职责：设置域父级兜底容器，默认重定向到个人账号设置
+ * 渲染：设置域占位说明文案
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from "vue-i18n";
 import type { RouteMeta } from '@/router/routeMeta'

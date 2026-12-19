@@ -45,6 +45,8 @@ export const routeMeta: RouteMeta = {
   order: 10,
   requiresAuth: true,
   role: "admin",
+  // 数据列表页锁高：补齐 st-* 稳定化链所依赖的 fillHeight 开关（见 index.scss）
+  fillHeight: true,
 };
 
 export default defineComponent({

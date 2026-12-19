@@ -21,6 +21,8 @@ export const routeMeta: RouteMeta = {
   order: 2,
   requiresAuth: true,
   role: "admin",
+  // 数据列表页锁高：卡片锁到内容区视口，表格内部滚动（筛选/分页常驻）
+  fillHeight: true,
 };
 
 /** 批量删除单次上限（与资源列表批量操作同口径） */

@@ -101,6 +101,45 @@ export function cleanSearchQuery(raw: string): string {
   return t.replace(/\s+/g, ' ').trim()
 }
 
+export interface MatchQuery {
+  /** 主查询词：剥离序号/括号噪声/演员尾巴/胶连年份后的片名 */
+  query: string
+  /** 剥离单字母前缀后的兜底变体；无前缀或剥离后过短时为 null */
+  prefixVariant: string | null
+}
+
+/**
+ * 匹配查询词净化（2026-12-19 最近收录影视未命中治理）
+ *
+ * 生产样本标题常见源站防爬形态：`M冒牌暴徒2026`、`10.剧名（61集）演员＆演员2026`。
+ * cleanSearchQuery 只剥技术词/季词/站点水印，序号、括号集数、尾部演员串和胶连年份仍会留在查询词里；
+ * 本函数在不改变既有 cleanTitle 主/英文拆分口径的前提下，补一层匹配专用噪声剥离。
+ *
+ * 单字母前缀不做全局删除（避免误伤 `A计划` 这类合法片名），而是同时返回原词与剥前缀变体，
+ * 由调用方作为搜索候选依次尝试。
+ */
+export function normalizeMatchQuery(raw: string): MatchQuery {
+  let t = cleanSearchQuery(raw)
+  // 排序序号前缀：10. / 10、 / 10:
+  t = t.replace(/^\d{1,3}[.、:：\-–]\s*/, '')
+  // 括号噪声：集数标记、演员标注、平台/版本段
+  t = t.replace(/[【\[（(][^】\]）)]{0,80}[】\]）)]/g, ' ')
+  // 胶连年份尾巴（年份未与主体留空格时，cleanSearchQuery 的空格年份正则剥不到）
+  t = t.replace(/(?:19|20)\d{2}\s*$/, '')
+  // 尾部演员串：标题后接「演员＆演员」或「演员 演员」，整段剥除
+  t = t.replace(/^(.{2,30}?)\s+[\u4e00-\u9fff·]{2,4}(?:\s*[&＆]\s*[\u4e00-\u9fff·]{2,4})+\s*$/, '$1')
+  t = t.replace(/[._·｜|]+/g, ' ').replace(/\s+/g, ' ').trim()
+
+  const prefix = t.match(/^([A-Za-z])(?=[\u4e00-\u9fff])/)?.[1] ?? null
+  const prefixVariant = prefix
+    ? t.slice(1).replace(/^[\s·:：\-_]+/, '').trim()
+    : null
+  return {
+    query: t,
+    prefixVariant: prefixVariant && prefixVariant.length >= 2 ? prefixVariant : null
+  }
+}
+
 export interface CleanResult {
   main: string
   english: string

@@ -1,6 +1,6 @@
 ---
 name: requirement-writing
-description: 写新功能或新页面的需求文档。Invoke when 用户说"写需求"/"新功能文档"/"PRD"/"需求评审". 输出符合项目文档产出约定的 .docs/<月-日>/<文件名>.md,含背景、目标、范围、用户故事、UI/UX、API 契约、数据模型、边界、风险。
+description: 写新功能或新页面的需求文档。Invoke when 用户说"写需求"/"新功能文档"/"PRD"/"需求评审". 输出符合项目文档产出约定与公开仓库脱敏要求的 .docs/<月-日>/<文件名>.md,含背景、目标、范围、用户故事、UI/UX、API 契约、数据模型、边界、风险。
 ---
 
 # requirement-writing（需求文档书写）
@@ -19,6 +19,7 @@ description: 写新功能或新页面的需求文档。Invoke when 用户说"写
 ## Source of truth
 
 - AGENTS.md §11（文档产出约定）
+- `skills/docs-convention`（公开仓库隐私红线）
 - `skills/requirement-review`（写完后走审查）
 
 ## 文档存放
@@ -177,6 +178,7 @@ CREATE INDEX idx_role_builtin ON role(is_builtin);
 - [ ] 范围明确（含/不含/后续）
 - [ ] 边界场景表完整
 - [ ] 风险有应对方案
+- [ ] API 契约、截图、日志和用户反馈已脱敏，无凭据、个人信息、服务器情报
 - [ ] 验收标准可勾选
 
 ## 写完下一步

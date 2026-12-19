@@ -1,3 +1,9 @@
+/**
+ * 页面装修分组兜底页
+ * 路由：/decoration
+ * 职责：装修域父级路由容器，默认重定向到排序最靠前的子页面
+ * 渲染：路由重定向提示文案
+ */
 import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RouteMeta } from '@/router/routeMeta'

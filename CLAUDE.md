@@ -33,13 +33,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ---
 
-## 2. AI 测试账号（调试用，不需询问）
+## 2. AI 测试账号（调试用；真实口令不写入公开文档）
 
 | 环境 | 账号 | 密码 | 用途 |
 |------|------|------|------|
-| 本地开发 | `admin` | `123456` | 全权限 |
-| 本地开发 | `guest` | `123456` | 只读 |
-| 远程生产库 | `icestone` | 见私有密钥库 | 真实管理员（isAdmin/roleId=1）；密码已轮换、禁止明文入库，需要时向用户索取 |
+| 本地开发 | `admin` | `<本地测试密码>` | 全权限；真实口令不写入公开文档 |
+| 本地开发 | `guest` | `<本地测试密码>` | 只读；真实口令不写入公开文档 |
+| 远程生产库 | `<生产管理员账号>` | 见私有密钥库 | 真实管理员（isAdmin/roleId=1）；账号与密码均不写入公开文档，需要时向用户索取 |
 
 **产品定位（AGENTS.md §2）**：面向 C 端求职者，视觉吸引力 > 工程严谨；移动端优先、暗色模式一等公民、动效 0.2~0.3s；skill 规范与 C 端体验冲突时以体验为准。
 
@@ -84,7 +84,7 @@ node .test/i18n-translation-quality.test.mjs                              # 从�
 pnpm -C frontApps exec tsx --test ../.test/locale-url-prefix.test.ts
 ```
 
-> 独立产品线 `open-it/`、`game-roguelike/`、`ide/`、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），相关命令不再适用。
+> 独立产品线 `open-it/`、`game-roguelike/`、`ide/`、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`<本地私有目录>/`），相关命令不再适用。
 
 ⚠️ **脚本分层**：workspace 根只有子集，完整脚本在 app 级（`backend/apps/<app>/`、`frontApps/apps/<app>/`）。老冒烟/测试键（`api:test:all`、`adminBackend:test*`、`fileManagerBackend:test*`）已于 2026-09-04 全部移除，实际跑法只有 `tsx --test` / `node --test`。
 
@@ -129,14 +129,14 @@ pnpm -C frontApps exec tsx --test ../.test/locale-url-prefix.test.ts
 
 ## 7. 生产部署关键事实
 
-- **生产 API 入口（play 域 DNS-only 直连，2026-12-12 起；Tunnel 已废弃）**：
-  `浏览器 → https://play.fight4beauty.com（CF 灰云 A → <SERVER-IP>:443，首尔新机）→ nginx → 127.0.0.1:30033`
+- **生产 API 入口（play 域 DNS-only 直连；Tunnel 已废弃）**：
+  `浏览器 → https://play.fight4beauty.com（CDN/DNS 直连生产后端）→ nginx → 本机后端服务`
 - **前端开关**：`frontApps/apps/admin/.env.production` 的 `VITE_APP_BASE_API=https://play.fight4beauty.com`（**当前默认**）
-  - 改回 `https://api.fight4beauty.com` = 旧 CF Tunnel 链路——**已废弃**（新机未装 cloudflared，api 域当前 502），勿作为可用回滚
+  - 改回 `https://api.fight4beauty.com` = 旧 CF Tunnel 链路——**已废弃**（api 域当前 502），勿作为可用回滚
   - 留空 → 走 Vercel `[...path].js` 兜底转发（fallback，30s 超时 + 冷启动）
 - **WS 实时推送**：`realtimeClient.ts:27-29` 自动跟随 env 拼 `wss://play.fight4beauty.com/ws/realtime`
 - **CF 边缘屏蔽 ICMP**：ping 不通 ≠ 链路不通，必须 HTTP/WS 端到端验证
-- **后端部署（2026-09-18 起，2026-12-12 迁至首尔新机）**：push `main` → GitHub webhook → 服务器 `<SERVER-IP>:9000/hooks/deploy-backend`（adnanh/webhook，HMAC 签名校验；旧机 `<SERVER-IP>` 地址已弃用）→ `/opt/projects/frontAndBehind` **git pull**（只读 deploy key）→ 容器内 `pnpm install` → 重启 `admin-prod` 容器 → 自检。日志 `/opt/webhook-hooks/deploy-backend.log`；文档 `.docs/09-18/Webhook部署链路上线.md`、`.docs/服务器信息.md`
+- **后端自动部署**：push `main` 后由生产 webhook 拉取代码、安装依赖并重启 `admin-prod`；服务器地址、webhook 路径、部署目录、签名密钥和日志路径见本地私有运维台账，不写入公开仓库
 - **GitHub Actions 已停用**（`backend-deploy.yml` / `frontend-build.yml` 均 disable，私有仓按分钟计费，勿随意 re-enable；文件保留仅供参考）
 - **Vercel**（前端主通道，免费不受 Actions 影响）：`buildCommand: pnpm --filter @pkg/admin adminFront:build`，`outputDirectory: "dist"`（无 root 字段，靠 buildCommand 定位 frontApps），仅 `main` 分支自动部署。**`vercel.json` 有两份**（仓库根 + `frontApps/`，镜像配置），rewrites/headers 改动必须两份同步
 - **Cloudflare Pages 双通道（2026-10-30 上线，与 Vercel 互为备份）**：push main → CF 自家 CI 构建（服务器 1.9G 内存跑不动 vite，勿迁 webhook）→ `zandian-d4p.pages.dev` + 自定义域 `zandian.fight4beauty.com`；构建输出目录必须填 `frontApps/apps/admin/dist`（填错产出空部署 1101）；SPA 兜底/缓存规则在 `frontApps/apps/admin/public/_redirects|_headers`；文档 `.docs/10-30/CloudflarePages前端部署上线.md`
@@ -155,7 +155,7 @@ pnpm -C frontApps exec tsx --test ../.test/locale-url-prefix.test.ts
 | `frontApps/` | 前端 Monorepo（admin + code-scope） | `apps/admin/`（端口 3300）；`apps/code-scope/`（Electron 31 + ts-morph，包名 `@pkg/code-scope`） |
 | `mini-app/` | Taro 小程序 Monorepo | `apps/admin/`（H5/微信） |
 
-> `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/`），详见 AGENTS.md §14。
+> `open-it/`（Tauri 桌面）、`game-roguelike/`（Unity 游戏）、`ide/`（ZCode）、`scripts/` 已于 2026-12-17 公开化时迁出本仓，仅本地保留（`<本地私有目录>/`），详见 AGENTS.md §14。
 
 **CodeScope 特殊约定**：应用本体在 `frontApps/apps/code-scope/`（Electron + ts-morph），`codeScope:dev/build/typecheck/test` 命令转发到该应用——引擎每次改动必须在真实开源项目验证（不准只跑单测）、基准项目用 `npm pack` tarball 获取（不 clone GitHub）、修 bug 必须补回归单测。原根 `codeScope/` 文档区已随 2026-12-17 公开化清除。
 
@@ -175,9 +175,9 @@ pnpm -C frontApps exec tsx --test ../.test/locale-url-prefix.test.ts
 | 团队模式 / 后端+前端并行 | BMAD 多 agent 协作 `bmad-help`（`.claude/skills/bmad-*`；原 `superutils-orchestrator` 已不存在） |
 | 历史决策 / 实施记录 | `.docs/<历史日期>/`（部分历史文档已随公开化清除） |
 | CodeScope 应用 | `frontApps/apps/code-scope/`（`codeScope:*` 命令转发至此） |
-| Open-It 需求 / 设计 / 实施台账 | 已迁出本仓，仅本地保留（`R:/frontAndBehind-local-only/open-it/`） |
+| Open-It 需求 / 设计 / 实施台账 | 已迁出本仓，仅本地保留（`<本地私有目录>/open-it/`） |
 | 部署链路（webhook 已取代 CI） | `AGENTS.md` §6（`.github/workflows/` 已停用仅遗留） |
 | 工具箱需求（109 工具波次计划） | `.docs/09-15/时间计算器与工具箱模块需求.md` |
 | C 端多语言（i18n）剩余任务 | `.docs/12-01/C端多语言扫尾剩余任务.md` |
 | 样式设计系统（手绘风） | `.docs/style.md` |
-| 生产服务器 / 链路现状 | `.docs/服务器信息.md` + MEMORY `MEMORY.md` §服务器与生产链路现状（2026-12-12 起 = 首尔新机 <SERVER-IP>，play 域直连；旧 CF Tunnel + 旧机 <SERVER-IP> 已废弃） |
+| 生产服务器 / 链路现状 | 服务器地址、部署目录和签名信息见本地私有运维台账，不入库；公开仓库只记录生产域名与链路状态 |
