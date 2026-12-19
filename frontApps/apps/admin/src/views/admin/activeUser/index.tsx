@@ -31,11 +31,13 @@ const DAY_OPTIONS = [
 export default defineComponent({
   name: 'AdminActiveUser',
   setup() {
+    // ---- 页面状态：概览数据 / 加载态 / 时间窗口（天数）/ 趋势数据派生 ----
     const overview = ref<ActiveUserOverview | null>(null)
     const loading = ref(false)
     const days = ref<number>(30)
     const trendPoints = computed(() => overview.value?.daily ?? [])
 
+    // ---- 数据加载：按时间窗口拉取真人活跃概览（登录态行为，跨表去重） ----
     const load = async () => {
       loading.value = true
       try {
@@ -48,6 +50,7 @@ export default defineComponent({
 
     onMounted(() => void load())
 
+    // ---- 渲染辅助：四张摘要卡（DAU/WAU/MAU/窗口总数） ----
     const renderSummary = (data: ActiveUserOverview) => {
       const cards = [
         { key: 'dau', label: bridgeT('activeUser.cards.dau', '今日真人活跃'), value: data.dau, hint: bridgeT('activeUser.cards.dauHint', '今日去重') },
@@ -68,6 +71,7 @@ export default defineComponent({
       )
     }
 
+    // ---- 渲染辅助：空态 / 摘要 + 趋势图 + 口径说明 ----
     const renderBody = () => {
       if (!overview.value) {
         return (
@@ -101,6 +105,7 @@ export default defineComponent({
       )
     }
 
+    // ---- 主渲染：工具栏（窗口切换 + 刷新）→ 内容区 ----
     return () => (
       <div class="active-user-page">
         <div class="active-user-toolbar">

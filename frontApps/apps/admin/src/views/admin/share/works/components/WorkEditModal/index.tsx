@@ -23,6 +23,7 @@ export default defineComponent({
   emits: ['success', 'close'],
   setup(props, { emit }) {
     const { t } = useI18n()
+    // ---- 表单状态：保存态 + 可编辑字段（标题/类型/显示状态；canonicalKey 只读） ----
     const saving = ref(false)
     const form = reactive({
       title: props.work.title ?? '',
@@ -30,6 +31,7 @@ export default defineComponent({
       status: props.work.status ?? 0
     })
 
+    // ---- 保存：标题校验 → 调更新接口 → 成功提示并通知宿主刷新/关闭 ----
     const handleSave = async () => {
       if (!form.title.trim()) {
         message.warning(t('shareAdmin.work.titleRequired'))
@@ -52,6 +54,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 渲染：编辑字段网格 + 底部取消/保存 ----
     return () => (
       <div class="admin-share-works-edit">
         <div class="admin-share-works-edit__grid">

@@ -25,13 +25,16 @@ export default defineComponent({
     points: { type: Array as PropType<DailyActive[]>, default: () => [] }
   },
   setup(props) {
+    // ---- 实例句柄：图表容器 / echarts 实例 / 尺寸观察器 ----
     const el = ref<HTMLDivElement | null>(null)
     let chart: echarts.ECharts | null = null
     let ro: ResizeObserver | null = null
 
+    // ---- 数据转换：日期标签 + DAU 数值（主折线，play/interaction 仅在 tooltip 参考） ----
     const labels = computed(() => props.points.map(row => row.date.slice(5)))
     const values = computed(() => props.points.map(row => row.dau))
 
+    // ---- 渲染：读当前主题变量生成 option，setOption(notMerge) 刷新折线 ----
     const render = () => {
       if (!el.value || !props.points.length) return
       const palette = getChartThemePalette()
@@ -91,9 +94,11 @@ export default defineComponent({
 
     const onThemeChange = () => render()
 
+    // ---- 响应：数据变化 / 主题切换重绘；窗口 resize 由 ResizeObserver 驱动 ----
     // 窗口切换/刷新会换掉 points 引用；不监听时 echarts 停留在首次 30 天数据（实测）
     watch(() => props.points, () => render(), { flush: 'post' })
 
+    // ---- 生命周期：挂载初始化 + 监听，卸载清理监听/观察器/图表实例 ----
     onMounted(() => {
       if (!el.value) return
       chart = echarts.init(el.value)

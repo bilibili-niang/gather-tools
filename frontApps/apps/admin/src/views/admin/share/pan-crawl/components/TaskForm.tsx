@@ -1,3 +1,14 @@
+/**
+ * 网盘爬取 - 创建任务表单组件（页面私有组件）
+ *
+ * 职责：填写并提交爬取任务，支持两种模式：
+ *       - 手动（manual）：输入关键词列表（换行/逗号分隔），逐词搜索；
+ *       - 自动（auto）：配置每词页数、关键词来源（豆瓣/猫眼）、豆瓣标签，由后端批量生成关键词。
+ *       公共字段：搜索后缀、备注。提交成功清空本轮输入但保留配置，便于连续创建。
+ * 上游：由 pan-crawl/index.tsx 的创建任务 Drawer 挂载，提交后 emit('created') 关闭抽屉。
+ * 数据源：usePanCrawlStore.submitCreateTask / submitting。
+ * 注：关键词数量、冷却天数、搜索接口已写死在后端，表单不再提供（2026-09-09 传参简化）。
+ */
 import { defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Button, Input, InputNumber, Select, message } from '@pkg/ui'
@@ -8,7 +19,9 @@ export default defineComponent({
   emits: ['cancel', 'created'],
   setup(_, { emit }) {
     const { t } = useI18n()
+    // ---- 数据源：网盘爬取 store ----
     const store = usePanCrawlStore()
+    // ---- 表单状态：模式 + 手动关键词 + 自动模式配置 + 公共字段 ----
     const mode = ref<'auto' | 'manual'>('manual')
     const keywords = ref('')
     const pageLimit = ref<number | undefined>(3)
@@ -31,6 +44,7 @@ export default defineComponent({
       { label: '综艺', value: '综艺' }
     ]
 
+    // ---- 提交：按模式组装 payload → 调 store 建任务 → 成功清空输入并通知宿主 ----
     const handleSubmit = async () => {
       const payload: any = {
         mode: mode.value,

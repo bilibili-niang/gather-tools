@@ -20,6 +20,7 @@ export default defineComponent({
   emits: ['confirm', 'close'],
   setup(_, { emit }) {
     const { t } = useI18n()
+    // ---- 弹窗状态：选中文件 / 预览数据 / 预览中 / 错误 / 拖拽态 / 文件输入框引用 ----
     const file = ref<File | null>(null)
     const preview = ref<ExcelImportPreviewData | null>(null)
     const previewing = ref(false)
@@ -27,8 +28,10 @@ export default defineComponent({
     const dragging = ref(false)
     let fileInput: HTMLInputElement | null = null
 
+    // 可导入 = 预览成功且解析出有效行
     const canImport = computed(() => Boolean(preview.value && preview.value.parsed > 0))
 
+    // ---- 预览：调接口解析 + 洗净 + 查重统计，结果写入 preview ----
     const loadPreview = async (f: File) => {
       previewing.value = true
       errorMsg.value = ''
@@ -46,6 +49,7 @@ export default defineComponent({
       }
     }
 
+    // ---- 文件接收：校验 .xlsx 与大小 → 触发预览（点击选择 / 拖拽两条入口共用） ----
     const acceptFile = (raw: File | undefined | null) => {
       if (!raw) return
       if (!/\.xlsx$/i.test(raw.name)) {

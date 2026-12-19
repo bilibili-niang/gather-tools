@@ -1,3 +1,13 @@
+/**
+ * 网盘爬取 - 任务进度面板组件（页面私有组件）
+ *
+ * 职责：展示当前选中任务的实时进度——标题/状态标签、关键词进度条、五项统计
+ *       （导入/提取/去重/关键词成功/失败）、错误信息与运行提示；零产出时给出专门提示。
+ * 上游：由 pan-crawl/index.tsx 的 json-render spec（ProgressPanel）渲染挂载。
+ * 数据源：usePanCrawlStore（activeTaskId / currentTask / currentProgress）。
+ * 口径：进度百分比按「已处理关键词 / 总关键词」计算（非资源数）；
+ *       successCount 是成功执行完的关键词个数，与「共 0 条资源」并不矛盾。
+ */
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Empty, Spin, Tag } from '@pkg/ui'
@@ -9,7 +19,9 @@ export default defineComponent({
   name: 'TaskProgress',
   setup() {
     const { t } = useI18n()
+    // ---- 数据源：网盘爬取 store（当前任务 / 实时进度） ----
     const store = usePanCrawlStore()
+    // ---- 派生值：关键词进度百分比 + 是否运行中（含 pending） ----
     const percent = computed(() => {
       const progress = store.currentProgress
       if (!progress || !progress.totalKeywords) return 0
@@ -20,6 +32,7 @@ export default defineComponent({
       return status === 'running' || status === 'pending'
     })
 
+    // ---- 渲染：未选任务 → 进度加载中 → 进度条 + 统计 + 状态提示 ----
     return () => {
       if (!store.activeTaskId) {
         return (
