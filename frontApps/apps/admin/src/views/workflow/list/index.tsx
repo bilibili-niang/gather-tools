@@ -35,10 +35,12 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: "WorkflowList",
   setup() {
+    // ---- 状态与列表刷新句柄 ----
     const { t } = useI18n();
     const router = useRouter();
     let tableRefresh: (() => void) | null = null;
 
+    // ---- 页面跳转：编辑页 / 运行历史弹窗 ----
     const goEdit = (row: { id?: number }) => {
       void router.push(row.id ? { path: "/workflow/edit", query: { id: String(row.id) } } : { path: "/workflow/edit" });
     };
@@ -68,7 +70,7 @@ export default defineComponent({
       );
     };
 
-    // 运行弹窗：按 start 节点 inputDefs 动态生成入参表单
+    // ---- 运行弹窗：按 start 节点 inputDefs 动态生成入参表单 ----
     let runModal: { close?: () => void } | null = null;
     const handleRun = async (row: WorkflowDefinitionRow) => {
       // api 层已挂 reqToast：失败 toast + resolve(null)，此处只做流程退出
@@ -101,6 +103,7 @@ export default defineComponent({
       });
     };
 
+    // ---- 列表：名称筛选 + 列定义 + 操作列（编辑/运行/历史/删除） ----
     const { Table, refresh } = useSearchTable({
       key: "workflow-definition-list",
       className: "workflow-list",
@@ -188,6 +191,7 @@ export default defineComponent({
     });
     tableRefresh = refresh;
 
+    // ---- 渲染：表格 + 运行历史弹窗 + 运行详情弹窗 ----
     return () => (
       <div class="workflow-list-page">
         <Table />

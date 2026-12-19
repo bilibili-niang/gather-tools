@@ -51,12 +51,14 @@ export const routeMeta: RouteMeta = {
 export default defineComponent({
   name: 'CronJobList',
   setup() {
+    // ---- 状态：任务类型字典 / 表单与详情弹层开关 / 当前任务 ----
     const { t } = useI18n();
     const jobTypes = ref<JobType[]>([])
     const showForm = ref(false)
     const showDetail = ref(false)
     const currentJob = ref<CronJob | null>(null)
 
+    // ---- 任务类型字典加载 ----
     onMounted(async () => {
       const res = await getCronJobTypes()
       jobTypes.value = res?.getData() || []
@@ -70,6 +72,7 @@ export default defineComponent({
     const pollTimer = setInterval(refresh, 15000)
     onBeforeUnmount(() => clearInterval(pollTimer))
 
+    // ---- 行操作：启停 / 执行 / 删除 / 编辑 / 查看日志 ----
     const handleStart = async (record: CronJob) => {
       await startCronJob(record.id)
       refresh()
@@ -116,6 +119,7 @@ export default defineComponent({
       showDetail.value = true
     }
 
+    // ---- 列表：筛选（名称/类型/状态）+ 列定义 + 操作列 ----
     const { Table, refresh: tableRefresh } = useSearchTable({
       key: 'cron-job-list',
       className: 'cron-job-list',
@@ -256,6 +260,7 @@ export default defineComponent({
       }
     })
 
+    // ---- 渲染：表格 + 新建/编辑表单弹层 + 详情弹层 ----
     return () => (
       <div class="cron-job-list">
         <Table />

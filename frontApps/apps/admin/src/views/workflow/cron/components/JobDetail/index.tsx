@@ -37,11 +37,13 @@ export default defineComponent({
     onClose: { type: Function as PropType<() => void>, required: true }
   },
   setup(props) {
+    // ---- 状态：任务详情 / 执行统计 / 加载态 ----
     const { t } = useI18n();
     const job = ref<CronJob | null>(null)
     const stats = ref<JobStats | null>(null)
     const loading = ref(false)
 
+    // ---- 数据加载：详情 + 统计并行拉取 ----
     const fetchData = async () => {
       loading.value = true
       try {
@@ -58,7 +60,7 @@ export default defineComponent({
 
     onMounted(fetchData)
 
-    /** 执行日志弹层：useModal + useSearchTable（skill 范式） */
+    // ---- 执行日志弹层：useModal + useSearchTable（skill 范式） ----
     let logModal: { close?: () => void } | null = null
     const openLogs = () => {
       const { Table } = useSearchTable({
@@ -142,6 +144,7 @@ export default defineComponent({
       })
     }
 
+    // ---- 渲染辅助：统计项 / 明细项 ----
     const renderStatItem = (label: string, value: any) => (
       <div class="cron-job-detail__stat-item">
         <span class="cron-job-detail__stat-value">{value}</span>
@@ -156,6 +159,7 @@ export default defineComponent({
       </div>
     )
 
+    // ---- 主详情弹层：基本信息 / 执行统计 / 任务配置 + 底部操作 ----
     let modal: { close?: () => void } | null = null
     modal = useModal({
       title: '任务详情',

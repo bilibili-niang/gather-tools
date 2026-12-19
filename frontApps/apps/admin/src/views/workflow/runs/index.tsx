@@ -31,6 +31,7 @@ const BATCH_LIMIT = 500;
 export default defineComponent({
   name: "WorkflowRuns",
   setup() {
+    // ---- 状态：路由入参（工作流 id 预筛） / 多选 ----
     const { t } = useI18n();
     const router = useRouter();
     const route = useRoute();
@@ -41,6 +42,7 @@ export default defineComponent({
     // 多选批量删除（2026-11-26）：rowSelection 在函数式 table() 内每次渲染重建取最新值（§17.3）
     const { selectedRowKeys, makeRowSelection, clearSelection } = useRowSelection();
 
+    // ---- 批量删除：勾选校验 + 上限 + 二次确认 ----
     // 批量真删除（含步骤日志；运行中的由后端跳过）。refresh 在闭包内延迟解析，点击时已初始化（report 页同模式）
     const openBatchDeleteModal = () => {
       const ids = selectedRowKeys.value.map(Number);
@@ -75,7 +77,7 @@ export default defineComponent({
       });
     };
 
-    // 批量工具条（函数式插槽：选中计数随 ref 响应更新）
+    // ---- 批量工具条（函数式插槽：选中计数随 ref 响应更新） ----
     const renderToolbar = () => (
       <div class="workflow-runs__batch-bar">
         {selectedRowKeys.value.length > 0 && (
@@ -88,6 +90,7 @@ export default defineComponent({
       </div>
     );
 
+    // ---- 列表：工作流 id / 状态筛选 + 列定义 + 行内跳转详情 ----
     const { Table, refresh } = useSearchTable({
       key: "workflow-run-list",
       className: "workflow-runs",
