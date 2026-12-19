@@ -67,9 +67,9 @@ export const useTableColumns = (deps: TableColumnsDeps) => {
     handleHardDelete,
   } = deps;
 
+  // ---- 列定义：资源身份（标题固定列 / 平台 / 资源码 / 分类标签 / 来源）----
   return [
     // 固定宽 + ellipsis：长标题截断悬停显示（tableLayout fixed 下等比缩放，不按内容拉伸）；
-    // 移动端横滚时标题固定左侧保持行上下文，宽度同步收窄（2026-10-09 移动端展示优化）
     // 移动端横滚时标题固定左侧保持行上下文，宽度同步收窄（2026-10-09 移动端展示优化）
     {
       dataIndex: "title",
@@ -172,6 +172,7 @@ export const useTableColumns = (deps: TableColumnsDeps) => {
       },
     },
     {
+      // ---- 列定义：收录与热度（收录时间默认降序 / 浏览量）----
       // 收录时间（入库 createdAt）：默认排序即该列降序（index.tsx defaultDescs），表头可切换升降；
       // 2026-12-10 从操作列前移到来源之后——原位置在横向滚动区外，用户反馈"看不到该列"
       dataIndex: "createdAt",
@@ -183,6 +184,7 @@ export const useTableColumns = (deps: TableColumnsDeps) => {
     },
     { dataIndex: "viewCount", title: t("shareAdmin.col.viewCount"), width: 80, sorter: true },
     {
+      // ---- 列定义：状态档（资源状态 / 链接检测 / 文件树 / AI 审核 / 匹配状态）----
       dataIndex: "status",
       title: t("shareAdmin.col.status"),
       width: 100,
@@ -288,6 +290,7 @@ export const useTableColumns = (deps: TableColumnsDeps) => {
       },
     },
     {
+      // ---- 列定义：操作列（详情 / 还原 / 硬删除，移动端收窄）----
       dataIndex: "actions",
       title: t("shareAdmin.col.actions"),
       width: 150,

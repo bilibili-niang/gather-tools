@@ -71,6 +71,7 @@ export default defineComponent({
     detail: { type: Object as PropType<ShareDetailRecord>, required: true }
   },
   setup(props) {
+    // ---- 展开/复制状态：简介与更多区折叠、字段复制就近反馈（1.6s 复原）----
     const { t } = useI18n()
     const overviewExpanded = ref(false)
     const moreExpanded = ref(false)
@@ -79,6 +80,7 @@ export default defineComponent({
     const copiedOk = ref(true)
     let copiedTimer: ReturnType<typeof setTimeout> | null = null
 
+    // ---- 简介溢出测量：按真实 scrollHeight 判断是否需要「展开」按钮 ----
     // 简介折叠：按真实溢出判断（字数启发式在窄行宽下会误判「展开了却没多字」）
     const overviewRef = ref<HTMLElement | null>(null)
     const overviewClamped = ref(false)
@@ -96,6 +98,7 @@ export default defineComponent({
     })
     onUnmounted(() => window.removeEventListener('resize', measureOverview))
 
+    // ---- 复制交互：剪贴板写入 + 就近反馈态（不弹全局 toast）----
     // 剪贴板写入：优先生命周期安全的本地实现（不弹全局 toast），execCommand 兜底非安全上下文
     const copyField = async (key: string, text: string) => {
       const ok = await writeClipboard(text)
@@ -112,6 +115,7 @@ export default defineComponent({
       if (copiedTimer) clearTimeout(copiedTimer)
     })
 
+    // ---- 详情派生：TMDB 元数据 / 文件树 / 状态徽章 / 链接检测结论 ----
     const detail = props.detail || {}
     const tmdb = detail.tmdbMeta as ShareDetailRecord | undefined
     const fileTree = detail.fileTree as ShareDetailRecord | null | undefined
@@ -126,6 +130,7 @@ export default defineComponent({
     const checked = Boolean(detail.linkCheckedAt)
     const { verdict, details: checkDetails } = parseCheckReason(detail.linkCheckReason)
 
+    // ---- 渲染辅助：徽章 / 字段行（带复制）/ 折叠开关 ----
     const renderBadge = (item: { label?: string; tone: string; labelKey: string }, key: string) => (
       <span key={key} class={`share-detail-badge share-detail-badge-${item.tone}`}>{t(item.labelKey)}</span>
     )
@@ -176,6 +181,7 @@ export default defineComponent({
       </Button>
     )
 
+    // ---- 主渲染：顶部概览 / 评分 / 字段区 / 文件树统计 ----
     return () => {
       const rating = formatRating(tmdb?.voteAverage)
       const fileCount = Number(fileTree?.fileCount)
