@@ -76,6 +76,7 @@ export default defineComponent({
     onFinished: { type: Function as PropType<() => void>, default: undefined },
   },
   setup(props) {
+    // ---- 条目状态 / 游标 / 完成度派生 ----
     const entries = ref<BatchEntry[]>(props.shareIds.map(makeEntry));
     const cursor = ref(0);
     const submitting = ref(false);
@@ -91,6 +92,7 @@ export default defineComponent({
     const hasResultOf = (entry: BatchEntry, source: SearchableMetaSource) =>
       Boolean(entry.allResult?.sources[source]?.results.length);
 
+    // ---- 识别 / 搜索：进入条目时按需跑一次，结果写入 entry ----
     /** 识别 + 搜索一条（打开/切到该条时若未初始化则跑一次） */
     const ensureLoaded = async (entry: BatchEntry) => {
       if (entry.identified || entry.loading) return;
@@ -138,6 +140,7 @@ export default defineComponent({
       }
     };
 
+    // ---- 勾选 / 导航 / 跳过：单条进度操作 ----
     const handleSearch = () => {
       const entry = current.value;
       if (entry) void doSearch(entry);
@@ -165,6 +168,7 @@ export default defineComponent({
       advance();
     };
 
+    // ---- 应用 / 前进 / 主按钮：写回并推进游标 ----
     /** 应用当前条 → 下一条（已有跳过记录则不覆盖） */
     const applyAndNext = async () => {
       const entry = current.value;
@@ -233,6 +237,7 @@ export default defineComponent({
 
     const close = () => props.onClose?.();
 
+    // ---- 生命周期 / 渲染辅助 ----
     onMounted(() => {
       if (current.value) void ensureLoaded(current.value);
     });

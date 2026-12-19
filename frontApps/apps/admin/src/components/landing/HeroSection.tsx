@@ -20,6 +20,7 @@ const PLATFORM_SKELETON_WIDTHS = ['lg', 'md', 'sm', 'md', 'lg', 'sm', 'md'] as c
 export default defineComponent({
   name: 'HeroSection',
   setup() {
+    // ---- 状态：搜索词 / 输入引用 / 摘要数据与其三态 ----
     const { t } = useI18n()
     const router = useRouter()
     const keyword = ref('')
@@ -39,6 +40,7 @@ export default defineComponent({
       summaryState.value = 'failed'
     })
 
+    // ---- 派生展示数据：统计数字 / 平台覆盖条（随摘要三态切换） ----
     const statItems = computed(() => {
       const platformCount = summary.value
         ? summary.value.platforms.filter((p) => p.platform !== 'OTHER').length
@@ -67,6 +69,7 @@ export default defineComponent({
         .map((p) => ({ key: p.platform, label: PLATFORM_LABELS[p.platform] ?? p.platform }))
     })
 
+    // ---- 交互 / 主渲染 ----
     /** 回车或点击按钮：带词跳转资源首页（share/home 读取 ?keyword= 预填首查） */
     const handleSearch = () => {
       const kw = keyword.value.trim()

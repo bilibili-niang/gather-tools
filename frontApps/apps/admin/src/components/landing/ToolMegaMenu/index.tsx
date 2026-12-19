@@ -30,6 +30,7 @@ export default defineComponent({
     active: { type: Boolean, default: false }
   },
   setup(props) {
+    // ---- 状态：显隐 / 惰性挂载标志 / 展开收起定时器 ----
     const { t } = useI18n()
     const router = useRouter()
     const rootEl = ref<HTMLElement | null>(null)
@@ -60,6 +61,7 @@ export default defineComponent({
       if (visible.value) openedOnce.value = true
     }
 
+    // ---- 外部交互：点击外部 / Esc 关闭 + 全局监听与卸载清理 ----
     const onDocMouseDown = (e: MouseEvent) => {
       if (visible.value && rootEl.value && !rootEl.value.contains(e.target as Node)) {
         visible.value = false
@@ -76,6 +78,7 @@ export default defineComponent({
       window.removeEventListener('keydown', onKeydown)
     })
 
+    // ---- 跳转 / 键盘聚焦 / 工具分组派生 / 主渲染 ----
     const go = (path: string) => {
       visible.value = false
       router.push(path)

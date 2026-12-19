@@ -127,6 +127,7 @@ export default defineComponent({
     onClose: { type: Function as PropType<() => void>, default: undefined },
   },
   setup(props) {
+    // ---- 表单状态：识别/搜索/提交标志 + 结果与勾选 + 范围/预设/展开开关 ----
     const identifying = ref(false);
     const searching = ref(false);
     const submitting = ref(false);
@@ -150,6 +151,7 @@ export default defineComponent({
     // 作品卡 id 是代表条目 id（share_item.id），写回资源要用代表资源 share.id
     selectedShareIds.value = [props.work.shareId];
 
+    // ---- 字段预设：默认值初始化 + 预设切换（basic/full/custom） ----
     const applyPresetValues = (preset: PresetValue) => {
       const active = preset === "basic" ? BASIC_LABELS : FULL_LABELS;
       for (const f of ALL_FIELDS) checked.value[fieldId(f)] = false;
@@ -172,6 +174,7 @@ export default defineComponent({
     const primaryResult = computed(() => selectedResults.value[0] ?? null);
     const identification = computed(() => identified.value?.identification ?? null);
 
+    // ---- 识别 / 搜索：AI 识别可选，搜索词默认取卡面标题 ----
     const runIdentify = async () => {
       identifying.value = true;
       try {
@@ -218,6 +221,7 @@ export default defineComponent({
       }
     };
 
+    // ---- 勾选：结果项 / 绑定边 / 网盘资源 ----
     const handleToggle = (item: TmdbSearchItem) => {
       const key = metaResultKeyOf(item);
       const index = selectedResults.value.findIndex((s) => metaResultKeyOf(s) === key);
@@ -257,6 +261,7 @@ export default defineComponent({
       else selectedShareIds.value.push(shareId);
     };
 
+    // ---- 提交：组装 fieldMask/edgePatches 写回，成功后更新主条目地址并关闭 ----
     const submit = async () => {
       // AI 识别只是辅助手段，不再是应用匹配的硬前置。
       if (!selectedResults.value.length) {
@@ -319,6 +324,7 @@ export default defineComponent({
       }
     };
 
+    // ---- 渲染辅助：字段勾选框 / 字段组 / 危险项 ----
     const fieldsByLabels = (labels: string[]) =>
       labels.map((label) => FIELD_BY_LABEL.get(label)).filter((f): f is FieldDef => Boolean(f));
 
